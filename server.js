@@ -203,15 +203,37 @@ app.post('/api/bug/login', (req, res) => {
     if (adminPin && safeEqual(supplied, adminPin)) return res.json({ token: sign('bug', 'admin', true), username: 'admin', admin: true });
     fail(req); return res.status(401).json({ error: 'Unauthorized. Wrong admin PIN.' });
   }
+  // Existing members sign in with the same username and password used when
+  // they first claimed their access key. Logging out never consumes the account.
+  const existing = users.bug.d[u];
+  if (existing) {
+    if (existing.expiresAt && existing.expiresAt <= Date.now()) {
+      fail(req);
+      return res.status(401).json({ error: 'Your access has expired.' });
+    }
+    if (!existing.salt || !existing.hash || !safeEqual(hashPw(supplied, existing.salt), existing.hash)) {
+      fail(req);
+      return res.status(401).json({ error: 'Wrong username or password.' });
+    }
+    return res.json({ token: sign('bug', u), username: u, expiresAt: existing.expiresAt || null });
+  }
+
+  // A new username can claim an unused generated access password only once.
   const license = Object.values(licenses.d).find(x => x.keyHash === keyHash(supplied) && !x.claimedBy && x.expiresAt > Date.now());
   if (!license) {
-    const taken = Object.values(licenses.d).find(x => x.keyHash === keyHash(supplied) && x.claimedBy);
+    const taken = Object.values(licenses.d).some(x => x.keyHash === keyHash(supplied) && x.claimedBy);
     fail(req);
-    return res.status(401).json({ error: taken ? 'Password already taken by ' + taken.claimedBy + '.' : 'Invalid or expired access password.' });
+    return res.status(401).json({ error: taken ? 'Password already taken.' : 'Invalid or expired access password.' });
   }
-  if (users.bug.d[u]) return res.status(409).json({ error: 'Username already exists. Choose another username.' });
+  const salt = crypto.randomBytes(16).toString('hex');
   license.claimedBy = u; license.claimedAt = Date.now();
-  users.bug.d[u] = { createdAt: Date.now(), licenseId: license.id, expiresAt: license.expiresAt };
+  users.bug.d[u] = {
+    createdAt: Date.now(),
+    licenseId: license.id,
+    expiresAt: license.expiresAt,
+    salt,
+    hash: hashPw(supplied, salt)
+  };
   licenses.save(); users.bug.save();
   res.json({ token: sign('bug', u), username: u, expiresAt: license.expiresAt });
 });
