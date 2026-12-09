@@ -6,11 +6,11 @@
 <title>CEASER MD · Pair your WhatsApp</title>
 <meta name="description" content="Enter your WhatsApp number and get a pairing code in seconds. No account needed.">
 <meta name="theme-color" content="#120a22">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23a78bfa'/%3E%3Cpath d='M43 23a14 14 0 1 0 0 18' fill='none' stroke='%23120a22' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0718;--tx:#f7f2ff;--mu:#b9aed4;--ln:rgba(255,255,255,.16);--gl:rgba(24,14,42,.5);--pk:#a78bfa;--am:#38bdf8;--tl:#5eead4;--red:#ff7a8a;--sun:linear-gradient(100deg,var(--pk),var(--am));--sans:'Sora',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+:root{--bg:#0d0718;--tx:#f7f2ff;--mu:#b9aed4;--ln:rgba(255,255,255,.16);--gl:rgba(24,14,42,.42);--pk:#a78bfa;--am:#38bdf8;--tl:#5eead4;--red:#ff7a8a;--sun:linear-gradient(100deg,var(--pk),var(--am));--sans:'Sora',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;color:var(--tx);font:400 15px/1.6 var(--sans);overflow-x:hidden}
@@ -19,7 +19,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 a{color:inherit}:focus-visible{outline:2px solid var(--tl);outline-offset:3px}
 .photo{position:fixed;inset:0;z-index:-2;background:#000 url(bg.jpg) center 18%/cover no-repeat;animation:kb 28s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.08)}}
-.veil{position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 80% 0,rgba(167,139,250,.3),transparent 60%),radial-gradient(80% 60% at 0 100%,rgba(91,43,217,.45),transparent 60%),linear-gradient(180deg,rgba(13,7,24,.45),rgba(13,7,24,.78))}
+.veil{position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 80% 0,rgba(167,139,250,.3),transparent 60%),radial-gradient(80% 60% at 0 100%,rgba(91,43,217,.45),transparent 60%),linear-gradient(180deg,rgba(13,7,24,.22),rgba(13,7,24,.7))}
 /* boot */
 #boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 45% at 50% 38%,#1d1042,var(--bg));transition:opacity .8s,visibility .8s,transform .8s,filter .8s}
 #boot.done{opacity:0;visibility:hidden;transform:scale(1.12);filter:blur(8px)}
@@ -27,29 +27,28 @@ a{color:inherit}:focus-visible{outline:2px solid var(--tl);outline-offset:3px}
 .pt{position:absolute;inset:0;pointer-events:none}
 .pt i{position:absolute;bottom:-10px;border-radius:50%;background:var(--pk);box-shadow:0 0 10px var(--pk);opacity:0;animation:fl linear infinite}
 @keyframes fl{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
-.bin{position:relative;display:grid;justify-items:center;gap:22px;width:min(320px,80vw)}
-.lo{position:relative;display:grid;place-items:center;width:150px;height:150px}
-.lo>i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--pk);border-right-color:rgba(167,139,250,.25);animation:spin 1.3s linear infinite;filter:drop-shadow(0 0 8px var(--pk))}
-.lo>i:nth-child(2){inset:16px;border-top-color:var(--am);border-right-color:rgba(56,189,248,.25);animation-duration:1.9s;animation-direction:reverse;filter:drop-shadow(0 0 8px var(--am))}
-.lo>i:nth-child(3){inset:32px;border-top-color:var(--tl);border-right-color:rgba(94,234,212,.25);animation-duration:2.6s;filter:drop-shadow(0 0 8px var(--tl))}
-.lo .rp{position:absolute;inset:34%;border-radius:50%;border:1px solid var(--pk);animation:rp 2.4s ease-out infinite}.lo .rp:nth-of-type(2){animation-delay:1.2s}
-@keyframes rp{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
-.orb{position:absolute;inset:0;animation:spin 5s linear infinite}.orb b{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px var(--am)}
-.lo .logo{position:relative;width:48px;height:48px;border-radius:15px;animation:br 2s ease-in-out infinite}
+.bin{position:relative;display:grid;justify-items:center;gap:24px;width:min(330px,82vw)}
+.eg{position:relative;width:150px;height:150px;margin:18px 0 8px}
+.eg .halo{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.55),rgba(56,189,248,.2) 50%,transparent 70%);animation:hl 2.4s ease-in-out infinite}
+@keyframes hl{50%{transform:scale(1.18);opacity:.6}}
+.eg .r1,.eg .r2{position:absolute;border-radius:48px;animation:spin 12s linear infinite}
+.eg .r1{inset:-14px;border:1px dashed rgba(167,139,250,.7)}
+.eg .r2{inset:-28px;border-radius:60px;border:1px solid rgba(56,189,248,.35);animation-duration:18s;animation-direction:reverse}
+.eg .im{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 0 50px -6px rgba(167,139,250,.8);animation:br 2.4s ease-in-out infinite}
+.eg img{width:100%;height:100%;object-fit:cover;display:block}
+.eg .im:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:sh 2s infinite}
+@keyframes sh{to{transform:translateX(120%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes br{50%{transform:scale(.88);box-shadow:0 0 36px rgba(167,139,250,.7)}}
+@keyframes br{50%{transform:scale(.95)}}
 #bn{font-weight:800;letter-spacing:.3em;font-size:14px}
 #bn span{display:inline-block;animation:lt 1.6s ease-in-out infinite}
 @keyframes lt{0%,100%{opacity:.4}50%{opacity:1;transform:translateY(-4px);color:var(--am)}}
-.bar{position:relative;width:100%;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
-.bar i{position:relative;display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--pk),var(--am),var(--tl));box-shadow:0 0 14px var(--am)}
-.bar i:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-100%);animation:sh 1.1s infinite}
+.sg{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;width:100%}
+.sg i{height:12px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .2s,box-shadow .2s,transform .2s}
+.sg i.on{background:linear-gradient(180deg,var(--am),var(--pk));box-shadow:0 0 10px var(--pk)}
+.sg i.hd{background:#fff;box-shadow:0 0 14px 2px var(--am);transform:scaleY(1.5);animation:bl .4s infinite alternate}
+@keyframes bl{to{opacity:.55}}
 .bm{display:flex;justify-content:space-between;width:100%;font:700 12px var(--mono);color:var(--mu)}.bm b{color:var(--am)}
-.ck{display:grid;gap:7px;width:100%;margin:0;padding:0;list-style:none;font-size:12px;color:var(--mu)}
-.ck li{display:flex;align-items:center;gap:10px;padding:0;opacity:.45;transition:.4s}
-.ck li:before{content:'';width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ln);transition:.4s}
-.ck li.ok{opacity:1;color:var(--tx)}.ck li.ok:before{content:'✓';display:grid;place-items:center;border-color:var(--tl);background:var(--tl);color:#06241f;font-size:10px;font-weight:800;animation:pp .4s}
-@keyframes pp{from{transform:scale(0)}60%{transform:scale(1.3)}}
 /* page */
 .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--sun)}.logo svg{width:60%}
 header,main{width:min(560px,100%);margin:0 auto;padding-left:18px;padding-right:18px}
@@ -64,7 +63,7 @@ main{padding-top:26px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 h1{margin:0;font-size:clamp(30px,8.5vw,46px);line-height:1.05;letter-spacing:-.045em;font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 h1 span{display:block;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:12px 0 22px;color:#d9d0ee;max-width:420px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.glass{position:relative;border:1px solid var(--ln);border-radius:26px;background:var(--gl);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 30px 70px -30px #000,inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden}
+.glass{position:relative;border:1px solid var(--ln);border-radius:26px;background:var(--gl);backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);box-shadow:0 30px 70px -30px #000,inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden}
 .card{padding:18px}
 .card:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-20%),rgba(167,139,250,.22),transparent 70%)}
 .card>*{position:relative}
@@ -102,7 +101,7 @@ ol{margin:8px 0 0;padding:12px 12px 12px 30px}.res ol{margin:0 0 16px;border:1px
 /* support + contact */
 .dock{display:grid;gap:10px;margin-top:14px}
 .sub{margin:10px 4px 0;color:#d9d0ee;font-size:13px;font-weight:600;text-shadow:0 2px 10px #000}
-.tile{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--ln);border-radius:20px;background:var(--gl);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-decoration:none;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,border-color .25s}
+.tile{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--ln);border-radius:20px;background:var(--gl);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-decoration:none;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,border-color .25s}
 .tile:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
 .tile b{display:block;font-size:14px}.tile small{display:block;color:var(--mu);font-size:12px;font-weight:400}.tile>i{margin-left:auto;color:var(--mu);font-style:normal;font-size:20px;transition:.25s}.tile:hover>i{transform:translateX(4px);color:var(--tx)}
 .ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;font-size:22px}
@@ -134,45 +133,96 @@ dialog::backdrop{background:rgba(8,4,16,.7);backdrop-filter:blur(8px)}
 #cf button{padding:0 16px;border-radius:13px;color:#1a0b26;font-weight:800;background:var(--sun)}
 @media(max-width:520px){dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:28px 28px 0 0}#chat{height:88dvh}.dp{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.code b{height:46px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* portal */
+main{padding-top:calc(22px + env(safe-area-inset-top))}
+.portal{padding:0}
+.top{padding:26px 18px 20px;text-align:center;background:linear-gradient(180deg,rgba(167,139,250,.16),transparent);border-bottom:1px solid var(--ln)}
+.lg{position:relative;width:96px;height:96px;margin:0 auto 16px}
+.lg:before{content:'';position:absolute;left:-9px;top:-9px;width:28px;height:28px;border-top:2px solid var(--am);border-left:2px solid var(--am);border-radius:10px 0 0 0}
+.lg img{width:100%;height:100%;object-fit:cover;border-radius:28px;border:1px solid rgba(255,255,255,.28);box-shadow:0 0 44px -6px rgba(167,139,250,.75);animation:fl2 5s ease-in-out infinite}
+@keyframes fl2{50%{transform:translateY(-4px)}}
+.lg .dot{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--tl);border:4px solid #1b1236;box-shadow:0 0 14px var(--tl);animation:pulse 2s infinite}
+.top h1{margin:0;font-size:32px;letter-spacing:.08em;text-shadow:none;background:linear-gradient(100deg,#fff,var(--pk) 60%,var(--am));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin:6px 0 14px;font:700 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.bds{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.bd{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid;border-radius:99px;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.bd i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.g{color:var(--tl);border-color:rgba(94,234,212,.4);background:rgba(94,234,212,.08)}
+.bd.v{color:var(--pk);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.1)}
+.bd.c{color:var(--am);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.1)}
+.bd.off{color:var(--red);border-color:rgba(255,122,138,.45);background:rgba(255,122,138,.1)}
+.body{padding:18px;background:rgba(10,5,22,.16)}
+.body>section{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.vt{margin:0 0 4px;font-size:21px;letter-spacing:-.03em}.mu{margin:0 0 16px;color:var(--mu);font-size:13px}
+.list{display:grid;gap:10px}
+.back{display:inline-flex;margin-bottom:14px;padding:7px 13px;border:1px solid var(--ln);border-radius:11px;color:var(--mu);font-size:13px;font-weight:600;text-decoration:none;transition:.2s}.back:hover{color:var(--tx);border-color:var(--pk)}
+.tile.main{border-color:rgba(167,139,250,.55);background:linear-gradient(120deg,rgba(167,139,250,.24),rgba(56,189,248,.12))}
+.tp{padding:3px 9px;border-radius:99px;border:1px solid rgba(94,234,212,.45);color:var(--tl);font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;white-space:nowrap}
+.tp+i{margin-left:0!important}.tile .tp{margin-left:auto}
+.ic.ai2{background:rgba(255,255,255,.12)}.ic.bug{background:linear-gradient(135deg,#6366f1,#a78bfa)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile.s{padding:9px 12px;gap:10px;border-radius:16px}.tile.s b{font-size:13px}
+.tile.s .ic{width:34px;height:34px;border-radius:11px}.tile.s .ic .bi{width:19px;height:19px}
+.sub{margin:18px 2px 10px;color:var(--mu);font-size:12px;font-weight:600}
+.fine{margin:18px 0 0;text-align:center;color:#d9d0ee;font-size:12px;text-shadow:0 2px 10px #000}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>
-<div id="boot" aria-hidden="true"><div class="pt" id="pt"></div><div class="bin"><div class="lo"><i></i><i></i><i></i><span class="rp"></span><span class="rp"></span><div class="orb"><b></b></div><span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M17 8.5a6.5 6.5 0 1 0 0 7" stroke="#1a0b26" stroke-width="3" stroke-linecap="round"/></svg></span></div><div id="bn"></div><div class="bar"><i id="bf"></i></div><div class="bm"><span id="bmsg">Starting</span><b id="bp">0%</b></div><ul class="ck" id="ck"><li>Securing channel</li><li>Syncing relay</li><li>Loading console</li><li>Ready to pair</li></ul></div></div>
+<div id="boot" aria-hidden="true"><div class="pt" id="pt"></div><div class="bin"><div class="eg"><span class="halo"></span><i class="r1"></i><i class="r2"></i><div class="im"><img src="logo.jpg" alt=""></div></div><div id="bn"></div><div class="sg" id="sg"></div><div class="bm"><span id="bmsg">Starting</span><b id="bp">0%</b></div></div></div>
 <div class="photo" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
-<header class="stage">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M17 8.5a6.5 6.5 0 1 0 0 7" stroke="#1a0b26" stroke-width="3" stroke-linecap="round"/></svg></span>CEASER MD</div>
-  <div class="live" id="live"><i></i><span id="liveTxt">Online</span></div>
-</header>
 <main class="stage">
-  <h1>Pair your WhatsApp <span>in seconds.</span></h1>
-  <p class="lead">Enter your number, get a code, type it into WhatsApp. No account, no QR scan.</p>
-  <section class="glass card" id="card">
-    <div class="seg"><button class="on" type="button">Pair Bot</button><button id="tBug" type="button" aria-haspopup="dialog">Pair Bug</button></div>
-    <form id="f" novalidate>
-      <label for="ph">Your WhatsApp number</label>
-      <div class="field"><b>+</b><input id="ph" inputmode="numeric" autocomplete="tel" placeholder="234810XXXXXXX" maxlength="15"></div>
-      <p class="hint">Start with the country code. Digits only, no spaces.</p>
-      <button class="go" id="go" type="submit"><span id="goTxt">Get my pairing code</span></button>
-      <div class="steps" id="steps"><div>Sending</div><div>Queued</div><div>Generating</div><div>Ready</div></div>
-      <p class="st" id="st" role="status" aria-live="polite"></p>
-    </form>
-    <div class="res" id="res" hidden>
-      <small>Your pairing code</small>
-      <div class="code" id="code"></div>
-      <button class="copy" id="copy" type="button">Copy code</button>
-      <div class="timer"><div class="ring"><svg viewBox="0 0 36 36"><circle class="a" cx="18" cy="18" r="16"/><circle class="b" id="rg" cx="18" cy="18" r="16"/></svg><span id="rn">60</span></div><div>Enter it before the ring runs out.<br>Codes last about a minute.</div></div>
-      <ol><li>Open <b>WhatsApp → Settings → Linked Devices</b></li><li>Tap <b>Link a device</b></li><li>Choose <b>Link with phone number instead</b></li><li>Type the code above</li></ol>
-      <button class="ghost" id="again" type="button">Pair another number</button>
-    </div>
-  </section>
-  <div class="dock">
-    <button class="tile" id="aiBtn" type="button" aria-haspopup="dialog"><span class="ic ai">🤖</span><span><b>Customer support AI</b><small>Ask how to pair, step by step</small></span><i>›</i></button>
-    <div class="sub">Contact owner</div>
-    <a class="tile wa" href="https://wa.me/2347066248340" target="_blank" rel="noopener"><span class="ic wa"><svg class="bi"><use href="#i-wa"/></svg></span><span><b>Contact owner on WhatsApp</b><small>Chat directly</small></span><i>›</i></a>
-    <a class="tile tg" href="https://t.me/Lord_CeAser_Himself" target="_blank" rel="noopener"><span class="ic tg"><svg class="bi"><use href="#i-tg"/></svg></span><span><b>Contact owner on Telegram</b><small>Send a message</small></span><i>›</i></a>
+<section class="glass card portal" id="card">
+  <div class="top">
+    <div class="lg"><img src="logo.jpg" alt="Ceaser logo"><i class="dot"></i></div>
+    <h1>CEASER MD</h1>
+    <p class="tag">Private pairing portal</p>
+    <div class="bds"><span class="bd g" id="live"><i></i><span id="liveTxt">Online</span></span><span class="bd v">V1.0</span><span class="bd c">Secure</span></div>
   </div>
-  <p class="fine">Prefer Telegram pairing? <a href="https://t.me/Ceaserv1bot" target="_blank" rel="noopener">Use @Ceaserv1bot</a><br>Only pair a number you own or manage.</p>
+  <div class="body">
+    <section id="vHome">
+      <h2 class="vt">What do you need?</h2><p class="mu">Pick an option to continue.</p>
+      <div class="list">
+        <a class="tile main" href="#pair"><span class="ic ai">🔗</span><span><b>Pair Bots</b><small>Link your WhatsApp with a code</small></span><em class="tp">Start here</em><i>›</i></a>
+        <button class="tile" id="aiBtn" type="button" aria-haspopup="dialog"><span class="ic ai2">🤖</span><span><b>Customer support AI</b><small>Ask how to pair, step by step</small></span><i>›</i></button>
+      </div>
+      <div class="sub">Contact owner</div>
+      <div class="duo">
+        <a class="tile s wa" href="https://wa.me/2347066248340" target="_blank" rel="noopener"><span class="ic wa"><svg class="bi"><use href="#i-wa"/></svg></span><b>WhatsApp</b></a>
+        <a class="tile s tg" href="https://t.me/Lord_CeAser_Himself" target="_blank" rel="noopener"><span class="ic tg"><svg class="bi"><use href="#i-tg"/></svg></span><b>Telegram</b></a>
+      </div>
+    </section>
+    <section id="vPair" hidden>
+      <a class="back" href="#">‹ Back</a>
+      <h2 class="vt">Choose what to pair</h2><p class="mu">Select a category to continue.</p>
+      <div class="list">
+        <a class="tile main" href="#bot"><span class="ic ai">⚡</span><span><b>Pair Bot</b><small>Enter your number, get a pairing code</small></span><i>›</i></a>
+        <button class="tile" id="tBug" type="button" aria-haspopup="dialog"><span class="ic bug">🐞</span><span><b>Pair Bug</b><small>Owner access only. Tap to contact</small></span><i>›</i></button>
+      </div>
+    </section>
+    <section id="vBot" hidden>
+      <a class="back" href="#pair">‹ Back</a>
+      <form id="f" novalidate>
+        <label for="ph">Your WhatsApp number</label>
+        <div class="field"><b>+</b><input id="ph" inputmode="numeric" autocomplete="tel" placeholder="234810XXXXXXX" maxlength="15"></div>
+        <p class="hint">Start with the country code. Digits only, no spaces.</p>
+        <button class="go" id="go" type="submit"><span id="goTxt">Get my pairing code</span></button>
+        <div class="steps" id="steps"><div>Sending</div><div>Queued</div><div>Generating</div><div>Ready</div></div>
+        <p class="st" id="st" role="status" aria-live="polite"></p>
+      </form>
+      <div class="res" id="res" hidden>
+        <small>Your pairing code</small>
+        <div class="code" id="code"></div>
+        <button class="copy" id="copy" type="button">Copy code</button>
+        <div class="timer"><div class="ring"><svg viewBox="0 0 36 36"><circle class="a" cx="18" cy="18" r="16"/><circle class="b" id="rg" cx="18" cy="18" r="16"/></svg><span id="rn">60</span></div><div>Enter it before the ring runs out.<br>Codes last about a minute.</div></div>
+        <ol><li>Open <b>WhatsApp → Settings → Linked Devices</b></li><li>Tap <b>Link a device</b></li><li>Choose <b>Link with phone number instead</b></li><li>Type the code above</li></ol>
+        <button class="ghost" id="again" type="button">Pair another number</button>
+      </div>
+    </section>
+  </div>
+</section>
+<p class="fine">Prefer Telegram pairing? <a href="https://t.me/Ceaserv1bot" target="_blank" rel="noopener">Use @Ceaserv1bot</a><br>Only pair a number you own or manage.</p>
 </main>
 
 <dialog id="bugM" aria-labelledby="bugT"><button class="x" id="bugX" type="button" aria-label="Close">×</button><div class="dp">
@@ -193,10 +243,11 @@ const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-moti
 (()=>{let ms=3600;try{if(sessionStorage.getItem('cz'))ms=1200;sessionStorage.setItem('cz','1')}catch(e){}if(reduce)ms=300;
 $('bn').innerHTML=[...'CEASER MD'].map((c,i)=>`<span style="animation-delay:${i*.1}s">${c===' '?'&nbsp;':c}</span>`).join('');
 if(!reduce)for(let i=0;i<20;i++){const d=document.createElement('i'),z=2+Math.random()*3;d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*8}s`;$('pt').appendChild(d)}
-const m=['Starting','Securing channel','Syncing relay','Loading console','Ready'],L=[...$('ck').children],t0=Date.now();
-const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,p=t<1?Math.min(99,e*100):100;
-$('bf').style.width=p+'%';$('bp').textContent=Math.floor(p)+'%';$('bmsg').textContent=m[Math.min(4,Math.floor(p/22))];
-L.forEach((li,i)=>li.classList.toggle('ok',p>=(i+1)*25-(i===3?0:5)));
+const N=24,S=Array.from({length:N},()=>$('sg').appendChild(document.createElement('i')));
+const m=['Starting','Securing channel','Syncing relay','Loading console','Ready'],t0=Date.now();
+const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,p=t<1?Math.min(99,e*100):100,k=Math.floor(p/100*N);
+S.forEach((x,i)=>{x.classList.toggle('on',i<k);x.classList.toggle('hd',i===k&&p<100)});
+$('bp').textContent=Math.floor(p)+'%';$('bmsg').textContent=m[Math.min(4,Math.floor(p/22))];
 if(t>=1){clearInterval(iv);setTimeout(()=>{$('boot').classList.add('done');document.body.classList.add('ready')},450)}},50)})();
 
 const f=$('f'),ph=$('ph'),go=$('go'),st=$('st'),steps=$('steps'),res=$('res'),card=$('card');let timer,run=0;
@@ -204,6 +255,11 @@ if(matchMedia('(hover:hover)').matches&&!reduce)card.addEventListener('pointermo
 async function ping(){const l=$('live');try{await fetch('/health',{cache:'no-store'});l.classList.remove('off');$('liveTxt').textContent='Online'}catch(e){l.classList.add('off');$('liveTxt').textContent='Offline'}}
 ping();setInterval(()=>{if(!document.hidden)ping()},15000);
 
+
+/* views: home -> category -> bot */
+const V={home:$('vHome'),pair:$('vPair'),bot:$('vBot')};
+function route(){const k=V[location.hash.slice(1)]?location.hash.slice(1):'home';for(const n in V)V[n].hidden=n!==k;scrollTo(0,0);if(k==='bot'&&document.body.classList.contains('ready'))setTimeout(()=>ph.focus({preventScroll:true}),350)}
+addEventListener('hashchange',route);route();
 const bug=$('bugM');$('tBug').onclick=()=>bug.showModal();$('bugX').onclick=()=>bug.close();
 [bug,$('chat')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
