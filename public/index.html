@@ -26,7 +26,72 @@
 <meta name="twitter:image" content="__ORIGIN__/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<noscript><style>.rv{opacity:1!important}#boot{display:none!important}body{overflow:auto!important}</style></noscript>
+<noscript><style>.rv{opacity:1!important}#boot{display:none!important}body{overflow:auto!important}
+/* Pair console: longer, translucent glass surface */
+.cin{background:linear-gradient(155deg,rgba(8,17,31,.76),rgba(5,11,23,.72));backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%)}
+.cb{padding:18px 16px 20px}
+.cons{box-shadow:0 30px 85px -30px #000,0 0 48px -24px rgba(94,234,212,.65)}
+.field,.seg{background:rgba(4,9,18,.32)}
+@media(min-width:520px){.cb{padding:22px 22px 24px}.cin{background:linear-gradient(155deg,rgba(8,17,31,.72),rgba(5,11,23,.68))}}
+/* Pair Bug login and dashboard */
+.bug-area{position:relative;text-align:left;min-height:340px}
+.bug-login{max-width:390px;margin:0 auto;padding:8px 2px 2px;animation:rise .5s ease both}
+.bug-symbol{position:relative;width:70px;height:70px;margin:4px auto 14px;padding:2px;border-radius:23px;background:linear-gradient(135deg,var(--tl),var(--bl));box-shadow:0 0 32px rgba(94,234,212,.24);animation:bob 4s ease-in-out infinite}
+.bug-symbol img{width:100%;height:100%;display:block;object-fit:cover;border-radius:21px}
+.bug-symbol i{position:absolute;right:-4px;bottom:-2px;width:14px;height:14px;border:3px solid #0a1522;border-radius:50%;background:var(--tl);box-shadow:0 0 12px var(--tl)}
+.bug-heading{text-align:center;margin-bottom:22px}
+.bug-kicker{font:700 9px var(--mono);letter-spacing:.22em;color:var(--tl)}
+.bug-heading h3,.bug-welcome h3{margin:5px 0 3px;font-size:22px;letter-spacing:-.045em}
+.bug-heading p,.bug-welcome p{margin:0;color:var(--mu);font-size:12px}
+.bug-login label{margin:13px 2px 6px}
+.bug-input{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid rgba(145,180,205,.22);border-radius:14px;background:rgba(1,7,16,.38);transition:.2s}
+.bug-input:focus-within{border-color:var(--tl);box-shadow:0 0 0 4px rgba(94,234,212,.1),0 0 26px -14px var(--tl)}
+.bug-input>span{color:var(--tl);font:700 15px var(--mono)}
+.bug-input input{width:100%;min-width:0;border:0;outline:0;background:none;padding:12px 0;font:500 14px var(--sans)}
+.bug-input input::placeholder{color:#65758b}
+.bug-input button{color:#9cb3c9;padding:8px}
+.bug-error{min-height:16px;margin:8px 2px 0;color:var(--red);font-size:11px}
+.bug-submit{margin-top:8px;justify-content:space-between;padding:14px 16px}
+.bug-submit span{font-size:18px}
+.bug-foot{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;color:#8195aa;font:500 9px var(--mono);letter-spacing:.08em}
+.bug-foot i{width:6px;height:6px;border-radius:50%;background:var(--tl);box-shadow:0 0 8px var(--tl)}
+.bug-home{animation:rise .45s ease both}
+.bug-welcome{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 17px}
+.bug-welcome h3{font-size:21px}
+.bug-menu{width:36px;height:36px;border:1px solid var(--ln);border-radius:12px;background:rgba(255,255,255,.06);font-size:22px;color:#c7d9e9}
+.bug-account-menu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-9px 0 12px;padding:9px 11px;border:1px solid var(--ln);border-radius:12px;background:rgba(2,8,17,.62);font-size:11px;color:var(--mu);animation:rise .2s ease}
+.bug-account-menu button{padding:6px 10px;border-radius:9px;background:rgba(255,122,138,.12);color:#ff9ca8;font-size:11px;font-weight:700}
+.bug-profile{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid rgba(94,234,212,.27);border-radius:18px;background:linear-gradient(120deg,rgba(94,234,212,.11),rgba(96,165,250,.07),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.06);position:relative;overflow:hidden}
+.bug-profile:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-120%);animation:sh 5s 1s infinite;pointer-events:none}
+.bug-avatar{width:48px;height:48px;flex:none;padding:2px;border-radius:16px;background:linear-gradient(135deg,var(--tl),var(--bl))}
+.bug-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:14px}
+.bug-profile-copy{display:flex;flex-direction:column;min-width:0;gap:2px}
+.bug-profile-copy small{font:600 8px var(--mono);letter-spacing:.16em;color:var(--mu)}
+.bug-profile-copy b{font-size:15px;overflow-wrap:anywhere}
+.bug-profile-copy em{font:500 11px var(--mono);font-style:normal;color:#a7c5d8}
+.bug-account-dot{margin-left:auto;width:8px;height:8px;flex:none;border-radius:50%;background:var(--tl);box-shadow:0 0 12px var(--tl)}
+.bug-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 1px 9px;font:700 9px var(--mono);letter-spacing:.14em;color:#b7c7d8}
+.bug-limit{padding:5px 8px;border:1px solid rgba(96,165,250,.25);border-radius:99px;color:#8fc6ff;background:rgba(96,165,250,.08);font-size:8px}
+.bug-sessions{display:grid;gap:9px}
+.bug-session{padding:13px;border:1px solid var(--ln);border-radius:16px;background:rgba(2,8,17,.38);animation:rise .35s ease both}
+.bug-session-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bug-session-top b{font-size:12px}
+.bug-status{display:inline-flex;align-items:center;gap:6px;font:600 8px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tl)}
+.bug-status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.bug-status.offline{color:#a2afc0}
+.bug-phone{display:block;margin:8px 0 12px;color:#d7e6f2;font:600 16px var(--mono);letter-spacing:.04em}
+.bug-session-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bug-session-actions small{color:var(--mu);font-size:10px}
+.bug-delete{padding:8px 11px;border:1px solid rgba(255,122,138,.3);border-radius:10px;background:rgba(255,122,138,.09);color:#ff9aa7;font-size:10px;font-weight:700}
+.bug-empty{display:grid;justify-items:center;gap:6px;padding:22px 12px;border:1px dashed rgba(145,180,205,.25);border-radius:16px;background:rgba(2,8,17,.25);text-align:center}
+.bug-empty b{font-size:12px}.bug-empty small{color:var(--mu);font-size:10px}
+.bug-loader{width:20px;height:20px;border:2px solid rgba(94,234,212,.18);border-top-color:var(--tl);border-radius:50%;animation:spin .8s linear infinite}
+.bug-note{margin:12px 2px;color:var(--mu);font-size:10px;line-height:1.55}
+.bug-refresh{width:100%;padding:11px;border:1px solid rgba(94,234,212,.28);border-radius:12px;color:var(--tl);background:rgba(94,234,212,.06);font-size:11px;font-weight:700}
+.bug-refresh:active,.bug-delete:active{transform:scale(.98)}
+@media(max-width:380px){.bug-heading h3{font-size:20px}.bug-profile{padding:11px}.bug-phone{font-size:14px}}
+
+</style></noscript>
 <style>
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 :root{--bg:#060a13;--tx:#f3f7fb;--mu:#8fa0b8;--tl:#5eead4;--bl:#60a5fa;--pu:#a78bfa;--red:#ff7a8a;--ln:rgba(130,175,200,.2);--card:rgba(9,14,26,.74);--grad:linear-gradient(100deg,#5eead4,#60a5fa);--sans:'Manrope',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
@@ -389,11 +454,27 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
         </div>
       </div>
 
-      <div id="pBug" class="lock" hidden>
-        <span class="bigic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-        <h3>Owner access only</h3><p>Pair Bug is handled by the owner. Message them to get access.</p>
-        <a class="row" style="--c:#25d366;--cb:rgba(37,211,102,.14)" href="https://wa.me/2347066248340" target="_blank" rel="noopener"><span class="tic"><svg><use href="#i-wa"/></svg></span><span><b>WhatsApp</b><small>Chat with the owner</small></span><i>›</i></a>
-        <a class="row" style="--c:#27a7e7;--cb:rgba(39,167,231,.14)" href="https://t.me/Lord_CeAser_Himself" target="_blank" rel="noopener"><span class="tic"><svg><use href="#i-tg"/></svg></span><span><b>Telegram</b><small>Message the owner</small></span><i>›</i></a>
+      <div id="pBug" class="bug-area" hidden>
+        <form id="bugLogin" class="bug-login" autocomplete="on">
+          <div class="bug-symbol"><img src="logo.jpg" alt="CEASER logo"><i></i></div>
+          <div class="bug-heading"><span class="bug-kicker">PRIVATE CONTROL PANEL</span><h3>Welcome back</h3><p>Sign in to manage your Pair Bug session.</p></div>
+          <label for="bugUser">Username</label>
+          <div class="bug-input"><span>@</span><input id="bugUser" name="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Enter username" required></div>
+          <label for="bugPass">Password</label>
+          <div class="bug-input"><span>⌑</span><input id="bugPass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="toggleBugPass" aria-label="Show password">◉</button></div>
+          <p class="bug-error" id="bugError" role="status" aria-live="polite"></p>
+          <button class="go bug-submit" id="bugSubmit" type="submit">Unlock Pair Bug <span>↗</span></button>
+          <p class="bug-foot"><i></i> Encrypted sign-in · Private access</p>
+        </form>
+        <div id="bugHome" class="bug-home" hidden>
+          <div class="bug-welcome"><div><span class="bug-kicker">CEASER CONTROL</span><h3>Your workspace</h3><p>Your Pair Bug connection at a glance.</p></div><button id="bugMenu" class="bug-menu" type="button" aria-label="Account menu">⋮</button></div>
+          <div id="bugAccountMenu" class="bug-account-menu" hidden><span id="bugMenuName">Account</span><button type="button" id="bugLogout">Sign out</button></div>
+          <div class="bug-profile"><span class="bug-avatar"><img src="logo.jpg" alt=""></span><span class="bug-profile-copy"><small>LOGGED IN AS</small><b id="bugName">—</b><em id="bugPhone">No number linked yet</em></span><span class="bug-account-dot"></span></div>
+          <div class="bug-section-head"><span>LINKED SESSION</span><span class="bug-limit">1 NUMBER MAX</span></div>
+          <div id="bugSessions" class="bug-sessions"><div class="bug-empty"><span class="bug-loader"></span><b>Checking your session</b><small>Connecting to the secure relay…</small></div></div>
+          <p class="bug-note">You can manage one Pair Bug number at a time. Delete the current session before connecting another.</p>
+          <button type="button" id="bugRefresh" class="bug-refresh">↻ Refresh session</button>
+        </div>
       </div>
     </div>
   </div></div>
@@ -473,6 +554,55 @@ if(p&&document.body.classList.contains('ready')&&!$('pBot').hidden&&$('f').offse
 addEventListener('hashchange',route);route();
 const tabs=on=>{$('sBot').classList.toggle('on',on);$('sBug').classList.toggle('on',!on);$('pBot').hidden=!on;$('pBug').hidden=on};
 $('sBot').onclick=()=>tabs(true);$('sBug').onclick=()=>tabs(false);
+
+/* Pair Bug private login + one-session dashboard */
+(()=>{
+ const login=$('bugLogin'),home=$('bugHome'),user=$('bugUser'),pass=$('bugPass'),error=$('bugError'),submit=$('bugSubmit');
+ let bugToken=sessionStorage.getItem('ceaser_bug_token')||'',bugUsername=sessionStorage.getItem('ceaser_bug_user')||'';
+ const authHeaders=()=>({'Authorization':'Bearer '+bugToken,'Content-Type':'application/json'});
+ const safeText=v=>String(v??'');
+ function signedIn(name){bugUsername=name||bugUsername;login.hidden=true;home.hidden=false;$('bugName').textContent=bugUsername;$('bugMenuName').textContent='@'+bugUsername;loadSessions()}
+ function signedOut(){bugToken='';bugUsername='';sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');home.hidden=true;login.hidden=false;user.value='';pass.value='';error.textContent=''}
+ $('toggleBugPass').onclick=()=>{const show=pass.type==='password';pass.type=show?'text':'password';$('toggleBugPass').setAttribute('aria-label',show?'Hide password':'Show password')};
+ $('bugMenu').onclick=()=>{$('bugAccountMenu').hidden=!$('bugAccountMenu').hidden};
+ $('bugLogout').onclick=signedOut;
+ login.addEventListener('submit',async e=>{
+  e.preventDefault();error.textContent='';submit.disabled=true;submit.classList.add('busy');submit.firstChild.textContent='Verifying access…';
+  try{
+   const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user.value.trim(),pin:pass.value})});
+   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Login failed.');
+   bugToken=d.token;bugUsername=d.username;sessionStorage.setItem('ceaser_bug_token',bugToken);sessionStorage.setItem('ceaser_bug_user',bugUsername);pass.value='';signedIn(bugUsername);
+  }catch(err){error.textContent=err.message==='Failed to fetch'?'Cannot reach the server. Check your connection.':err.message}
+  finally{submit.disabled=false;submit.classList.remove('busy');submit.innerHTML='Unlock Pair Bug <span>↗</span>'}
+ });
+ function empty(title,detail){const box=document.createElement('div');box.className='bug-empty';const b=document.createElement('b');b.textContent=title;const small=document.createElement('small');small.textContent=detail;box.append(b,small);return box}
+ async function loadSessions(){
+  const box=$('bugSessions');box.replaceChildren(empty('Checking your session','Connecting to the secure relay…'));
+  try{
+   const r=await fetch('/api/sessions',{headers:authHeaders(),cache:'no-store'});const d=await r.json().catch(()=>({}));
+   if(r.status===401){signedOut();error.textContent='Your sign-in expired. Please log in again.';return}
+   if(!r.ok)throw new Error(d.error||'Could not load sessions.');
+   box.replaceChildren();
+   $('bugPhone').textContent=d.sessions?.length?d.sessions[0].phone||'Number unavailable':'No number linked yet';
+   if(!d.sessions?.length){box.append(empty('No active Pair Bug session','Your linked number will appear here when the Bug host reports it.'));return}
+   d.sessions.slice(0,1).forEach(session=>{
+    const card=document.createElement('article');card.className='bug-session';
+    const top=document.createElement('div');top.className='bug-session-top';
+    const label=document.createElement('b');label.textContent='WhatsApp session';
+    const status=document.createElement('span');status.className='bug-status'+(session.status==='online'?'':' offline');status.textContent=session.status||'offline';top.append(label,status);
+    const phone=document.createElement('strong');phone.className='bug-phone';phone.textContent=session.phone||'Number unavailable';
+    const actions=document.createElement('div');actions.className='bug-session-actions';
+    const created=document.createElement('small');created.textContent=session.createdAt?'Added '+new Date(session.createdAt).toLocaleDateString():'Session linked';
+    const del=document.createElement('button');del.type='button';del.className='bug-delete';del.textContent='Delete session';
+    del.onclick=async()=>{if(!confirm('Delete this Pair Bug session? The host will be instructed to remove it.'))return;del.disabled=true;del.textContent='Deleting…';try{const dr=await fetch('/api/sessions/'+encodeURIComponent(session.id),{method:'DELETE',headers:authHeaders()});const dd=await dr.json().catch(()=>({}));if(!dr.ok)throw new Error(dd.error||'Delete failed');await loadSessions()}catch(err){del.disabled=false;del.textContent='Delete session';alert(err.message)}};
+    actions.append(created,del);card.append(top,phone,actions);box.append(card);
+   });
+  }catch(err){box.replaceChildren(empty('Could not load session',err.message))}
+ }
+ $('bugRefresh').onclick=loadSessions;
+ if(bugToken&&bugUsername)signedIn(bugUsername);
+})();
+
 
 /* pairing */
 const f=$('f'),go=$('go'),st=$('st'),steps=$('steps'),res=$('res');let timer,run=0;
