@@ -43,11 +43,10 @@ a{color:inherit}:focus-visible{outline:2px solid var(--tl);outline-offset:3px}
 #bn{font-weight:800;letter-spacing:.3em;font-size:14px}
 #bn span{display:inline-block;animation:lt 1.6s ease-in-out infinite}
 @keyframes lt{0%,100%{opacity:.4}50%{opacity:1;transform:translateY(-4px);color:var(--am)}}
-.sg{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;width:100%}
-.sg i{height:12px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .2s,box-shadow .2s,transform .2s}
-.sg i.on{background:linear-gradient(180deg,var(--am),var(--pk));box-shadow:0 0 10px var(--pk)}
-.sg i.hd{background:#fff;box-shadow:0 0 14px 2px var(--am);transform:scaleY(1.5);animation:bl .4s infinite alternate}
-@keyframes bl{to{opacity:.55}}
+.pb{position:relative;width:min(250px,100%);height:5px;border-radius:9px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.pb i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#7c5cff,var(--pk),var(--am),var(--tl),#7c5cff);background-size:200% 100%;animation:flow 1.4s linear infinite}
+.pb i:after{content:'';position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.25),0 0 18px 4px var(--am)}
+.bm{width:min(250px,100%)!important}
 .bm{display:flex;justify-content:space-between;width:100%;font:700 12px var(--mono);color:var(--mu)}.bm b{color:var(--am)}
 /* page */
 .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--sun)}.logo svg{width:60%}
@@ -166,11 +165,36 @@ main{padding-top:calc(22px + env(safe-area-inset-top))}
 .tile.s .ic{width:34px;height:34px;border-radius:11px}.tile.s .ic .bi{width:19px;height:19px}
 .sub{margin:18px 2px 10px;color:var(--mu);font-size:12px;font-weight:600}
 .fine{margin:18px 0 0;text-align:center;color:#d9d0ee;font-size:12px;text-shadow:0 2px 10px #000}
+
+/* dark + compact */
+:root{--gl:rgba(12,7,26,.68)}
+.veil{background:radial-gradient(90% 60% at 80% 0,rgba(124,92,255,.25),transparent 60%),linear-gradient(180deg,rgba(8,4,16,.5),rgba(8,4,16,.82))}
+.top{padding:18px 16px 14px;background:linear-gradient(180deg,rgba(124,92,255,.14),transparent)}
+.lg{width:68px;height:68px;margin-bottom:12px}.lg:before{width:20px;height:20px;left:-7px;top:-7px}.lg img{border-radius:20px}
+.lg .dot{width:16px;height:16px;border-width:3px;right:-4px;bottom:-4px}
+.top h1{font-size:24px}.tag{font-size:10px;margin:4px 0 10px;letter-spacing:.18em}.bd{padding:3px 9px;font-size:9px}
+.body{padding:14px;background:rgba(5,2,12,.38)}
+main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.vt{font-size:18px}.mu{font-size:12px;margin-bottom:12px}
+.tile{padding:10px 12px;gap:11px;border-radius:16px;background:rgba(10,5,22,.6)}.tile b{font-size:13px}.tile small{font-size:11px}
+.ic{width:36px;height:36px;border-radius:12px;font-size:0}
+.ic .ico{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.ai .ico{stroke:#12082a}.ic .bi{width:20px;height:20px}
+.tile.s .ic{width:32px;height:32px}.tile.s{padding:8px 11px}
+.tile.main{background:linear-gradient(120deg,rgba(124,92,255,.3),rgba(56,189,248,.14))}
+.tile.v{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.tile.v b{margin-top:4px}
+.back{padding:5px 11px;font-size:12px;margin-bottom:10px}
+.sub{margin:14px 2px 8px;font-size:12px}
+.fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;padding:10px 15px 10px 12px;border-radius:99px;color:#12082a;font-weight:800;font-size:13px;background:var(--sun);box-shadow:0 12px 30px -8px rgba(124,92,255,.9);opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .6s .5s,transform .6s .5s}
+.ready .fab{opacity:1;pointer-events:auto;transform:none}
+.fab .ico{width:20px;height:20px;fill:none;stroke:#12082a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fab:after{content:'';position:absolute;inset:-4px;border-radius:99px;border:1px solid var(--pk);animation:ping 2.4s ease-out infinite}
+@keyframes ping{to{transform:scale(1.2,1.5);opacity:0}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>
-<div id="boot" aria-hidden="true"><div class="pt" id="pt"></div><div class="bin"><div class="eg"><span class="halo"></span><i class="r1"></i><i class="r2"></i><div class="im"><img src="logo.jpg" alt=""></div></div><div id="bn"></div><div class="sg" id="sg"></div><div class="bm"><span id="bmsg">Starting</span><b id="bp">0%</b></div></div></div>
+<div id="boot" aria-hidden="true"><div class="pt" id="pt"></div><div class="bin"><div class="eg"><span class="halo"></span><i class="r1"></i><i class="r2"></i><div class="im"><img src="logo.jpg" alt=""></div></div><div id="bn"></div><div class="pb"><i id="bf"></i></div><div class="bm"><span id="bmsg">Starting</span><b id="bp">0%</b></div></div></div>
 <div class="photo" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
 <main class="stage">
 <section class="glass card portal" id="card">
@@ -183,10 +207,7 @@ main{padding-top:calc(22px + env(safe-area-inset-top))}
   <div class="body">
     <section id="vHome">
       <h2 class="vt">What do you need?</h2><p class="mu">Pick an option to continue.</p>
-      <div class="list">
-        <a class="tile main" href="#pair"><span class="ic ai">🔗</span><span><b>Pair Bots</b><small>Link your WhatsApp with a code</small></span><em class="tp">Start here</em><i>›</i></a>
-        <button class="tile" id="aiBtn" type="button" aria-haspopup="dialog"><span class="ic ai2">🤖</span><span><b>Customer support AI</b><small>Ask how to pair, step by step</small></span><i>›</i></button>
-      </div>
+      <div class="list"><a class="tile main" href="#pair"><span class="ic ai"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><b>Pair Bots</b><small>Link your WhatsApp with a code</small></span><i>›</i></a></div>
       <div class="sub">Contact owner</div>
       <div class="duo">
         <a class="tile s wa" href="https://wa.me/2347066248340" target="_blank" rel="noopener"><span class="ic wa"><svg class="bi"><use href="#i-wa"/></svg></span><b>WhatsApp</b></a>
@@ -196,10 +217,7 @@ main{padding-top:calc(22px + env(safe-area-inset-top))}
     <section id="vPair" hidden>
       <a class="back" href="#">‹ Back</a>
       <h2 class="vt">Choose what to pair</h2><p class="mu">Select a category to continue.</p>
-      <div class="list">
-        <a class="tile main" href="#bot"><span class="ic ai">⚡</span><span><b>Pair Bot</b><small>Enter your number, get a pairing code</small></span><i>›</i></a>
-        <button class="tile" id="tBug" type="button" aria-haspopup="dialog"><span class="ic bug">🐞</span><span><b>Pair Bug</b><small>Owner access only. Tap to contact</small></span><i>›</i></button>
-      </div>
+      <div class="duo"><a class="tile v main" href="#bot"><span class="ic ai"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>Pair Bot</b><small>Number in, code out</small></a><button class="tile v" id="tBug" type="button" aria-haspopup="dialog"><span class="ic bug"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Pair Bug</b><small>Owner access only</small></button></div>
     </section>
     <section id="vBot" hidden>
       <a class="back" href="#pair">‹ Back</a>
@@ -222,6 +240,7 @@ main{padding-top:calc(22px + env(safe-area-inset-top))}
     </section>
   </div>
 </section>
+<button class="fab" id="aiBtn" type="button" aria-haspopup="dialog" aria-label="Open customer support AI"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Support</span></button>
 <p class="fine">Prefer Telegram pairing? <a href="https://t.me/Ceaserv1bot" target="_blank" rel="noopener">Use @Ceaserv1bot</a><br>Only pair a number you own or manage.</p>
 </main>
 
@@ -232,7 +251,7 @@ main{padding-top:calc(22px + env(safe-area-inset-top))}
 </div></dialog>
 
 <dialog id="chat" aria-label="Customer support AI"><button class="x" id="cx" type="button" aria-label="Close">×</button>
-  <div class="ch"><span class="ic ai">🤖</span><div><b>CEASER Assistant</b><span>Online · pairing help</span></div></div>
+  <div class="ch"><span class="ic ai"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>CEASER Assistant</b><span>Online · pairing help</span></div></div>
   <div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>
   <form id="cf" autocomplete="off"><input id="ci" placeholder="Ask how to pair…" maxlength="200"><button type="submit">Send</button></form>
 </dialog>
@@ -243,10 +262,9 @@ const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-moti
 (()=>{let ms=3600;try{if(sessionStorage.getItem('cz'))ms=1200;sessionStorage.setItem('cz','1')}catch(e){}if(reduce)ms=300;
 $('bn').innerHTML=[...'CEASER MD'].map((c,i)=>`<span style="animation-delay:${i*.1}s">${c===' '?'&nbsp;':c}</span>`).join('');
 if(!reduce)for(let i=0;i<20;i++){const d=document.createElement('i'),z=2+Math.random()*3;d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*8}s`;$('pt').appendChild(d)}
-const N=24,S=Array.from({length:N},()=>$('sg').appendChild(document.createElement('i')));
 const m=['Starting','Securing channel','Syncing relay','Loading console','Ready'],t0=Date.now();
-const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,p=t<1?Math.min(99,e*100):100,k=Math.floor(p/100*N);
-S.forEach((x,i)=>{x.classList.toggle('on',i<k);x.classList.toggle('hd',i===k&&p<100)});
+const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,p=t<1?Math.min(99,e*100):100;
+$('bf').style.width=p+'%';
 $('bp').textContent=Math.floor(p)+'%';$('bmsg').textContent=m[Math.min(4,Math.floor(p/22))];
 if(t>=1){clearInterval(iv);setTimeout(()=>{$('boot').classList.add('done');document.body.classList.add('ready')},450)}},50)})();
 
@@ -297,7 +315,7 @@ f.addEventListener('submit',async e=>{
 /* support AI (runs in the browser) */
 (()=>{const WA='https://wa.me/2347066248340',TG='https://t.me/Lord_CeAser_Himself',BOT='https://t.me/Ceaserv1bot',own=[['WhatsApp',WA],['Telegram',TG]];
 const KB=[
-[/^(hi|hello|hey|yo)\b/,'Hello! 👋 I can help you pair your WhatsApp. What do you need?'],
+[/^(hi|hello|hey|yo)\b/,'Hello! I can help you pair your WhatsApp. What do you need?'],
 [/already|logout|log out/,'If the number is already linked, remove it in <b>WhatsApp → Linked Devices</b> (or send the <b>logout</b> command), then get a new code.'],
 [/format|digits|country|number|plus|\+/,'Use your number <b>with country code, digits only</b>. No +, spaces or dashes. Example: <b>234810XXXXXXX</b>.'],
 [/not work|wrong|invalid|expire|fail|error|stuck|no code|problem|issue|can.?t/,'Try this:<ol><li>Codes last about a minute. Get a new one and type it fast.</li><li>Check the number matches your WhatsApp.</li><li>Remove old linked devices, update WhatsApp, try again.</li><li>Still stuck? Contact the owner.</li></ol>',own],
@@ -313,7 +331,7 @@ function add(c,h,a){const d=document.createElement('div');d.className='m '+c;if(
  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 function ask(q){q=q.trim();if(!q)return;add('u',q);const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
  const h=KB.find(e=>e[0].test(q.toLowerCase()));setTimeout(()=>{t.remove();h?add('b',h[1],h[2]):add('b','I can help with <b>how to pair</b>, <b>code problems</b>, <b>number format</b>, <b>Telegram pairing</b> or <b>contacting the owner</b>.')},700)}
-$('aiBtn').onclick=()=>{chat.showModal();if(!hi){hi=true;['How do I pair?','Code not working','Number format','Contact owner'].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);$('chips').appendChild(b)});add('b','Hi, I’m the <b>CEASER assistant</b> 🤖<br>Pick a topic or type your question.')}};
+$('aiBtn').onclick=()=>{chat.showModal();if(!hi){hi=true;['How do I pair?','Code not working','Number format','Contact owner'].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);$('chips').appendChild(b)});add('b','Hi, I’m the <b>CEASER assistant</b><br>Pick a topic or type your question.')}};
 $('cx').onclick=()=>chat.close();$('cf').addEventListener('submit',e=>{e.preventDefault();const v=inp.value;inp.value='';ask(v)})})();
 </script>
 </body>
