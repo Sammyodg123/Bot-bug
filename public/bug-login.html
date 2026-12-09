@@ -48,7 +48,20 @@ input::placeholder{color:#6e8296}
 <p class="error" id="error" role="status" aria-live="polite"></p>
 <button class="submit" id="submit" type="submit"><span>Continue to dashboard</span><b>↗</b></button>
 </form><div class="foot"><span>CEASER PRIVATE SYSTEM</span><span>ENCRYPTED SESSION</span></div>
-</section><a class="back" href="/">← Back to pairing</a></main>
+</section>
+<div class="contact-strip">
+  <div class="contact-copy"><b>Need access?</b><span>Contact the owner / developer for login assistance.</span></div>
+  <div class="contact-actions">
+    <a href="https://wa.me/2347066248340" target="_blank" rel="noopener" aria-label="Contact owner on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.1 21.7h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.5-4.4 9.9-9.8 9.9Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="https://t.me/Lord_CeAser_Himself" target="_blank" rel="noopener" aria-label="Contact owner on Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 1.6 20 22c-.3 1.5-1.1 1.9-2.3 1.2l-6.4-4.7-3.1 3c-.3.3-.6.6-1.2.6l.5-6.5L19.3 5.5c.5-.5-.1-.7-.8-.3L4.2 14.1l-6.3-2c-1.4-.4-1.4-1.4.3-2L21.9 1.6c1.2-.5 2.2.3 1.6 0Z"/></svg>
+      <span>Telegram</span>
+    </a>
+  </div>
+</div><a class="back" href="/">← Back to pairing</a></main>
 <script>
 const $=id=>document.getElementById(id);
 $('reveal').onclick=()=>{const p=$('password'),show=p.type==='password';p.type=show?'text':'password';$('reveal').textContent=show?'HIDE':'SHOW'};
@@ -69,4 +82,15 @@ h1{font-size:clamp(30px,7vw,37px)}
 .submit{height:58px;border-radius:16px;letter-spacing:.01em}
 .online{background:rgba(98,232,209,.09);box-shadow:0 0 22px rgba(98,232,209,.07)}
 @media(prefers-reduced-motion:reduce){.shell,.panel{animation:none!important}}
+</style>
+
+<style id="ceaser-contact-polish">
+.contact-strip{margin:14px 2px 0;padding:15px 16px;border:1px solid rgba(172,226,239,.23);border-radius:18px;background:linear-gradient(135deg,rgba(13,30,48,.73),rgba(5,18,31,.65));backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 15px 35px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07)}
+.contact-copy{display:grid;gap:3px;margin-bottom:11px}.contact-copy b{font-size:12px}.contact-copy span{color:#9fb4c7;font-size:10px;line-height:1.5}
+.contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.contact-actions a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid rgba(155,211,224,.2);border-radius:12px;background:rgba(255,255,255,.045);color:#d9f7f4;text-decoration:none;font-size:10px;font-weight:800;transition:transform .2s,border-color .2s,background .2s}
+.contact-actions a:active{transform:scale(.97);background:rgba(94,234,212,.1)}
+.contact-actions svg{width:17px;height:17px;fill:currentColor}
+.back{margin-top:13px}
+@media(min-width:520px){.contact-strip{display:flex;align-items:center;justify-content:space-between;gap:14px}.contact-copy{margin:0}.contact-actions{min-width:205px}}
 </style>
