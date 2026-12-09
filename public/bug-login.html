@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#07111c;--ink:#eff8ff;--muted:#9aafc2;--mint:#62e8d1;--blue:#69aaff;--line:rgba(173,211,232,.2);--sans:Manrope,system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--sans);color:var(--ink)}
 body{min-height:100svh;display:grid;place-items:center;overflow-x:hidden;padding:26px 18px;background:radial-gradient(ellipse at 18% 15%,rgba(71,121,207,.25),transparent 42%),radial-gradient(ellipse at 85% 85%,rgba(28,198,172,.18),transparent 44%),linear-gradient(145deg,#081222,#071a2a 55%,#062c32)}
-body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(132,220,229,.12);border-radius:50%;width:68vmax;height:68vmax;animation:orbit 34s linear infinite}
+.video-bg,.video-shade{position:fixed;inset:0;pointer-events:none}.video-bg{z-index:-2;overflow:hidden;background:#06101d}.video-bg video{width:100%;height:100%;object-fit:cover;object-position:center}.video-shade{z-index:-1;background:linear-gradient(180deg,rgba(4,10,22,.56),rgba(4,10,22,.74)),radial-gradient(ellipse at 50% 50%,rgba(5,16,28,.12),rgba(4,10,22,.48))}body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(132,220,229,.12);border-radius:50%;width:68vmax;height:68vmax;animation:orbit 34s linear infinite}
 body:before{top:-44vmax;right:-30vmax}body:after{bottom:-50vmax;left:-34vmax;width:78vmax;height:78vmax;animation-direction:reverse}
 @keyframes orbit{to{transform:rotate(360deg)}}
 .shell{width:min(100%,440px);position:relative;z-index:1;animation:enter .7s cubic-bezier(.2,.8,.2,1) both}
@@ -18,7 +18,7 @@ body:before{top:-44vmax;right:-30vmax}body:after{bottom:-50vmax;left:-34vmax;wid
 .online{display:flex;align-items:center;gap:8px;color:#b5f6e9;font:600 9px var(--mono);letter-spacing:.12em;padding:9px 12px;border:1px solid rgba(98,232,209,.25);border-radius:99px;background:rgba(98,232,209,.07)}
 .online i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px var(--mint)}}
-.panel{position:relative;overflow:hidden;padding:clamp(25px,7vw,38px);border:1px solid rgba(178,226,239,.26);border-radius:28px;background:linear-gradient(145deg,rgba(14,28,46,.66),rgba(5,17,29,.54));backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 30px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.11),0 0 42px rgba(71,190,190,.07)}
+.panel{position:relative;overflow:hidden;padding:clamp(25px,7vw,38px);border:1px solid rgba(178,226,239,.26);border-radius:28px;background:linear-gradient(145deg,rgba(14,28,46,.48),rgba(5,17,29,.38));backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 30px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.11),0 0 42px rgba(71,190,190,.07)}
 .panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 70%);transform:translateX(-110%);animation:shine 7s ease-in-out infinite;pointer-events:none}
 @keyframes shine{55%,100%{transform:translateX(110%)}}
 .kicker{color:var(--mint);font:700 9px var(--mono);letter-spacing:.24em}
@@ -38,7 +38,7 @@ input::placeholder{color:#6e8296}
 .foot a{color:#b8d4e7;text-decoration:none}
 .back{display:inline-flex;align-items:center;gap:8px;margin:17px 4px 0;color:#a9c3d6;text-decoration:none;font-size:12px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div>
 <main class="shell"><div class="top"><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="online"><i></i> PRIVATE ACCESS</div></div>
 <section class="panel">
 <div class="kicker">SECURE SIGN IN</div><h1>Welcome back.</h1><p class="sub">Log in to open your Pair Bug workspace and manage your linked WhatsApp session.</p>
@@ -57,3 +57,4 @@ try{const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':
 catch(e){err.textContent=e.message==='Failed to fetch'?'Server connection failed. Please try again.':e.message}
 finally{btn.disabled=false;btn.querySelector('span').textContent='Continue to dashboard'}});
 </script></body></html>
+<style>.panel{background:linear-gradient(145deg,rgba(14,28,46,.48),rgba(5,17,29,.34));border-color:rgba(178,226,239,.32);backdrop-filter:blur(25px) saturate(155%);-webkit-backdrop-filter:blur(25px) saturate(155%)}.shell{width:min(100%,460px)}.panel{padding:clamp(28px,8vw,42px)}</style>
