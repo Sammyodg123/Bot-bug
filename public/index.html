@@ -38,9 +38,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 a{color:inherit;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid var(--tl);outline-offset:3px}
 [hidden]{display:none!important}
 /* background photo */
-.photo{position:fixed;inset:0;z-index:-3;background:#000 url(bg.jpg) 50% 10%/cover no-repeat;filter:contrast(1.06);animation:kb 32s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.07)}}
-.veil{position:fixed;inset:0;z-index:-2;background:radial-gradient(70% 38% at 50% 100%,rgba(94,234,212,.2),transparent 70%),radial-gradient(60% 34% at 88% 0,rgba(96,165,250,.2),transparent 65%),linear-gradient(180deg,rgba(6,10,19,.28) 0,rgba(6,10,19,.54) 34%,rgba(6,10,19,.86) 66%,rgba(6,10,19,.95) 100%)}
+.photo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-3;background:#000 url(bg.jpg) 50% 12%/cover no-repeat;transform:translateZ(0);pointer-events:none}
+.veil{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;background:radial-gradient(70% 38% at 50% 100%,rgba(94,234,212,.2),transparent 70%),radial-gradient(60% 34% at 88% 0,rgba(96,165,250,.2),transparent 65%),linear-gradient(180deg,rgba(6,10,19,.28) 0,rgba(6,10,19,.54) 34%,rgba(6,10,19,.86) 66%,rgba(6,10,19,.95) 100%)}
 #net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.75}
 /* boot */
 #boot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 45% at 50% 40%,#0c1f2a,var(--bg));transition:opacity .8s,visibility .8s,transform .8s,filter .8s}
@@ -65,11 +64,11 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2
 .orb .dot{fill:var(--tl);filter:drop-shadow(0 0 6px var(--tl))}
 @keyframes sh{to{transform:translateX(120%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.pb{position:relative;width:min(200px,100%);height:3px;border-radius:9px;background:rgba(255,255,255,.1)}
-.pb i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#14b8a6,var(--tl),var(--bl),var(--tl));background-size:200% 100%;animation:flow 1.4s linear infinite}
-.pb i:after{content:'';position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(94,234,212,.25),0 0 18px 4px var(--tl)}
-@keyframes flow{to{background-position:200% 0}}
-.bm{display:flex;justify-content:space-between;width:min(200px,100%);font:600 11px var(--mono);color:var(--mu)}.bm b{color:var(--tl)}
+.tk{display:flex;gap:4px;align-items:flex-end;height:22px}
+.tk i{width:5px;height:8px;border-radius:3px;background:rgba(255,255,255,.12);transition:height .25s,background .25s,box-shadow .25s}
+.tk i.on{height:14px;background:var(--tl);box-shadow:0 0 8px rgba(94,234,212,.7)}
+.tk i.hd{height:22px;background:#fff;box-shadow:0 0 14px var(--tl)}
+.bm{display:flex;justify-content:space-between;width:212px;font:600 11px var(--mono);color:var(--mu)}.bm b{color:var(--tl)}
 /* layout */
 .wrap{width:min(560px,100%);margin:0 auto;padding:0 18px calc(90px + env(safe-area-inset-bottom))}
 .rv{opacity:0}.ready .rv{opacity:1;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0)*90ms)}
@@ -217,7 +216,7 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 <svg viewBox="0 0 230 230"><defs><path id="cp" d="M115,115 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
 <g class="spin1"><g class="spin2"><circle class="dash" cx="115" cy="115" r="76"/><text><textPath href="#cp" textLength="560" lengthAdjust="spacing">CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ </textPath></text><circle class="dot" cx="115" cy="25" r="3.5"/></g></g></svg>
 <div class="lg"><img src="logo.jpg" alt=""></div></div>
-<div class="pb"><i id="bf"></i></div><div class="bm"><span id="bmsg">Starting</span><b id="bp">0%</b></div></div></div>
+<div class="tk" id="tk"></div><div class="bm"><span id="bmsg">Starting</span><b id="bp">0%</b></div></div></div>
 <div class="photo" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div><canvas id="net" aria-hidden="true"></canvas>
 
 <div class="wrap">
@@ -310,9 +309,10 @@ const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-moti
 /* loading screen */
 (()=>{let ms=3200;try{if(sessionStorage.getItem('cz'))ms=1100;sessionStorage.setItem('cz','1')}catch(e){}if(reduce)ms=300;
 if(!reduce)for(let i=0;i<20;i++){const d=document.createElement('i'),z=2+Math.random()*3;d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*8}s`;$('pt').appendChild(d)}
+for(let q=0;q<24;q++)$('tk').appendChild(document.createElement('i'));
 const m=['Starting','Securing channel','Syncing relay','Loading console','Ready'],t0=Date.now();
 const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,p=t<1?Math.min(99,e*100):100;
-$('bf').style.width=p+'%';$('bp').textContent=Math.floor(p)+'%';$('bmsg').textContent=m[Math.min(4,Math.floor(p/22))];
+{const n=Math.floor(p/100*24),k=$('tk').children;for(let q=0;q<k.length;q++)k[q].className=q<n-1?'on':q===n-1?'hd':''}$('bp').textContent=Math.floor(p)+'%';$('bmsg').textContent=m[Math.min(4,Math.floor(p/22))];
 if(t>=1){clearInterval(iv);setTimeout(()=>{$('boot').classList.add('done');document.body.classList.add('ready');typer()},450)}},50)})();
 
 /* typing headline */
