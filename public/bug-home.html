@@ -43,7 +43,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 <script>
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
-$('name').textContent=username||'—';$('accountName').textContent=username||'—';$('avatar').textContent=(username||'C').slice(0,1).toUpperCase();
+$('name').textContent=username||'—';$('accountName').textContent=username||'—';
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
 function empty(title,detail){const d=document.createElement('div');d.className='empty';const b=document.createElement('b');b.textContent=title;const s=document.createElement('span');s.textContent=detail;d.append(b,s);return d}
 async function load(){const box=$('sessions');box.replaceChildren(empty('Loading session…','Checking the secure relay.'));
