@@ -177,23 +177,28 @@ app.post('/api/bug/login', (req, res) => {
 });
 app.post('/api/auth/logout', (_req, res) => res.json({ ok: true }));
 
-app.post('/api/request-pair', requireUser, (req, res) => {
-  if (req.user.admin) return res.status(403).json({ error: 'Admin accounts are view-only.' });
-  const { name, kind } = req.user;
+// Pairing is open: no account needed. Rate limited per IP; job ids are random and unguessable.
+const pairTries = new Map();
+function pairLimited(req, res) {
+  const now = Date.now(), t = pairTries.get(req.ip) || { n: 0, reset: now + 10 * 60 * 1000 };
+  if (now > t.reset) { t.n = 0; t.reset = now + 10 * 60 * 1000; }
+  t.n++; pairTries.set(req.ip, t);
+  if (t.n > 8) { res.status(429).json({ error: 'Too many requests. Please wait a few minutes.' }); return true; }
+  return false;
+}
+setInterval(() => { const now = Date.now(); for (const [ip, t] of pairTries) if (now > t.reset) pairTries.delete(ip); }, 60000).unref?.();
+app.post('/api/request-pair', (req, res) => {
+  if (pairLimited(req, res)) return;
   const phone = String(req.body.phone || '').replace(/\D/g, '');
   if (!/^\d{10,15}$/.test(phone)) return res.status(400).json({ error: 'Enter a valid number with country code, digits only.' });
-  if (kind === 'bug') {   // exactly 1 bug bot per account
-    const owned = Object.values(owners.bug.d).filter(o => o.user === name).length;
-    const active = [...jobs.values()].filter(j => j.kind === 'bug' && j.user === name && (j.status === 'pending' || j.status === 'sent')).length;
-    if (owned + active >= 1) return res.status(400).json({ error: 'Bug accounts can pair only 1 bot. Delete the current session first.' });
-  }
+  for (const [id, j] of jobs) if (j.kind === 'bot' && j.phone === phone && (j.status === 'pending' || j.status === 'sent') && Date.now() - j.createdAt < 60000) return res.json({ id, expiresIn: JOB_TTL_MS });
   const id = crypto.randomBytes(12).toString('hex');
-  jobs.set(id, { phone, kind, user: name, status: 'pending', createdAt: Date.now() });
+  jobs.set(id, { phone, kind: 'bot', user: 'guest', status: 'pending', createdAt: Date.now() });
   res.json({ id, expiresIn: JOB_TTL_MS });
 });
-app.get('/api/job/:id', requireUser, (req, res) => {
+app.get('/api/job/:id', (req, res) => {
   const j = jobs.get(req.params.id);
-  if (!j || j.user !== req.user.name || j.kind !== req.user.kind) return res.status(404).json({ error: 'expired, please try again' });
+  if (!j || j.kind !== 'bot') return res.status(404).json({ error: 'expired, please try again' });
   res.json({ status: j.status, displayCode: j.displayCode || null, error: j.error || null, sessionName: j.sessionName || null });
 });
 
