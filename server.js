@@ -211,9 +211,22 @@ app.post('/api/bug/login', (req, res) => {
       fail(req);
       return res.status(401).json({ error: 'Your access has expired.' });
     }
-    if (!existing.salt || !existing.hash || !safeEqual(hashPw(supplied, existing.salt), existing.hash)) {
-      fail(req);
-      return res.status(401).json({ error: 'Wrong username or password.' });
+    if (existing.salt && existing.hash) {
+      if (!safeEqual(hashPw(supplied, existing.salt), existing.hash)) {
+        fail(req);
+        return res.status(401).json({ error: 'Wrong username or password.' });
+      }
+    } else {
+      // Migrate accounts created before reusable password hashes were stored.
+      const oldLicense = licenses.d[existing.licenseId];
+      if (!oldLicense || oldLicense.claimedBy !== u || !safeEqual(oldLicense.keyHash, keyHash(supplied))) {
+        fail(req);
+        return res.status(401).json({ error: 'Wrong username or password.' });
+      }
+      const salt = crypto.randomBytes(16).toString('hex');
+      existing.salt = salt;
+      existing.hash = hashPw(supplied, salt);
+      users.bug.save();
     }
     return res.json({ token: sign('bug', u), username: u, expiresAt: existing.expiresAt || null });
   }
