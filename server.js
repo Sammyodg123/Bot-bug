@@ -16,7 +16,19 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
+// Home page: inject the site's real address into the link-preview (thumbnail) tags.
+// og:image must be an absolute URL, so it is filled in per request. Set PUBLIC_URL to force a domain.
+const INDEX_FILE = path.join(__dirname, 'public', 'index.html');
+const PUBLIC_URL = String(process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, '');
+function sendIndex(req, res, next) {
+  let html;
+  try { html = fs.readFileSync(INDEX_FILE, 'utf8'); } catch (_) { return next(); }
+  const host = String(req.get('host') || '');
+  const origin = PUBLIC_URL || (/^[a-z0-9.\-:]+$/i.test(host) ? req.protocol + '://' + host : '');
+  res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }).send(html.split('__ORIGIN__').join(origin));
+}
+app.get(['/', '/index.html'], sendIndex);
+app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: '1h', index: false }));
 
 // ---- secrets: bot and bug are fully separate ----
 const POLL_SECRET = process.env.WEBPAIR_SECRET || 'change-me';          // bot host -> relay
