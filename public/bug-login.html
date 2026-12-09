@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111c"><title>Pair Bug Login · CEASER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07111c;--ink:#eff8ff;--muted:#9aafc2;--mint:#62e8d1;--blue:#69aaff;--line:rgba(173,211,232,.2);--sans:Manrope,system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--sans);color:var(--ink)}
+body{min-height:100svh;display:grid;place-items:center;overflow-x:hidden;padding:26px 18px;background:radial-gradient(ellipse at 18% 15%,rgba(71,121,207,.25),transparent 42%),radial-gradient(ellipse at 85% 85%,rgba(28,198,172,.18),transparent 44%),linear-gradient(145deg,#081222,#071a2a 55%,#062c32)}
+body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(132,220,229,.12);border-radius:50%;width:68vmax;height:68vmax;animation:orbit 34s linear infinite}
+body:before{top:-44vmax;right:-30vmax}body:after{bottom:-50vmax;left:-34vmax;width:78vmax;height:78vmax;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.shell{width:min(100%,440px);position:relative;z-index:1;animation:enter .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 4px 16px}
+.brand{font-size:13px;font-weight:800;letter-spacing:.2em}.brand span{color:var(--mint)}
+.online{display:flex;align-items:center;gap:8px;color:#b5f6e9;font:600 9px var(--mono);letter-spacing:.12em;padding:9px 12px;border:1px solid rgba(98,232,209,.25);border-radius:99px;background:rgba(98,232,209,.07)}
+.online i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px var(--mint)}}
+.panel{position:relative;overflow:hidden;padding:clamp(25px,7vw,38px);border:1px solid rgba(178,226,239,.26);border-radius:28px;background:linear-gradient(145deg,rgba(14,28,46,.66),rgba(5,17,29,.54));backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 30px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.11),0 0 42px rgba(71,190,190,.07)}
+.panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 70%);transform:translateX(-110%);animation:shine 7s ease-in-out infinite;pointer-events:none}
+@keyframes shine{55%,100%{transform:translateX(110%)}}
+.kicker{color:var(--mint);font:700 9px var(--mono);letter-spacing:.24em}
+h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.055em;line-height:1.15;margin:11px 0 8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 28px}
+label{display:block;margin:17px 2px 8px;color:#c6d7e5;font-size:11px;font-weight:700;letter-spacing:.04em}
+.input{height:56px;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid var(--line);border-radius:15px;background:rgba(1,8,17,.3);transition:.2s}
+.input:focus-within{border-color:var(--mint);box-shadow:0 0 0 4px rgba(98,232,209,.09),0 0 25px rgba(98,232,209,.08)}
+.input .symbol{color:var(--mint);font:700 17px var(--mono)}
+input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 14px var(--sans)}
+input::placeholder{color:#6e8296}
+.reveal{padding:8px;color:#a8bfd0;font-size:11px}
+.error{min-height:20px;margin:10px 2px 0;color:#ff9eaa;font-size:11px}
+.submit{width:100%;height:55px;margin-top:9px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;border-radius:15px;background:linear-gradient(105deg,#55dfc9,#69aaff);color:#061724;font-size:14px;font-weight:800;box-shadow:0 12px 28px rgba(71,195,195,.18);transition:transform .2s,filter .2s}
+.submit:active{transform:scale(.985)}.submit:disabled{opacity:.65}
+.foot{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 0;color:#8098ad;font:500 9px var(--mono);letter-spacing:.08em}
+.foot a{color:#b8d4e7;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;margin:17px 4px 0;color:#a9c3d6;text-decoration:none;font-size:12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="shell"><div class="top"><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="online"><i></i> PRIVATE ACCESS</div></div>
+<section class="panel">
+<div class="kicker">SECURE SIGN IN</div><h1>Welcome back.</h1><p class="sub">Log in to open your Pair Bug workspace and manage your linked WhatsApp session.</p>
+<form id="login" autocomplete="on">
+<label for="username">USERNAME</label><div class="input"><span class="symbol">@</span><input id="username" name="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Your username" required></div>
+<label for="password">PASSWORD</label><div class="input"><span class="symbol">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button class="reveal" type="button" id="reveal">SHOW</button></div>
+<p class="error" id="error" role="status" aria-live="polite"></p>
+<button class="submit" id="submit" type="submit"><span>Continue to dashboard</span><b>↗</b></button>
+</form><div class="foot"><span>CEASER PRIVATE SYSTEM</span><span>ENCRYPTED SESSION</span></div>
+</section><a class="back" href="/">← Back to pairing</a></main>
+<script>
+const $=id=>document.getElementById(id);
+$('reveal').onclick=()=>{const p=$('password'),show=p.type==='password';p.type=show?'text':'password';$('reveal').textContent=show?'HIDE':'SHOW'};
+$('login').addEventListener('submit',async e=>{e.preventDefault();const btn=$('submit'),err=$('error');err.textContent='';btn.disabled=true;btn.querySelector('span').textContent='Verifying access…';
+try{const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),pin:$('password').value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Unable to sign in.');sessionStorage.setItem('ceaser_bug_token',d.token);sessionStorage.setItem('ceaser_bug_user',d.username);location.replace('/bug-home.html')}
+catch(e){err.textContent=e.message==='Failed to fetch'?'Server connection failed. Please try again.':e.message}
+finally{btn.disabled=false;btn.querySelector('span').textContent='Continue to dashboard'}});
+</script></body></html>
