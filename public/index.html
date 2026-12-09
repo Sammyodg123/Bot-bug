@@ -100,15 +100,19 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2
 .orb{display:none}
 .boot-title{font:800 22px/1 var(--sans);letter-spacing:.28em;color:#f4f8ff;text-shadow:0 0 24px rgba(68,166,255,.32)}
 .boot-title span{color:#62d8ff}
-.eye-mark{display:flex;align-items:center;justify-content:center;gap:12px;height:62px;filter:drop-shadow(0 0 18px rgba(56,168,255,.26))}
-.eye-mark .eye{position:relative;width:66px;height:31px;display:block;overflow:hidden;clip-path:polygon(0 50%,10% 17%,29% 2%,50% 0,71% 2%,90% 17%,100% 50%,90% 83%,71% 98%,50% 100%,29% 98%,10% 83%);background:linear-gradient(135deg,#effaff,#72d5ff 48%,#3978ff);animation:eyeBlink 5.4s ease-in-out infinite}
-.eye-mark .eye:nth-child(2){animation-delay:.16s}
-.eye-mark .eye:before{content:"";position:absolute;inset:3px;background:#071323;clip-path:inherit}
-.eye-mark .eye i{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff 0 10%,#b8f5ff 13%,#36b8ff 42%,#1249b7 74%);box-shadow:0 0 12px #4ccfff,0 0 26px rgba(64,166,255,.85);animation:eyeLook 3.4s ease-in-out infinite alternate}
-.eye-mark .eye:after{content:"";position:absolute;inset:0;background:#050812;transform:scaleY(0);transform-origin:top;animation:eyeLid 5.4s ease-in-out infinite}
-@keyframes eyeLook{0%{margin-left:-9px}100%{margin-left:9px}}
-@keyframes eyeBlink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.82)}}
-@keyframes eyeLid{0%,42%,46%,100%{transform:scaleY(0)}44%{transform:scaleY(1)}}
+.eye-mark{display:flex;align-items:center;justify-content:center;gap:18px;height:76px;filter:drop-shadow(0 0 13px rgba(198,112,255,.24));perspective:260px}
+.eye-mark .eye{position:relative;width:82px;height:38px;display:block;overflow:hidden;clip-path:polygon(0 50%,8% 27%,23% 9%,42% 1%,58% 1%,77% 9%,92% 27%,100% 50%,91% 73%,75% 91%,56% 99%,42% 99%,23% 91%,8% 73%);background:linear-gradient(180deg,#fff 0%,#f5eaff 55%,#cbb9e8 100%);box-shadow:inset 0 0 8px rgba(255,255,255,.9);animation:animeEyeBlink 6.2s cubic-bezier(.6,0,.3,1) infinite}
+.eye-mark .eye:nth-child(2){animation-delay:.08s}
+.eye-mark .eye:before{content:"";position:absolute;inset:2px;background:linear-gradient(180deg,#fff 0%,#f4efff 100%);clip-path:inherit}
+.eye-mark .eye i{position:absolute;z-index:2;left:50%;top:50%;width:25px;height:25px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 27%,#fff 0 5%,#ffb2c7 7%,#f34b55 18%,#9e101f 47%,#230b22 70%,#080611 73%);box-shadow:0 0 8px rgba(255,58,83,.7),0 0 20px rgba(255,38,85,.35);animation:irisShift 6.2s ease-in-out infinite}
+.eye-mark .eye i:before{content:"";position:absolute;inset:-1px;border-radius:50%;background:repeating-conic-gradient(from 8deg,rgba(255,235,245,.0) 0 8deg,rgba(255,221,235,.8) 9deg 11deg,transparent 12deg 20deg);mix-blend-mode:screen;animation:irisSpin 3s linear infinite}
+.eye-mark .eye i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(255,255,255,.8);box-shadow:0 0 0 3px rgba(255,90,120,.22),0 0 0 6px rgba(80,20,70,.3)}
+.eye-mark .eye:after{content:"";position:absolute;z-index:4;inset:0;background:#080611;transform:scaleY(0);transform-origin:top;animation:animeLid 6.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes irisShift{0%,8%,68%,100%{width:25px;height:25px;background:radial-gradient(circle at 35% 27%,#fff 0 5%,#ffb2c7 7%,#f34b55 18%,#9e101f 47%,#230b22 70%,#080611 73%);box-shadow:0 0 8px rgba(255,58,83,.7),0 0 20px rgba(255,38,85,.35)}20%,58%{width:31px;height:31px;background:repeating-radial-gradient(circle at center,#f9eaff 0 1px,#c48bff 2px 3px,#6d36aa 4px 5px,#180d2c 6px 7px);box-shadow:0 0 12px rgba(211,151,255,.9),0 0 28px rgba(171,91,255,.65)}}
+@keyframes irisSpin{to{transform:rotate(360deg)}}
+@keyframes animeEyeBlink{0%,9%,63%,100%{transform:scaleY(1)}13%,59%{transform:scaleY(.94)}66%{transform:scaleY(.04)}70%{transform:scaleY(1)}}
+@keyframes animeLid{0%,9%,63%,100%{transform:scaleY(0)}66%,68%{transform:scaleY(1)}70%{transform:scaleY(0)}}
+@media(max-width:420px){.eye-mark{gap:12px}.eye-mark .eye{width:72px;height:34px}}
 .tk{width:230px;height:5px;background:rgba(180,210,255,.12);box-shadow:0 0 0 1px rgba(104,183,255,.1),0 0 24px rgba(45,142,255,.1)}
 .tk:before{background:linear-gradient(90deg,#43d7ff,#4e8dff 55%,#b6f5ff);box-shadow:0 0 14px rgba(70,174,255,.7);position:relative;z-index:1}
 .tk:after{content:"";position:absolute;top:0;bottom:0;width:46px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-50px);animation:barGlint 1.7s ease-in-out infinite;pointer-events:none}
