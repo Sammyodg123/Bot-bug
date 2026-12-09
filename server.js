@@ -139,7 +139,7 @@ function readToken(tok) {
     if (!safeEqual(sig, crypto.createHmac('sha256', TOKEN_SECRET[k]).update(p).digest('base64url'))) return null;
     const d = JSON.parse(Buffer.from(p, 'base64url').toString());
     if (!d.exp || d.exp < Date.now()) return null;
-    if (d.a) { if (!ADMIN_CODE) return null; return { name: 'admin', kind: k, admin: true }; }
+    if (d.a) { if (!ADMIN_CODE && !BUG_PIN) return null; return { name: 'admin', kind: k, admin: true }; }
     if (!users[k].d[d.u]) return null;
     if (users[k].d[d.u].expiresAt && users[k].d[d.u].expiresAt <= Date.now()) return null;
     return { name: d.u, kind: k, admin: false };
