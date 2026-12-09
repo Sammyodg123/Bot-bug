@@ -91,6 +91,18 @@
 .bug-refresh:active,.bug-delete:active{transform:scale(.98)}
 @media(max-width:380px){.bug-heading h3{font-size:20px}.bug-profile{padding:11px}.bug-phone{font-size:14px}}
 
+
+.bug-pair-form{margin-top:13px;padding:13px;border:1px solid rgba(94,234,212,.2);border-radius:16px;background:rgba(94,234,212,.045);animation:rise .35s ease}
+.bug-pair-hint{display:block;margin:7px 2px;color:var(--mu);font-size:10px}
+.bug-pair-form .go{margin-top:10px}
+.bug-pair-message{min-height:14px;margin:7px 2px 0;color:var(--mu);font:500 10px var(--mono)}
+.bug-pair-message.err{color:var(--red)}
+.bug-pair-code{margin-top:12px;padding:13px;border:1px solid rgba(94,234,212,.32);border-radius:13px;background:rgba(94,234,212,.08);text-align:center}
+.bug-pair-code>small{display:block;color:var(--tl);font:700 8px var(--mono);letter-spacing:.18em}
+.bug-pair-code>b{display:block;margin:8px 0;color:#e9ffff;font:800 25px var(--mono);letter-spacing:.15em}
+.bug-pair-code button{padding:7px 14px;border:1px solid rgba(94,234,212,.4);border-radius:9px;color:var(--tl);font-size:10px;font-weight:700}
+.bug-pair-code p{margin:9px 0 0;color:var(--mu);font-size:10px}
+
 </style></noscript>
 <style>
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -472,6 +484,14 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
           <div class="bug-profile"><span class="bug-avatar"><img src="logo.jpg" alt=""></span><span class="bug-profile-copy"><small>LOGGED IN AS</small><b id="bugName">—</b><em id="bugPhone">No number linked yet</em></span><span class="bug-account-dot"></span></div>
           <div class="bug-section-head"><span>LINKED SESSION</span><span class="bug-limit">1 NUMBER MAX</span></div>
           <div id="bugSessions" class="bug-sessions"><div class="bug-empty"><span class="bug-loader"></span><b>Checking your session</b><small>Connecting to the secure relay…</small></div></div>
+          <form id="bugPairForm" class="bug-pair-form" hidden>
+            <label for="bugPhoneInput">WhatsApp number</label>
+            <div class="bug-input"><span>+</span><input id="bugPhoneInput" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="234810XXXXXXX" required></div>
+            <small class="bug-pair-hint">Country code first · 10–15 digits · One number only</small>
+            <button class="go" id="bugPairButton" type="submit">Pair this number <span>↗</span></button>
+            <p class="bug-pair-message" id="bugPairMessage" role="status" aria-live="polite"></p>
+            <div id="bugPairCode" class="bug-pair-code" hidden><small>YOUR PAIRING CODE</small><b id="bugPairCodeValue"></b><button type="button" id="bugCopyCode">Copy code</button><p>WhatsApp → Linked Devices → Link a device → Link with phone number instead.</p></div>
+          </form>
           <p class="bug-note">You can manage one Pair Bug number at a time. Delete the current session before connecting another.</p>
           <button type="button" id="bugRefresh" class="bug-refresh">↻ Refresh session</button>
         </div>
@@ -584,7 +604,8 @@ $('sBot').onclick=()=>tabs(true);$('sBug').onclick=()=>tabs(false);
    if(!r.ok)throw new Error(d.error||'Could not load sessions.');
    box.replaceChildren();
    $('bugPhone').textContent=d.sessions?.length?d.sessions[0].phone||'Number unavailable':'No number linked yet';
-   if(!d.sessions?.length){box.append(empty('No active Pair Bug session','Your linked number will appear here when the Bug host reports it.'));return}
+   $('bugPairForm').hidden=!!d.sessions?.length;
+   if(!d.sessions?.length){box.append(empty('No active Pair Bug session','Pair your one allowed number below to get started.'));return}
    d.sessions.slice(0,1).forEach(session=>{
     const card=document.createElement('article');card.className='bug-session';
     const top=document.createElement('div');top.className='bug-session-top';
@@ -599,6 +620,32 @@ $('sBot').onclick=()=>tabs(true);$('sBug').onclick=()=>tabs(false);
    });
   }catch(err){box.replaceChildren(empty('Could not load session',err.message))}
  }
+ let bugPairTimer=null;
+ async function pollBugJob(id,attempt=0){
+  if(attempt>55){$('bugPairMessage').textContent='Pairing timed out. Please try again.';$('bugPairMessage').classList.add('err');$('bugPairButton').disabled=false;return}
+  try{
+   const r=await fetch('/api/bug/job/'+encodeURIComponent(id),{headers:authHeaders(),cache:'no-store'});const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(d.error||'Could not check pairing status.');
+   if(d.status==='done'){
+    $('bugPairMessage').textContent='Code generated. Link it in WhatsApp now.';
+    $('bugPairCodeValue').textContent=d.displayCode||'';
+    $('bugPairCode').hidden=false;$('bugPairButton').disabled=false;$('bugPairButton').textContent='Refresh dashboard';
+    $('bugPairButton').onclick=async e=>{e.preventDefault();$('bugPairButton').onclick=null;$('bugPairButton').textContent='Pair this number';await loadSessions()};
+    return;
+   }
+   if(d.status==='error')throw new Error(d.error||'Pairing failed.');
+   $('bugPairMessage').textContent=d.status==='sent'?'Generating your pairing code…':'Waiting for the Bug host…';
+   bugPairTimer=setTimeout(()=>pollBugJob(id,attempt+1),2000);
+  }catch(err){$('bugPairMessage').textContent=err.message;$('bugPairMessage').classList.add('err');$('bugPairButton').disabled=false}
+ }
+ $('bugPairForm').addEventListener('submit',async e=>{
+  e.preventDefault();const phone=$('bugPhoneInput').value.replace(/\D/g,'');
+  if(!/^\d{10,15}$/.test(phone)){$('bugPairMessage').textContent='Enter 10–15 digits including your country code.';$('bugPairMessage').classList.add('err');return}
+  clearTimeout(bugPairTimer);$('bugPairMessage').classList.remove('err');$('bugPairMessage').textContent='Sending secure pairing request…';$('bugPairCode').hidden=true;$('bugPairButton').disabled=true;$('bugPairButton').textContent='Working…';
+  try{const r=await fetch('/api/bug/request-pair',{method:'POST',headers:authHeaders(),body:JSON.stringify({phone})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Pairing request failed.');pollBugJob(d.id)}
+  catch(err){$('bugPairMessage').textContent=err.message;$('bugPairMessage').classList.add('err');$('bugPairButton').disabled=false;$('bugPairButton').textContent='Pair this number'}
+ });
+ $('bugCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('bugPairCodeValue').textContent);$('bugCopyCode').textContent='Copied ✓';setTimeout(()=>$('bugCopyCode').textContent='Copy code',1500)}catch(e){}};
  $('bugRefresh').onclick=loadSessions;
  if(bugToken&&bugUsername)signedIn(bugUsername);
 })();
