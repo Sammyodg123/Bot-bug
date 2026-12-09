@@ -413,7 +413,7 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 <svg viewBox="0 0 230 230"><defs><path id="cp" d="M115,115 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
 <g class="spin1"><g class="spin2"><circle class="dash" cx="115" cy="115" r="76"/><text><textPath href="#cp" textLength="560" lengthAdjust="spacing">CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ </textPath></text><circle class="dot" cx="115" cy="25" r="3.5"/></g></g></svg>
 <div class="lg"><img src="logo.jpg" alt=""></div></div>
-<div class="loader-emblem" aria-label="CEASER BOT"><div class="emblem-aura"></div><svg class="emblem-ring" viewBox="0 0 220 220" aria-hidden="true"><defs><path id="ceaserOrbit" d="M110 110 m-88 0 a88 88 0 1 1 176 0 a88 88 0 1 1 -176 0"/></defs><circle class="orbit-track" cx="110" cy="110" r="88"/><text><textPath href="#ceaserOrbit" textLength="520" lengthAdjust="spacing">CEASER  •  BOT  •  CEASER  •  BOT  •  </textPath></text><circle class="orbit-dot" cx="110" cy="22" r="3.2"/></svg><div class="emblem-core"><img src="logo.jpg" alt="CEASER logo"></div><span class="emblem-spark spark-one"></span><span class="emblem-spark spark-two"></span></div><div class="boot-title">CEASER <span>BOT</span></div><div class="boot-status" id="bootStatus">Initializing your connection...</div><div class="tk" id="tk"></div><div class="bm"><span id="bmsg">INITIALIZING</span><b id="bp">0%</b></div></div></div>
+<div class="boot-title">CEASER</div><div class="boot-status" id="bootStatus">Initializing your connection...</div><div class="tk" id="tk"></div><div class="bm"><span id="bmsg">INITIALIZING</span><b id="bp">0%</b></div></div></div>
 <div class="photo" aria-hidden="true"><video class="photo-video" autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="veil" aria-hidden="true"></div><canvas id="net" aria-hidden="true"></canvas>
 
 <div class="wrap">
@@ -427,7 +427,7 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 <section id="vHome">
   <div class="eyebrow rv" style="--d:1">Private pairing console</div>
   <h1 class="rv" style="--d:2">Connect once.<span class="ty"><span class="g" id="tw">Pair</span><i class="caret"></i></span></h1>
-  <p class="lead rv" style="--d:3">Pick an option below. <b>Pair Bot</b> links your own WhatsApp account with a short-lived code.</p>
+  <p class="lead rv" style="--d:3">Pick an option below. <b>Pair Bot / Bugs</b> links your own WhatsApp account with a short-lived code.</p>
   <div class="chips rv" style="--d:4"><span class="chip" style="--c:#5eead4"><i></i>No QR scan</span><span class="chip" style="--c:#60a5fa"><i></i>Instant codes</span><span class="chip" style="--c:#a78bfa"><i></i>Private sessions</span></div>
 
   <a class="hero-card rv" style="--d:5" href="#pair">
@@ -458,7 +458,7 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
     <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">ceaser://pair-console</span><span class="mini" id="live2"><i></i><span id="live2Txt">online</span></span></div>
     <div class="cb">
       <div class="ch1"><span class="mark"><img src="logo.jpg" alt=""></span><div><h2>Link your WhatsApp</h2><p>No QR scan. Just your number.</p></div></div>
-      <div class="seg" role="tablist"><button class="on" id="sBot" type="button" role="tab">Pair Bot</button><button id="sBug" type="button" role="tab">Pair Bug</button></div>
+      <div class="seg" role="tablist"><button class="on" id="sBot" type="button" role="tab">Pair Bot</button><button id="sBug" type="button" role="tab">Pair Bugs</button></div>
 
       <div id="pBot">
         <form id="f" novalidate>
@@ -520,7 +520,7 @@ const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-moti
 })();
 
 /* typing headline */
-function typer(){const el=$('tw'),W=['Pair','Auto','Instant','Secure'];if(reduce){el.textContent='Pair';return}
+function typer(){const el=$('tw'),W=['Pair Bot','Pair Bugs','Instant','Secure'];if(reduce){el.textContent='Pair';return}
 let w=0,i=0,del=false;el.textContent='';
 (function tick(){const word=W[w];i+=del?-1:1;el.textContent=word.slice(0,i);let d=del?55:95;
 if(!del&&i===word.length){del=true;d=1600}else if(del&&i===0){del=false;w=(w+1)%W.length;d=380}setTimeout(tick,d)})()}
@@ -623,3 +623,16 @@ $('cx').onclick=()=>chat.close();$('cf').addEventListener('submit',e=>{e.prevent
 </script>
 </body>
 </html>
+
+<style>
+/* Wordmark-only loader */
+#boot .bin{gap:22px}
+#boot .boot-title{font-size:clamp(28px,8vw,38px);letter-spacing:.32em;color:#f5fbff;text-shadow:0 0 28px rgba(94,234,212,.32);animation:wordmarkPulse 2.8s ease-in-out infinite}
+#boot .boot-title span{display:none}
+#boot .loader-emblem,#boot .orb{display:none!important}
+@keyframes wordmarkPulse{0%,100%{opacity:.82;filter:drop-shadow(0 0 5px rgba(94,234,212,.12));transform:scale(.99)}50%{opacity:1;filter:drop-shadow(0 0 16px rgba(94,234,212,.34));transform:scale(1.025)}}
+#boot .tk{width:min(250px,70vw);height:5px}
+#boot .bm{width:min(250px,70vw)}
+/* Consistent translucent video background behind both pairing choices */
+.photo-video{object-position:center center}
+</style>
