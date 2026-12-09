@@ -141,6 +141,7 @@ function readToken(tok) {
     if (!d.exp || d.exp < Date.now()) return null;
     if (d.a) { if (!ADMIN_CODE) return null; return { name: 'admin', kind: k, admin: true }; }
     if (!users[k].d[d.u]) return null;
+    if (users[k].d[d.u].expiresAt && users[k].d[d.u].expiresAt <= Date.now()) return null;
     return { name: d.u, kind: k, admin: false };
   } catch (_) { return null; }
 }
