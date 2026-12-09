@@ -455,10 +455,10 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 <section id="vPair" hidden>
   <a class="back" href="#">‹ Back</a>
   <div class="cons"><div class="cin">
-    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">ceaser://pair-console</span><span class="mini" id="live2"><i></i><span id="live2Txt">online</span></span></div>
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">CEASER / PAIR CONSOLE</span><span class="mini" id="live2"><i></i><span id="live2Txt">online</span></span></div>
     <div class="cb">
-      <div class="ch1"><span class="mark"><img src="logo.jpg" alt=""></span><div><h2>Link your WhatsApp</h2><p>No QR scan. Just your number.</p></div></div>
-      <div class="seg" role="tablist"><button class="on" id="sBot" type="button" role="tab">Pair Bot</button><button id="sBug" type="button" role="tab">Pair Bugs</button></div>
+      <div class="ch1"><div class="pair-title"><span class="pair-kicker">SECURE CONNECTION</span><h2>Link your WhatsApp</h2><p>No QR scan. Just your number.</p></div><span class="pair-live"><i></i> RELAY READY</span></div>
+      <div class="seg" role="tablist" aria-label="Choose pairing type"><button class="on" id="sBot" type="button" role="tab" aria-selected="true">PAIR BOT</button><button id="sBug" type="button" role="tab" aria-selected="false">PAIR BUGS <span class="private-tag">PRIVATE</span></button></div>
 
       <div id="pBot">
         <form id="f" novalidate>
@@ -556,7 +556,7 @@ const vH=$('vHome'),vP=$('vPair'),ph=$('ph');
 function route(){const p=/^#(pair|bot)$/.test(location.hash);vH.hidden=p;vP.hidden=!p;scrollTo(0,0);
 if(p&&document.body.classList.contains('ready')&&!$('pBot').hidden&&$('f').offsetParent)setTimeout(()=>ph.focus({preventScroll:true}),400)}
 addEventListener('hashchange',route);route();
-const tabs=()=>{$('sBot').classList.add('on');$('sBug').classList.remove('on');$('pBot').hidden=false};
+const tabs=()=>{$('sBot').classList.add('on');$('sBot').setAttribute('aria-selected','true');$('sBug').classList.remove('on');$('sBug').setAttribute('aria-selected','false');$('pBot').hidden=false};
 $('sBot').onclick=tabs;
 $('sBug').onclick=()=>{location.href='/bug-login.html'};
 
@@ -635,4 +635,52 @@ $('cx').onclick=()=>chat.close();$('cf').addEventListener('submit',e=>{e.prevent
 #boot .bm{width:min(250px,70vw)}
 /* Consistent translucent video background behind both pairing choices */
 .photo-video{object-position:center center}
+</style>
+
+<style id="ceaser-final-refresh">
+/* CEASER loading screen: wordmark + animated neon progress rail */
+#boot{background:radial-gradient(ellipse at 50% 42%,rgba(22,83,104,.35),transparent 56%),#050a13!important}
+#boot .bin{width:min(340px,84vw);gap:19px}
+#boot .orb,#boot .loader-emblem{display:none!important}
+#boot .boot-title{display:block!important;font:800 clamp(27px,8vw,37px)/1 var(--sans);letter-spacing:.32em;color:#f4ffff;text-shadow:0 0 14px rgba(94,234,212,.4),0 0 36px rgba(96,165,250,.2);animation:ceaserWordGlow 2.6s ease-in-out infinite}
+@keyframes ceaserWordGlow{0%,100%{opacity:.84;filter:drop-shadow(0 0 4px rgba(94,234,212,.18));transform:translateY(0)}50%{opacity:1;filter:drop-shadow(0 0 17px rgba(94,234,212,.52));transform:translateY(-2px)}}
+#boot .boot-status{color:#b6ccdc;font:500 10px var(--mono);letter-spacing:.1em}
+#boot .tk{position:relative!important;display:block!important;width:min(280px,74vw)!important;height:7px!important;overflow:hidden!important;border:1px solid rgba(135,222,232,.23);border-radius:99px;background:rgba(184,220,235,.1)!important;box-shadow:0 0 0 4px rgba(94,234,212,.035),0 0 26px rgba(57,199,213,.12)!important}
+#boot .tk:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--load,0%);height:100%;border-radius:inherit;background:linear-gradient(90deg,#45e6cb 0%,#55bfff 52%,#d3ffff 100%)!important;box-shadow:0 0 10px #5eead4,0 0 24px rgba(82,188,255,.75)!important;transition:width .22s cubic-bezier(.2,.8,.2,1);z-index:1}
+#boot .tk:after{content:"";position:absolute;z-index:2;top:-3px;bottom:-3px;left:-42%;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);filter:blur(1px);animation:ceaserBarShine 1.45s ease-in-out infinite;pointer-events:none}
+@keyframes ceaserBarShine{to{left:110%}}
+#boot .bm{width:min(280px,74vw)!important;color:#a9c3d3;font:600 9px var(--mono);letter-spacing:.14em}
+#boot .bm b{color:#8df5e5;text-shadow:0 0 12px rgba(94,234,212,.55)}
+/* Fresh, spacious, responsive pairing console */
+#vPair .cons{width:min(100%,680px);margin:16px auto 0;border:1px solid rgba(151,225,232,.32);border-radius:28px;background:rgba(4,13,25,.22);box-shadow:0 28px 85px rgba(0,0,0,.34),0 0 50px rgba(67,207,198,.08);overflow:hidden}
+#vPair .cin{background:linear-gradient(145deg,rgba(8,23,39,.62),rgba(5,14,27,.5));backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}
+#vPair .cb{padding:clamp(21px,5vw,34px);min-height:0}
+#vPair .bar{height:45px;padding:0 18px;background:rgba(0,8,18,.25);border-bottom:1px solid rgba(158,212,229,.13)}
+#vPair .path{font:600 9px var(--mono);letter-spacing:.13em;color:#a6bdcf}
+#vPair .ch1{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 24px}
+#vPair .pair-title{min-width:0}
+#vPair .pair-kicker{font:700 8px var(--mono);letter-spacing:.2em;color:#63e8d4}
+#vPair .ch1 h2{margin:5px 0 3px;font-size:clamp(22px,5vw,28px);letter-spacing:-.055em}
+#vPair .ch1 p{margin:0;color:#a5b8ca;font-size:12px}
+#vPair .pair-live{display:inline-flex;align-items:center;gap:7px;flex:none;padding:8px 10px;border:1px solid rgba(94,234,212,.22);border-radius:99px;background:rgba(94,234,212,.07);color:#a6f5e9;font:700 8px var(--mono);letter-spacing:.1em}
+#vPair .pair-live i{width:6px;height:6px;border-radius:50%;background:#5eead4;box-shadow:0 0 10px #5eead4}
+#vPair .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 21px;border:1px solid rgba(155,201,221,.18);border-radius:16px;background:rgba(0,8,18,.36)}
+#vPair .seg button{min-height:49px;border-radius:12px;color:#a8b9cb;font-size:11px;font-weight:800;letter-spacing:.08em;transition:background .25s,color .25s,box-shadow .25s}
+#vPair .seg button.on{color:#041722;background:linear-gradient(105deg,#5be2cd,#65b8ff);box-shadow:0 7px 23px rgba(67,193,197,.2)}
+#vPair .private-tag{display:inline-block;margin-left:4px;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.12);font:700 7px var(--mono);letter-spacing:.04em}
+#vPair .trk{margin:0 0 25px;gap:8px}
+#vPair .trk>div{padding-top:9px;border-top:2px solid rgba(151,187,208,.2);color:#8da4b9;font:600 8px var(--mono);letter-spacing:.15em}
+#vPair label{display:block;margin:0 2px 9px;color:#c8d9e6;font:700 9px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+#vPair .field{min-height:62px;padding:0 17px;border:1px solid rgba(94,234,212,.5);border-radius:17px;background:rgba(0,8,17,.48);box-shadow:inset 0 1px rgba(255,255,255,.035),0 0 0 4px rgba(94,234,212,.045),0 0 25px rgba(94,234,212,.06);transition:border-color .2s,box-shadow .2s}
+#vPair .field:focus-within{border-color:#8bf6e7;box-shadow:0 0 0 4px rgba(94,234,212,.11),0 0 30px rgba(94,234,212,.12)}
+#vPair .field input{font-size:17px;letter-spacing:.045em}
+#vPair .field input::placeholder{color:#71869a}
+#vPair .hint{margin:9px 2px 18px;color:#94aabe;font-size:10px}
+#vPair .go{min-height:58px;border-radius:16px;background:linear-gradient(105deg,#56dfc9,#69aaff);color:#061722;font-size:14px;font-weight:800;box-shadow:0 12px 32px rgba(71,195,195,.19);transition:transform .2s,filter .2s}
+#vPair .go:active{transform:scale(.99);filter:brightness(1.08)}
+#vPair .st{min-height:17px;margin:10px 2px 0;color:#a9c2d3;font-size:10px}
+#vPair .res{margin-top:15px;padding:20px;border:1px solid rgba(94,234,212,.25);border-radius:18px;background:rgba(2,12,22,.36)}
+#vPair .back{margin-left:4px}
+@media(max-width:430px){#vPair .cb{padding:21px 17px 24px}#vPair .ch1{align-items:flex-start}#vPair .pair-live{font-size:7px;padding:7px 8px}#vPair .seg button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#boot .boot-title,#boot .tk:after,#vPair .cons{animation:none!important}}
 </style>
