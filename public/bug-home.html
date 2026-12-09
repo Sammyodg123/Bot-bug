@@ -36,10 +36,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 </style></head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap">
 <header><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="right"><span class="state">● WORKSPACE</span><button class="logout" id="logout">Sign out</button></div></header>
 <section class="dashboard"><div class="welcome"><div><div class="kicker">PRIVATE CONTROL CENTRE</div><h1>Welcome, <span id="name">—</span></h1><p>Your private Pair Bug workspace.</p></div><span class="secure-badge">● SECURE</span></div>
-<div class="bankcard"><div class="banktop"><span>CEASER <i>PRIVATE</i></span><span class="bankchip">◈</span></div><div class="banklabel">ACCOUNT HOLDER</div><div class="bankname" id="accountName">—</div><div class="bankbottom"><div><small>WHATSAPP NUMBER</small><b id="accountPhone">NOT APPEARED YET</b></div><div class="bankstate"><i id="cardDot"></i><b id="cardStatus">WAITING</b></div></div><div class="bankshine"></div></div>
+<div class="bankcard"><div class="banktop"><span>CEASER <i>PRIVATE</i></span><span class="bankchip">◈</span></div><div class="banklabel">ACCOUNT HOLDER</div><div class="bankname" id="accountName">—</div><div class="bankbottom"><div><small>WHATSAPP NUMBER</small><b id="accountPhone">NOT APPEARED YET</b></div><div class="bankstate"><i id="cardDot"></i><b id="cardStatus">WAITING</b></div></div><div class="bankshine"></div></div><a class="command-link command-hub" href="/bug-commands.html"><span><small>COMMAND HUB · 04</small><b>Open command library</b><em>Blank · Crash · Group JID · Ban GC</em></span><i>↗</i></a>
 <div class="section"><div class="section-head"><b>LINKED WHATSAPP</b><span class="pill">LIMIT · 01</span></div><div id="sessions"><div class="empty"><b>Loading your session…</b><span>Checking the secure relay.</span></div></div>
 <div class="connect-panel" id="connectPanel"><div class="connect-heading"><div><small>NEW CONNECTION</small><b>Pair a WhatsApp number</b><span>One active number per account.</span></div><span class="connect-icon">＋</span></div><form class="pair" id="pairForm" hidden><label for="phone">WHATSAPP NUMBER</label><div class="input"><span>+</span><input id="phone" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="234810XXXXXXX" required></div><div class="hint">Country code first · digits only · 10–15 digits</div><button class="primary" id="pairButton" type="submit">Generate pairing code</button><p class="message" id="message" role="status" aria-live="polite"></p><div class="codebox" id="codeBox" hidden><small>YOUR WHATSAPP PAIRING CODE</small><b id="code"></b><button type="button" id="copy">Copy code</button><p>WhatsApp → Linked Devices → Link a device → Link with phone number instead.</p></div></form><div id="pairLocked" class="pair-locked" hidden>One number is already linked. Delete the current session above to connect another.</div></div>
-</div></section><a class="command-link" href="/bug-commands.html"><span><small>REFERENCE LIBRARY</small><b>Command categories</b><em>Browse the available command names</em></span><i>↗</i></a><p class="foot">CEASER PRIVATE SYSTEM · SESSION LIMIT 01</p></main>
+</div></section><p class="foot">CEASER PRIVATE SYSTEM · SESSION LIMIT 01</p></main>
 <script>
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
@@ -94,4 +94,21 @@ header{margin:3px 2px 14px}
 .command-link em{color:var(--muted);font-size:10px;font-style:normal}
 .command-link i{font-style:normal;color:var(--mint);font-size:20px}
 @media(max-width:390px){.dashboard{padding:17px 14px}.bankcard{min-height:164px;padding:16px}.bankname{font-size:18px}}
+</style>
+
+<style id="ceaser-dashboard-polish">
+.dashboard{padding:clamp(17px,4vw,24px);background:linear-gradient(145deg,rgba(7,19,34,.66),rgba(4,14,25,.58));backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%)}
+.welcome{margin-bottom:10px}
+.bankcard{min-height:154px;margin:0 0 13px;padding:16px 18px;border-radius:20px;background:linear-gradient(125deg,rgba(12,43,58,.94),rgba(8,27,45,.92) 52%,rgba(10,55,58,.92));border-color:rgba(153,228,223,.34);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 16px 36px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.15)}
+.banklabel{margin-top:14px}.bankname{font-size:18px}.bankbottom{margin-top:10px}.bankbottom b{font-size:10px}
+.command-hub{position:relative;margin:0 0 17px;padding:13px 15px;border-color:rgba(94,234,212,.42);background:linear-gradient(110deg,rgba(12,57,63,.84),rgba(7,27,47,.88));box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.12),inset 0 1px rgba(255,255,255,.1);animation:hubGlow 3s ease-in-out infinite}
+.command-hub:before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(94,234,212,.25);pointer-events:none;animation:hubPulse 2.8s ease-out infinite}
+.command-hub small{color:#82f3df}.command-hub b{font-size:14px}.command-hub em{color:#bfd4e0}
+.command-hub i{font-size:24px;text-shadow:0 0 14px rgba(94,234,212,.6)}
+@keyframes hubGlow{0%,100%{box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.1),inset 0 1px rgba(255,255,255,.1)}50%{box-shadow:0 0 0 1px rgba(94,234,212,.18),0 12px 34px rgba(12,153,148,.2),inset 0 1px rgba(255,255,255,.13)}}
+@keyframes hubPulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.025)}}
+.connect-panel{padding:14px;background:rgba(3,13,23,.62);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
+.pair{padding-top:1px}
+@media(max-width:390px){.dashboard{padding:15px 13px}.bankcard{min-height:146px;padding:14px 15px}.bankname{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.command-hub,.command-hub:before{animation:none!important}}
 </style>
