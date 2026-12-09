@@ -83,7 +83,7 @@ input::placeholder{color:#6e8296}
 const $=id=>document.getElementById(id);
 $('reveal').onclick=()=>{const p=$('password'),show=p.type==='password';p.type=show?'text':'password';$('reveal').textContent=show?'HIDE':'SHOW'};
 $('login').addEventListener('submit',async e=>{e.preventDefault();const btn=$('submit'),err=$('error');err.textContent='';btn.disabled=true;btn.querySelector('span').textContent='Verifying access…';
-try{const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),pin:$('password').value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Unable to sign in.');sessionStorage.setItem('ceaser_bug_token',d.token);sessionStorage.setItem('ceaser_bug_user',d.username);location.replace('/bug-home.html')}
+try{const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),pin:$('password').value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Unable to sign in.');sessionStorage.setItem('ceaser_bug_token',d.token);sessionStorage.setItem('ceaser_bug_user',d.username);sessionStorage.setItem('ceaser_bug_admin',d.admin?'1':'0');location.replace(d.admin?'/bug-admin.html':'/bug-home.html')}
 catch(e){err.textContent=e.message==='Failed to fetch'?'Server connection failed. Please try again.':e.message}
 finally{btn.disabled=false;btn.querySelector('span').textContent='Continue to dashboard'}});
 </script></body></html>
