@@ -64,7 +64,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:4px 
 <button class="platform group-choice" type="button" data-platform="Group" aria-label="Group">⌂<span>Group</span></button>
 </div>
 <div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
-<div id="groupInfo" class="info" hidden>Group target selected. The group-specific step has been left as a placeholder, as requested.</div>
+<div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
 </div>
 <div id="groupJidArea" hidden><div class="info">This section is reserved for listing the group JIDs available to the linked Pair Bug session. The live group-fetch handler is not connected yet.</div></div>
 <div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
@@ -88,9 +88,10 @@ document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click
 document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('selected',x===b));
  const platform=b.dataset.platform;
- if(platform==='Group'){$('numberArea').hidden=true;$('groupInfo').hidden=false;$('deviceToast').textContent='';$('wfSub').textContent='Group target selected.'}
+ if(platform==='Group'){$('numberArea').hidden=true;$('groupInfo').hidden=false;$('groupTargetJid').value='';$('groupTargetToast').textContent='';$('deviceToast').textContent='';$('wfSub').textContent='Enter the target group JID.'}
  else {$('groupInfo').hidden=true;$('numberArea').hidden=false;$('targetNumber').value='';$('targetNumber').placeholder='Enter '+platform+' target number';$('targetNumber').focus({preventScroll:true});$('wfSub').textContent=platform+' target selected.'}
 }));
+$('groupTargetExecute').onclick=()=>{$('groupTargetToast').textContent=$('groupTargetJid').value.trim()?'Group JID entered. The '+activeCommand+' group handler is not connected yet; nothing was sent.':'Enter a group JID first.'};
 $('deviceExecute').onclick=()=>{$('deviceToast').textContent=$('targetNumber').value.trim()?'Interface ready. The '+activeCommand+' handler is not connected yet; nothing was sent.':'Enter a target number first.'};
 $('banExecute').onclick=()=>{$('banToast').textContent=$('groupJidInput').value.trim()?'Group JID received by the form. Ban GC handler is not connected yet; nothing was sent.':'Enter a group JID first.'};
 $('closeWf').onclick=()=>{wf.hidden=true;activeCommand=''};
