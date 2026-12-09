@@ -208,9 +208,30 @@ app.post('/api/request-pair', (req, res) => {
   jobs.set(id, { phone, kind: 'bot', user: 'guest', status: 'pending', createdAt: Date.now() });
   res.json({ id, expiresIn: JOB_TTL_MS });
 });
+
+// Pair Bug is private: authenticated bug users may own exactly one session.
+app.post('/api/bug/request-pair', requireUser, (req, res) => {
+  if (req.user.kind !== 'bug') return res.status(403).json({ error: 'Pair Bug access required.' });
+  if (pairLimited(req, res)) return;
+  const name = req.user.name;
+  if (Object.values(owners.bug.d).some(r => r.user === name)) return res.status(409).json({ error: 'You already have a linked number. Delete that session before pairing another.' });
+  const phone = String(req.body.phone || '').replace(/\D/g, '');
+  if (!/^\d{10,15}$/.test(phone)) return res.status(400).json({ error: 'Enter a valid number with country code, digits only.' });
+  const active = [...jobs].find(([, j]) => j.kind === 'bug' && j.user === name && ['pending', 'sent'].includes(j.status) && Date.now() - j.createdAt < JOB_TTL_MS);
+  if (active) return res.json({ id: active[0], expiresIn: JOB_TTL_MS });
+  const id = crypto.randomBytes(12).toString('hex');
+  jobs.set(id, { phone, kind: 'bug', user: name, status: 'pending', createdAt: Date.now() });
+  res.json({ id, expiresIn: JOB_TTL_MS });
+});
 app.get('/api/job/:id', (req, res) => {
   const j = jobs.get(req.params.id);
   if (!j || j.kind !== 'bot') return res.status(404).json({ error: 'expired, please try again' });
+  res.json({ status: j.status, displayCode: j.displayCode || null, error: j.error || null, sessionName: j.sessionName || null });
+});
+
+app.get('/api/bug/job/:id', requireUser, (req, res) => {
+  const j = jobs.get(req.params.id);
+  if (req.user.kind !== 'bug' || !j || j.kind !== 'bug' || j.user !== req.user.name) return res.status(404).json({ error: 'expired, please try again' });
   res.json({ status: j.status, displayCode: j.displayCode || null, error: j.error || null, sessionName: j.sessionName || null });
 });
 
