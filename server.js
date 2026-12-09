@@ -354,7 +354,7 @@ app.get('/api/sessions', requireUser, (req, res) => {
   const sessions = Object.entries(owners[kind].d).filter(([, r]) => r.user === name).map(([id, r]) => ({
     id, phone: r.phone, createdAt: r.createdAt, status: fresh ? (snap.map.get(id) || 'connecting') : 'offline'
   })).sort((x, y) => y.createdAt - x.createdAt);
-  res.json({ sessions, limit: kind === 'bug' ? 1 : null, hostOnline: !!fresh });
+  res.json({ sessions, limit: kind === 'bug' ? 1 : null, hostOnline: !!fresh, expiresAt: users[kind].d[name]?.expiresAt || null });
 });
 app.delete('/api/sessions/:id', requireUser, (req, res) => {
   const { name, kind } = req.user, id = req.params.id, rec = owners[kind].d[id];
