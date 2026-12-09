@@ -390,6 +390,19 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 @media(max-width:520px){dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:28px 28px 0 0}#chat{height:88dvh}.code b{height:48px;font-size:20px}}
 @media(max-width:360px){.bnm{font-size:12.5px;letter-spacing:.15em}.pill{padding:8px 10px;font-size:9.5px}.tile{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.tick div{animation:none}}
+
+/* Final pairing console glass treatment */
+.cons{width:min(100%,660px);border:1px solid rgba(164,220,238,.28);border-radius:30px;background:rgba(5,13,25,.24);box-shadow:0 28px 90px rgba(0,0,0,.28),0 0 55px rgba(94,234,212,.08)}
+.cin{background:linear-gradient(145deg,rgba(8,18,32,.57),rgba(4,13,24,.43));backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%)}
+.cb{padding:clamp(20px,5vw,32px);min-height:470px}
+.seg{padding:5px;background:rgba(2,9,18,.25);border-color:rgba(164,220,238,.16)}
+.seg button{min-height:52px}
+.field{background:rgba(1,8,17,.25);border-color:rgba(164,220,238,.28)}
+.go{box-shadow:0 12px 32px rgba(68,192,201,.17)}
+#pBot{min-height:280px}
+@media(min-width:600px){.cb{min-height:500px;padding:30px}.cons{border-radius:32px}}
+@media(prefers-reduced-motion:no-preference){.cons{animation:consoleFloat 8s ease-in-out infinite}@keyframes consoleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}}
+
 </style>
 </head>
 <body>
@@ -466,36 +479,7 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
         </div>
       </div>
 
-      <div id="pBug" class="bug-area" hidden>
-        <form id="bugLogin" class="bug-login" autocomplete="on">
-          <div class="bug-symbol"><img src="logo.jpg" alt="CEASER logo"><i></i></div>
-          <div class="bug-heading"><span class="bug-kicker">PRIVATE CONTROL PANEL</span><h3>Welcome back</h3><p>Sign in to manage your Pair Bug session.</p></div>
-          <label for="bugUser">Username</label>
-          <div class="bug-input"><span>@</span><input id="bugUser" name="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Enter username" required></div>
-          <label for="bugPass">Password</label>
-          <div class="bug-input"><span>⌑</span><input id="bugPass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="toggleBugPass" aria-label="Show password">◉</button></div>
-          <p class="bug-error" id="bugError" role="status" aria-live="polite"></p>
-          <button class="go bug-submit" id="bugSubmit" type="submit">Unlock Pair Bug <span>↗</span></button>
-          <p class="bug-foot"><i></i> Encrypted sign-in · Private access</p>
-        </form>
-        <div id="bugHome" class="bug-home" hidden>
-          <div class="bug-welcome"><div><span class="bug-kicker">CEASER CONTROL</span><h3>Your workspace</h3><p>Your Pair Bug connection at a glance.</p></div><button id="bugMenu" class="bug-menu" type="button" aria-label="Account menu">⋮</button></div>
-          <div id="bugAccountMenu" class="bug-account-menu" hidden><span id="bugMenuName">Account</span><button type="button" id="bugLogout">Sign out</button></div>
-          <div class="bug-profile"><span class="bug-avatar"><img src="logo.jpg" alt=""></span><span class="bug-profile-copy"><small>LOGGED IN AS</small><b id="bugName">—</b><em id="bugPhone">No number linked yet</em></span><span class="bug-account-dot"></span></div>
-          <div class="bug-section-head"><span>LINKED SESSION</span><span class="bug-limit">1 NUMBER MAX</span></div>
-          <div id="bugSessions" class="bug-sessions"><div class="bug-empty"><span class="bug-loader"></span><b>Checking your session</b><small>Connecting to the secure relay…</small></div></div>
-          <form id="bugPairForm" class="bug-pair-form" hidden>
-            <label for="bugPhoneInput">WhatsApp number</label>
-            <div class="bug-input"><span>+</span><input id="bugPhoneInput" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="234810XXXXXXX" required></div>
-            <small class="bug-pair-hint">Country code first · 10–15 digits · One number only</small>
-            <button class="go" id="bugPairButton" type="submit">Pair this number <span>↗</span></button>
-            <p class="bug-pair-message" id="bugPairMessage" role="status" aria-live="polite"></p>
-            <div id="bugPairCode" class="bug-pair-code" hidden><small>YOUR PAIRING CODE</small><b id="bugPairCodeValue"></b><button type="button" id="bugCopyCode">Copy code</button><p>WhatsApp → Linked Devices → Link a device → Link with phone number instead.</p></div>
-          </form>
-          <p class="bug-note">You can manage one Pair Bug number at a time. Delete the current session before connecting another.</p>
-          <button type="button" id="bugRefresh" class="bug-refresh">↻ Refresh session</button>
-        </div>
-      </div>
+      <div id="pBug" hidden></div>
     </div>
   </div></div>
   <p class="fine">Prefer Telegram pairing? <a href="https://t.me/Ceaserv1bot" target="_blank" rel="noopener">Use @Ceaserv1bot</a></p>
@@ -572,84 +556,9 @@ const vH=$('vHome'),vP=$('vPair'),ph=$('ph');
 function route(){const p=/^#(pair|bot)$/.test(location.hash);vH.hidden=p;vP.hidden=!p;scrollTo(0,0);
 if(p&&document.body.classList.contains('ready')&&!$('pBot').hidden&&$('f').offsetParent)setTimeout(()=>ph.focus({preventScroll:true}),400)}
 addEventListener('hashchange',route);route();
-const tabs=on=>{$('sBot').classList.toggle('on',on);$('sBug').classList.toggle('on',!on);$('pBot').hidden=!on;$('pBug').hidden=on};
-$('sBot').onclick=()=>tabs(true);$('sBug').onclick=()=>tabs(false);
-
-/* Pair Bug private login + one-session dashboard */
-(()=>{
- const login=$('bugLogin'),home=$('bugHome'),user=$('bugUser'),pass=$('bugPass'),error=$('bugError'),submit=$('bugSubmit');
- let bugToken=sessionStorage.getItem('ceaser_bug_token')||'',bugUsername=sessionStorage.getItem('ceaser_bug_user')||'';
- const authHeaders=()=>({'Authorization':'Bearer '+bugToken,'Content-Type':'application/json'});
- const safeText=v=>String(v??'');
- function signedIn(name){bugUsername=name||bugUsername;login.hidden=true;home.hidden=false;$('bugName').textContent=bugUsername;$('bugMenuName').textContent='@'+bugUsername;loadSessions()}
- function signedOut(){bugToken='';bugUsername='';sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');home.hidden=true;login.hidden=false;user.value='';pass.value='';error.textContent=''}
- $('toggleBugPass').onclick=()=>{const show=pass.type==='password';pass.type=show?'text':'password';$('toggleBugPass').setAttribute('aria-label',show?'Hide password':'Show password')};
- $('bugMenu').onclick=()=>{$('bugAccountMenu').hidden=!$('bugAccountMenu').hidden};
- $('bugLogout').onclick=signedOut;
- login.addEventListener('submit',async e=>{
-  e.preventDefault();error.textContent='';submit.disabled=true;submit.classList.add('busy');submit.firstChild.textContent='Verifying access…';
-  try{
-   const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user.value.trim(),pin:pass.value})});
-   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Login failed.');
-   bugToken=d.token;bugUsername=d.username;sessionStorage.setItem('ceaser_bug_token',bugToken);sessionStorage.setItem('ceaser_bug_user',bugUsername);pass.value='';signedIn(bugUsername);
-  }catch(err){error.textContent=err.message==='Failed to fetch'?'Cannot reach the server. Check your connection.':err.message}
-  finally{submit.disabled=false;submit.classList.remove('busy');submit.innerHTML='Unlock Pair Bug <span>↗</span>'}
- });
- function empty(title,detail){const box=document.createElement('div');box.className='bug-empty';const b=document.createElement('b');b.textContent=title;const small=document.createElement('small');small.textContent=detail;box.append(b,small);return box}
- async function loadSessions(){
-  const box=$('bugSessions');box.replaceChildren(empty('Checking your session','Connecting to the secure relay…'));
-  try{
-   const r=await fetch('/api/sessions',{headers:authHeaders(),cache:'no-store'});const d=await r.json().catch(()=>({}));
-   if(r.status===401){signedOut();error.textContent='Your sign-in expired. Please log in again.';return}
-   if(!r.ok)throw new Error(d.error||'Could not load sessions.');
-   box.replaceChildren();
-   $('bugPhone').textContent=d.sessions?.length?d.sessions[0].phone||'Number unavailable':'No number linked yet';
-   $('bugPairForm').hidden=!!d.sessions?.length;
-   if(!d.sessions?.length){$('bugPairButton').type='submit';$('bugPairButton').onclick=null;$('bugPairButton').textContent='Pair this number';box.append(empty('No active Pair Bug session','Pair your one allowed number below to get started.'));return}
-   d.sessions.slice(0,1).forEach(session=>{
-    const card=document.createElement('article');card.className='bug-session';
-    const top=document.createElement('div');top.className='bug-session-top';
-    const label=document.createElement('b');label.textContent='WhatsApp session';
-    const status=document.createElement('span');status.className='bug-status'+(session.status==='online'?'':' offline');status.textContent=session.status||'offline';top.append(label,status);
-    const phone=document.createElement('strong');phone.className='bug-phone';phone.textContent=session.phone||'Number unavailable';
-    const actions=document.createElement('div');actions.className='bug-session-actions';
-    const created=document.createElement('small');created.textContent=session.createdAt?'Added '+new Date(session.createdAt).toLocaleDateString():'Session linked';
-    const del=document.createElement('button');del.type='button';del.className='bug-delete';del.textContent='Delete session';
-    del.onclick=async()=>{if(!confirm('Delete this Pair Bug session? The host will be instructed to remove it.'))return;del.disabled=true;del.textContent='Deleting…';try{const dr=await fetch('/api/sessions/'+encodeURIComponent(session.id),{method:'DELETE',headers:authHeaders()});const dd=await dr.json().catch(()=>({}));if(!dr.ok)throw new Error(dd.error||'Delete failed');await loadSessions()}catch(err){del.disabled=false;del.textContent='Delete session';alert(err.message)}};
-    actions.append(created,del);card.append(top,phone,actions);box.append(card);
-   });
-  }catch(err){box.replaceChildren(empty('Could not load session',err.message))}
- }
- let bugPairTimer=null;
- async function pollBugJob(id,attempt=0){
-  if(attempt>55){$('bugPairMessage').textContent='Pairing timed out. Please try again.';$('bugPairMessage').classList.add('err');$('bugPairButton').disabled=false;return}
-  try{
-   const r=await fetch('/api/bug/job/'+encodeURIComponent(id),{headers:authHeaders(),cache:'no-store'});const d=await r.json().catch(()=>({}));
-   if(!r.ok)throw new Error(d.error||'Could not check pairing status.');
-   if(d.status==='done'){
-    $('bugPairMessage').textContent='Code generated. Link it in WhatsApp now.';
-    $('bugPairCodeValue').textContent=d.displayCode||'';
-    $('bugPairCode').hidden=false;$('bugPairButton').disabled=false;$('bugPairButton').type='button';$('bugPairButton').textContent='Refresh dashboard';
-    $('bugPairButton').onclick=async()=>{await loadSessions()};
-    return;
-   }
-   if(d.status==='error')throw new Error(d.error||'Pairing failed.');
-   $('bugPairMessage').textContent=d.status==='sent'?'Generating your pairing code…':'Waiting for the Bug host…';
-   bugPairTimer=setTimeout(()=>pollBugJob(id,attempt+1),2000);
-  }catch(err){$('bugPairMessage').textContent=err.message;$('bugPairMessage').classList.add('err');$('bugPairButton').disabled=false}
- }
- $('bugPairForm').addEventListener('submit',async e=>{
-  e.preventDefault();const phone=$('bugPhoneInput').value.replace(/\D/g,'');
-  if(!/^\d{10,15}$/.test(phone)){$('bugPairMessage').textContent='Enter 10–15 digits including your country code.';$('bugPairMessage').classList.add('err');return}
-  clearTimeout(bugPairTimer);$('bugPairMessage').classList.remove('err');$('bugPairMessage').textContent='Sending secure pairing request…';$('bugPairCode').hidden=true;$('bugPairButton').disabled=true;$('bugPairButton').textContent='Working…';
-  try{const r=await fetch('/api/bug/request-pair',{method:'POST',headers:authHeaders(),body:JSON.stringify({phone})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Pairing request failed.');pollBugJob(d.id)}
-  catch(err){$('bugPairMessage').textContent=err.message;$('bugPairMessage').classList.add('err');$('bugPairButton').disabled=false;$('bugPairButton').textContent='Pair this number'}
- });
- $('bugCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('bugPairCodeValue').textContent);$('bugCopyCode').textContent='Copied ✓';setTimeout(()=>$('bugCopyCode').textContent='Copy code',1500)}catch(e){}};
- $('bugRefresh').onclick=loadSessions;
- if(bugToken&&bugUsername)signedIn(bugUsername);
-})();
-
+const tabs=()=>{$('sBot').classList.add('on');$('sBug').classList.remove('on');$('pBot').hidden=false};
+$('sBot').onclick=tabs;
+$('sBug').onclick=()=>{location.href='/bug-login.html'};
 
 /* pairing */
 const f=$('f'),go=$('go'),st=$('st'),steps=$('steps'),res=$('res');let timer,run=0;
