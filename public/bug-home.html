@@ -173,8 +173,8 @@ async function poll(id,n=0){
 }
 $('pairForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const phone=$('phone').value.replace(/\\D/g,'');
- if(!/^\\d{10,15}$/.test(phone)){
+ const phone=$('phone').value.replace(/\D/g,'');
+ if(!/^\d{10,15}$/.test(phone)){
   $('message').textContent='Enter 10–15 digits with your country code.';
   $('message').classList.add('error');
   return;
