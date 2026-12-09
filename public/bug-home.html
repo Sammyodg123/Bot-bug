@@ -62,8 +62,20 @@ header{margin:3px 2px 14px}
 .pair-locked{padding:12px;border:1px solid rgba(244,201,120,.2);border-radius:12px;color:#e7d4a6;background:rgba(244,201,120,.055);font-size:10px;line-height:1.55}
 @media(max-width:390px){.dashboard{padding:15px 13px}.bankcard{min-height:142px;padding:14px 15px}.bankname{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.command-hub,.command-hub:before{animation:none!important}}
+
+/* Shared background video visibility + clear sound control */
+.video-bg,.photo{z-index:0!important}
+.video-bg video,.photo-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
+.video-shade,.shade,.veil{z-index:1!important}
+#net{z-index:2!important}
+.wrap,.shell{position:relative;z-index:3}
+#videoSoundToggle{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(5,13,26,.88);color:#f4fbff;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 22px rgba(94,234,212,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#videoSoundToggle svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#videoSoundToggle[aria-pressed="true"]{border-color:rgba(94,234,212,.72);color:#9ff8e8;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 25px rgba(94,234,212,.28)}
+#videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
+@media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;right:14px;bottom:max(14px,env(safe-area-inset-bottom))}}
 </style>
-</head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap">
+</head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap">
 <header><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="right"><span class="state">● WORKSPACE</span><button class="logout" id="logout">Sign out</button></div></header>
 <section class="dashboard"><div class="welcome"><div><div class="kicker">PRIVATE CONTROL CENTRE</div><h1>Welcome, <span id="name">—</span></h1><p>Your private Pair Bug workspace.</p></div><span class="secure-badge">● SECURE</span></div>
 <div class="bankcard"><div class="banktop"><span>CEASER <i>PRIVATE</i></span><span class="bankchip">◈</span></div><div class="banklabel">ACCOUNT HOLDER</div><div class="bankname" id="accountName">—</div><div class="bankbottom"><div><small>WHATSAPP NUMBER</small><b id="accountPhone">NOT APPEARED YET</b></div><div class="bankstate"><i id="cardDot"></i><b id="cardStatus">WAITING</b></div></div><div class="expiryline"><div><small>ACCESS EXPIRES</small><b id="expiryDate">Checking access…</b></div><span id="timeRemaining">—</span></div><div class="bankshine"></div></div><a class="command-link command-hub" href="/bug-commands.html"><span><small>COMMAND HUB · 04</small><b>Open command library</b><em>Blank · Crash · Group JID · Ban GC</em></span><i>↗</i></a>
@@ -99,4 +111,6 @@ $('pairForm').addEventListener('submit',async e=>{e.preventDefault();const phone
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy code',1400)}catch(e){}};
 $('logout').onclick=()=>{sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');location.replace('/bug-login.html')};
 load();setInterval(load,20000);
+</script><button id="videoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><span>SOUND OFF</span></button><script>
+(()=>{const video=document.querySelector('.photo-video, .video-bg video');const button=document.getElementById('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span');const icon=button.querySelector('svg');const off='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>';const on='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 5a10 10 0 0 1 0 14"/>';video.muted=true;video.defaultMuted=true;video.volume=.85;button.addEventListener('click',()=>{const enable=video.muted;video.muted=!enable;if(enable){const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{video.muted=true;label.textContent='TAP TO PLAY';button.setAttribute('aria-label','Tap to play video sound');button.setAttribute('aria-pressed','false');icon.innerHTML=off})}label.textContent=enable?'SOUND ON':'SOUND OFF';button.setAttribute('aria-label',enable?'Mute video sound':'Turn video sound on');button.setAttribute('aria-pressed',enable?'true':'false');icon.innerHTML=enable?on:off});})();
 </script></body></html>
