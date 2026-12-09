@@ -102,7 +102,25 @@ function store(file, def) {
   return { d, save() { clearTimeout(t); t = setTimeout(() => { try { fs.writeFileSync(p + '.tmp', JSON.stringify(this.d)); fs.renameSync(p + '.tmp', p); } catch (e) { console.log('[store]', e.message); } }, 200); } };
 }
 const users  = { bot: store('users_bot.json', {}),  bug: store('users_bug.json', {}) };    // separate username databases
-const owners = { bot: store('owners_bot.json', {}), bug: store('owners_bug.json', {}) };  // sessionName -> {user,phone,createdAt,seen}
+const owners = { bot: store('owners_bot.json', {}), bug: store('owners_bug.json', {}) };
+const licenses = store('licenses_bug.json', {});
+const keyHash = value => crypto.createHash('sha256').update(String(value || '')).digest('hex');
+function purgeExpiredLicenses() {
+  const now = Date.now(); let changed = false;
+  for (const [id, rec] of Object.entries(licenses.d)) if (rec.expiresAt <= now) {
+    delete licenses.d[id]; changed = true;
+    if (rec.claimedBy) {
+      delete users.bug.d[rec.claimedBy];
+      for (const [sessionName, owner] of Object.entries(owners.bug.d)) if (owner.user === rec.claimedBy) {
+        delete owners.bug.d[sessionName]; tombs.bug.set(sessionName, now);
+        commands.bug.push({ id: crypto.randomBytes(6).toString('hex'), type: 'delete', sessionName });
+      }
+      users.bug.save(); owners.bug.save();
+    }
+  }
+  if (changed) licenses.save();
+}
+setInterval(purgeExpiredLicenses, 30000).unref?.();  // sessionName -> {user,phone,createdAt,seen}
 const snaps = { bot: null, bug: null };           // latest session snapshot reported by each host
 const commands = { bot: [], bug: [] };            // delete commands waiting for each host
 const tombs = { bot: new Map(), bug: new Map() }; // deleted names -> last re-queue time
@@ -176,16 +194,25 @@ app.post('/api/auth/login', (req, res) => {
 });
 app.post('/api/bug/login', (req, res) => {
   if (limited(req, res)) return;
-  const u = cleanName(req.body.username);
+  const u = cleanName(req.body.username), supplied = String(req.body.pin || '');
   if (!validName(u)) return res.status(400).json({ error: 'Username: 3-20 letters, numbers or _' });
+  // The private admin PIN is accepted only for the exact admin username.
   if (u === 'admin') {
-    if (ADMIN_CODE && safeEqual(String(req.body.pin || ''), ADMIN_CODE)) return res.json({ token: sign('bug', 'admin', true), username: 'admin', admin: true });
-    fail(req); return res.status(401).json({ error: 'Unauthorized. Wrong code.' });
+    const adminPin = BUG_PIN || ADMIN_CODE;
+    if (adminPin && safeEqual(supplied, adminPin)) return res.json({ token: sign('bug', 'admin', true), username: 'admin', admin: true });
+    fail(req); return res.status(401).json({ error: 'Unauthorized. Wrong admin PIN.' });
   }
-  if (!BUG_PIN) return res.status(503).json({ error: 'Bug access is not configured.' });
-  if (!safeEqual(String(req.body.pin || ''), BUG_PIN)) { fail(req); return res.status(401).json({ error: 'Unauthorized. Wrong PIN.' }); }
-  if (!users.bug.d[u]) { users.bug.d[u] = { createdAt: Date.now() }; users.bug.save(); }
-  res.json({ token: sign('bug', u), username: u });
+  const license = Object.values(licenses.d).find(x => x.keyHash === keyHash(supplied) && !x.claimedBy && x.expiresAt > Date.now());
+  if (!license) {
+    const taken = Object.values(licenses.d).find(x => x.keyHash === keyHash(supplied) && x.claimedBy);
+    fail(req);
+    return res.status(401).json({ error: taken ? 'Password already taken by ' + taken.claimedBy + '.' : 'Invalid or expired access password.' });
+  }
+  if (users.bug.d[u]) return res.status(409).json({ error: 'Username already exists. Choose another username.' });
+  license.claimedBy = u; license.claimedAt = Date.now();
+  users.bug.d[u] = { createdAt: Date.now(), licenseId: license.id, expiresAt: license.expiresAt };
+  licenses.save(); users.bug.save();
+  res.json({ token: sign('bug', u), username: u, expiresAt: license.expiresAt });
 });
 app.post('/api/auth/logout', (_req, res) => res.json({ ok: true }));
 
@@ -273,14 +300,43 @@ app.post('/api/host/sessions', requireHost, (req, res) => {
 
 // ---- admin: see every user + session for this side (bot or bug) ----
 app.get('/api/admin/overview', requireUser, requireAdmin, (req, res) => {
+  purgeExpiredLicenses();
   const kind = req.user.kind, snap = snaps[kind], fresh = !!(snap && Date.now() - snap.at < SNAP_FRESH_MS), by = {};
-  for (const [name, r] of Object.entries(users[kind].d)) by[name] = { username: name, createdAt: r.createdAt, sessions: [] };
+  for (const [name, r] of Object.entries(users[kind].d)) by[name] = { username:name, createdAt:r.createdAt, expiresAt:r.expiresAt || null, sessions:[] };
   for (const [id, r] of Object.entries(owners[kind].d)) {
-    (by[r.user] || (by[r.user] = { username: r.user, createdAt: r.createdAt, sessions: [] })).sessions.push({
-      id, phone: r.phone, createdAt: r.createdAt, status: fresh ? (snap.map.get(id) || 'connecting') : 'offline' });
+    (by[r.user] || (by[r.user] = { username:r.user, createdAt:r.createdAt, expiresAt:null, sessions:[] })).sessions.push({
+      id, phone:r.phone, createdAt:r.createdAt, status:fresh ? (snap.map.get(id) || 'connecting') : 'offline' });
   }
-  const list = Object.values(by).sort((a, b) => b.sessions.length - a.sessions.length || b.createdAt - a.createdAt);
-  res.json({ users: list, hostOnline: fresh, kind });
+  const list = Object.values(by).sort((a,b)=>b.sessions.length-a.sessions.length || b.createdAt-a.createdAt);
+  res.json({ users:list, hostOnline:fresh, kind });
+});
+app.post('/api/admin/licenses', requireUser, requireAdmin, (req, res) => {
+  purgeExpiredLicenses();
+  const amount = Number(req.body.amount), unit = String(req.body.unit || '');
+  const multipliers = { hours: 3600000, days: 86400000, weeks: 604800000, months: 2592000000 };
+  if (!Number.isInteger(amount) || amount < 1 || amount > 24 || !multipliers[unit]) return res.status(400).json({ error: 'Choose a valid duration.' });
+  const durationMs = amount * multipliers[unit], password = crypto.randomBytes(6).toString('base64url').replace(/[-_]/g,'').slice(0, 8);
+  const id = crypto.randomBytes(10).toString('hex'), createdAt = Date.now(), expiresAt = createdAt + durationMs;
+  licenses.d[id] = { id, keyHash: keyHash(password), createdAt, expiresAt, durationMs, claimedBy: null, claimedAt: null };
+  licenses.save();
+  res.status(201).json({ id, password, createdAt, expiresAt, durationMs });
+});
+app.get('/api/admin/licenses', requireUser, requireAdmin, (req, res) => {
+  purgeExpiredLicenses();
+  const rows = Object.values(licenses.d).map(x => ({ id:x.id, createdAt:x.createdAt, expiresAt:x.expiresAt, claimedBy:x.claimedBy, claimedAt:x.claimedAt, status:x.claimedBy?'claimed':'available' }));
+  res.json({ licenses: rows });
+});
+app.delete('/api/admin/users/:username', requireUser, requireAdmin, (req, res) => {
+  const name = cleanName(req.params.username);
+  if (!users.bug.d[name]) return res.status(404).json({ error: 'User not found.' });
+  delete users.bug.d[name];
+  for (const [id, rec] of Object.entries(owners.bug.d)) if (rec.user === name) {
+    delete owners.bug.d[id]; tombs.bug.set(id, Date.now());
+    commands.bug.push({ id: crypto.randomBytes(6).toString('hex'), type: 'delete', sessionName: id });
+  }
+  for (const [id, rec] of Object.entries(licenses.d)) if (rec.claimedBy === name) delete licenses.d[id];
+  users.bug.save(); owners.bug.save(); licenses.save();
+  res.json({ ok: true });
 });
 app.delete('/api/admin/sessions/:id', requireUser, requireAdmin, (req, res) => {
   const kind = req.user.kind, id = req.params.id;
