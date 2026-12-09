@@ -145,6 +145,37 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2
 @media(max-width:380px){#boot .logo-tiles{gap:5px}#boot .logo-tiles span{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){#boot:before,#boot .logo-tiles span{animation:none!important}}
  
+
+/* Centered CEASER BOT signature emblem — loader only */
+#boot .bin{width:min(340px,88vw);gap:19px}
+#boot .orb,#boot .eye-mark,#boot .logo-tiles{display:none!important}
+#boot .loader-emblem{position:relative;width:220px;height:220px;display:grid;place-items:center;isolation:isolate;margin:0 auto 2px}
+#boot .emblem-aura{position:absolute;inset:23px;border-radius:50%;background:radial-gradient(circle,rgba(74,231,211,.22),rgba(76,133,255,.12) 46%,transparent 72%);filter:blur(9px);animation:emblemPulse 3.2s ease-in-out infinite}
+#boot .emblem-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:emblemRotate 24s linear infinite}
+#boot .emblem-ring .orbit-track{fill:none;stroke:rgba(171,231,255,.27);stroke-width:1}
+#boot .emblem-ring text{fill:#d9f8ff;font:800 10px var(--mono);letter-spacing:2px}
+#boot .emblem-ring .orbit-dot{fill:#67f3dc;filter:drop-shadow(0 0 5px #67f3dc)}
+#boot .emblem-core{position:relative;z-index:2;width:106px;height:106px;padding:3px;border-radius:29px;background:linear-gradient(145deg,#8af8e8,#62aaff 55%,#b8a4ff);box-shadow:0 0 0 7px rgba(116,219,255,.055),0 0 36px rgba(78,215,220,.35),inset 0 1px 0 rgba(255,255,255,.65);animation:coreHover 3.6s ease-in-out infinite}
+#boot .emblem-core:after{content:'';position:absolute;inset:-7px;border:1px solid rgba(126,235,235,.28);border-radius:34px;pointer-events:none}
+#boot .emblem-core img{display:block;width:100%;height:100%;object-fit:cover;border-radius:26px;background:#050812}
+#boot .emblem-spark{position:absolute;z-index:3;width:5px;height:5px;border-radius:50%;background:#b8fff4;box-shadow:0 0 12px 3px rgba(91,238,218,.65)}
+#boot .spark-one{top:35px;right:38px;animation:sparkBlink 1.8s ease-in-out infinite}
+#boot .spark-two{bottom:39px;left:35px;width:3px;height:3px;animation:sparkBlink 2.3s .4s ease-in-out infinite}
+@keyframes emblemRotate{to{transform:rotate(360deg)}}
+@keyframes emblemPulse{50%{transform:scale(1.12);opacity:.65}}
+@keyframes coreHover{0%,100%{transform:translateY(0);box-shadow:0 0 0 7px rgba(116,219,255,.055),0 0 36px rgba(78,215,220,.35)}50%{transform:translateY(-5px);box-shadow:0 0 0 10px rgba(116,219,255,.07),0 0 48px rgba(78,215,220,.48)}}
+@keyframes sparkBlink{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+#boot .boot-title{font:800 clamp(23px,7vw,30px)/1.2 var(--sans);letter-spacing:.25em;text-indent:.25em;text-align:center;color:#f4f8ff;text-shadow:0 0 25px rgba(74,190,255,.2)}
+#boot .boot-title span{color:#5eead4}
+#boot .boot-status{margin-top:0;color:#b6d9e9;font-size:12px;font-weight:600;letter-spacing:.035em;text-align:center}
+#boot .tk{width:min(230px,72vw);height:4px;margin-top:4px;border-radius:99px;background:rgba(225,245,255,.16);box-shadow:0 0 0 1px rgba(210,240,255,.06)}
+#boot .tk:before{background:linear-gradient(90deg,#5eead4,#60a5fa,#b7fff4);box-shadow:0 0 15px rgba(85,225,218,.55)}
+#boot .tk:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
+#boot .bm{width:min(230px,72vw);font-size:9px;letter-spacing:.2em;color:#9fb8d8}
+#boot .bm b{color:#b9fff2}
+@media(max-width:380px){#boot .loader-emblem{width:198px;height:198px}#boot .emblem-core{width:94px;height:94px}}
+@media(prefers-reduced-motion:reduce){#boot .emblem-ring,#boot .emblem-aura,#boot .emblem-core,#boot .emblem-spark{animation:none!important}}
+
 /* layout */
 .wrap{width:min(560px,100%);margin:0 auto;padding:0 18px calc(90px + env(safe-area-inset-bottom))}
 .rv{opacity:0}.ready .rv{opacity:1;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0)*90ms)}
@@ -292,7 +323,7 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 <svg viewBox="0 0 230 230"><defs><path id="cp" d="M115,115 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
 <g class="spin1"><g class="spin2"><circle class="dash" cx="115" cy="115" r="76"/><text><textPath href="#cp" textLength="560" lengthAdjust="spacing">CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ </textPath></text><circle class="dot" cx="115" cy="25" r="3.5"/></g></g></svg>
 <div class="lg"><img src="logo.jpg" alt=""></div></div>
-<div class="logo-tiles" aria-label="CEASER"><span>C</span><span>E</span><span>A</span><span>S</span><span>E</span><span>R</span></div><div class="boot-title">CEASER <span>AI</span></div><div class="boot-status" id="bootStatus">Waking the engine...</div><div class="tk" id="tk"></div><div class="bm"><span id="bmsg">INITIALIZING</span><b id="bp">0%</b></div></div></div>
+<div class="loader-emblem" aria-label="CEASER BOT"><div class="emblem-aura"></div><svg class="emblem-ring" viewBox="0 0 220 220" aria-hidden="true"><defs><path id="ceaserOrbit" d="M110 110 m-88 0 a88 88 0 1 1 176 0 a88 88 0 1 1 -176 0"/></defs><circle class="orbit-track" cx="110" cy="110" r="88"/><text><textPath href="#ceaserOrbit" textLength="520" lengthAdjust="spacing">CEASER  •  BOT  •  CEASER  •  BOT  •  </textPath></text><circle class="orbit-dot" cx="110" cy="22" r="3.2"/></svg><div class="emblem-core"><img src="logo.jpg" alt="CEASER logo"></div><span class="emblem-spark spark-one"></span><span class="emblem-spark spark-two"></span></div><div class="boot-title">CEASER <span>BOT</span></div><div class="boot-status" id="bootStatus">Initializing your connection...</div><div class="tk" id="tk"></div><div class="bm"><span id="bmsg">INITIALIZING</span><b id="bp">0%</b></div></div></div>
 <div class="photo" aria-hidden="true"><video class="photo-video" autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="veil" aria-hidden="true"></div><canvas id="net" aria-hidden="true"></canvas>
 
 <div class="wrap">
@@ -395,7 +426,7 @@ const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-moti
     const p=t<1?Math.min(99,Math.max(1,eased*100)):100;
     $('tk').style.setProperty('--load',p+'%');
     $('bp').textContent=Math.floor(p)+'%';
-    $('bmsg').textContent=labels[Math.min(4,Math.floor(p/25))];$('bootStatus').textContent=['Waking the engine...','Establishing secure link...','Preparing your session...','Finishing up...','Ready'][Math.min(4,Math.floor(p/25))];
+    $('bmsg').textContent=labels[Math.min(4,Math.floor(p/25))];$('bootStatus').textContent=['Initializing your connection...','Securing the session...','Preparing CEASER BOT...','Almost ready...','Welcome to CEASER BOT'][Math.min(4,Math.floor(p/25))];
     if(t>=1){
       clearInterval(iv);
       setTimeout(()=>{$('boot').classList.add('done');document.body.classList.add('ready');typer()},250);
