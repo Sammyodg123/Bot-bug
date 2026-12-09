@@ -605,7 +605,7 @@ $('sBot').onclick=()=>tabs(true);$('sBug').onclick=()=>tabs(false);
    box.replaceChildren();
    $('bugPhone').textContent=d.sessions?.length?d.sessions[0].phone||'Number unavailable':'No number linked yet';
    $('bugPairForm').hidden=!!d.sessions?.length;
-   if(!d.sessions?.length){box.append(empty('No active Pair Bug session','Pair your one allowed number below to get started.'));return}
+   if(!d.sessions?.length){$('bugPairButton').type='submit';$('bugPairButton').onclick=null;$('bugPairButton').textContent='Pair this number';box.append(empty('No active Pair Bug session','Pair your one allowed number below to get started.'));return}
    d.sessions.slice(0,1).forEach(session=>{
     const card=document.createElement('article');card.className='bug-session';
     const top=document.createElement('div');top.className='bug-session-top';
@@ -629,8 +629,8 @@ $('sBot').onclick=()=>tabs(true);$('sBug').onclick=()=>tabs(false);
    if(d.status==='done'){
     $('bugPairMessage').textContent='Code generated. Link it in WhatsApp now.';
     $('bugPairCodeValue').textContent=d.displayCode||'';
-    $('bugPairCode').hidden=false;$('bugPairButton').disabled=false;$('bugPairButton').textContent='Refresh dashboard';
-    $('bugPairButton').onclick=async e=>{e.preventDefault();$('bugPairButton').onclick=null;$('bugPairButton').textContent='Pair this number';await loadSessions()};
+    $('bugPairCode').hidden=false;$('bugPairButton').disabled=false;$('bugPairButton').type='button';$('bugPairButton').textContent='Refresh dashboard';
+    $('bugPairButton').onclick=async()=>{await loadSessions()};
     return;
    }
    if(d.status==='error')throw new Error(d.error||'Pairing failed.');
