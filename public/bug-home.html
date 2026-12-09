@@ -69,11 +69,11 @@ header{margin:3px 2px 14px}
 .video-shade,.shade,.veil{z-index:1!important}
 #net{z-index:2!important}
 .wrap,.shell{position:relative;z-index:3}
-#videoSoundToggle{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(5,13,26,.88);color:#f4fbff;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 22px rgba(94,234,212,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#videoSoundToggle{position:fixed;left:max(16px,env(safe-area-inset-left));right:auto;bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(5,13,26,.88);color:#f4fbff;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 22px rgba(94,234,212,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #videoSoundToggle svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #videoSoundToggle[aria-pressed="true"]{border-color:rgba(94,234,212,.72);color:#9ff8e8;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 25px rgba(94,234,212,.28)}
 #videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
-@media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;right:14px;bottom:max(14px,env(safe-area-inset-bottom))}}
+@media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
 </style>
 </head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap">
 <header><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="right"><span class="state">● WORKSPACE</span><button class="logout" id="logout">Sign out</button></div></header>
