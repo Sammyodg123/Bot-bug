@@ -122,6 +122,29 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2
 @media(prefers-reduced-motion:reduce){.photo:before,.eye-mark .eye,.eye-mark .eye i,.eye-mark .eye:after,.tk:after{animation:none!important}}
 @media(min-width:700px){.photo:before{background-position:50% 36%}.veil{background:linear-gradient(90deg,rgba(5,9,20,.74),rgba(5,9,20,.25) 50%,rgba(5,9,20,.74)),linear-gradient(180deg,rgba(5,9,20,.12),rgba(5,9,20,.84))}}
 
+
+/* CEASER logo loader — scoped to boot screen only */
+#boot{background:radial-gradient(ellipse at 50% 34%,rgba(91,95,210,.30),transparent 48%),radial-gradient(ellipse at 82% 90%,rgba(0,196,151,.16),transparent 42%),linear-gradient(145deg,#171a48 0%,#0b1834 48%,#062d36 100%)}
+#boot:before{inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.035) 50%,transparent 72%);animation:loaderSheen 7s ease-in-out infinite}
+@keyframes loaderSheen{0%,100%{transform:translateX(-18%)}50%{transform:translateX(18%)}}
+#boot .bin{width:min(340px,86vw);gap:22px}
+#boot .logo-tiles{display:flex;align-items:center;justify-content:center;gap:7px;perspective:500px;margin-bottom:48px}
+#boot .logo-tiles span{width:clamp(38px,11vw,54px);height:clamp(48px,13vw,62px);display:grid;place-items:center;border:1px solid rgba(220,242,255,.48);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.055));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 26px rgba(0,0,0,.12),0 0 18px rgba(109,229,226,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#eaffff;font:800 clamp(20px,6vw,27px) var(--sans);text-shadow:0 0 18px rgba(161,255,249,.28);animation:tileFloat 2.8s ease-in-out infinite}
+#boot .logo-tiles span:nth-child(2n){transform:translateY(7px);animation-delay:.16s}
+#boot .logo-tiles span:nth-child(3n){animation-delay:.32s}
+@keyframes tileFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+#boot .boot-title{font-size:clamp(22px,6vw,29px);letter-spacing:.34em;text-indent:.34em;text-align:center}
+#boot .boot-title span{color:#45d9c6}
+#boot .boot-status{margin-top:1px;color:#a9f4df;font-size:13px;font-weight:600;letter-spacing:.02em;text-align:center}
+#boot .tk{width:min(230px,72vw);height:5px;margin-top:4px;background:rgba(225,245,255,.18);box-shadow:0 0 0 1px rgba(210,240,255,.08)}
+#boot .tk:before{background:linear-gradient(90deg,#63f0d0,#60baff,#c8fff4);box-shadow:0 0 16px rgba(85,225,218,.6)}
+#boot .tk:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
+#boot .bm{width:min(230px,72vw);font-size:10px;letter-spacing:.22em;color:#a8c5d8}
+#boot .bm b{color:#d5fff7}
+#boot .orb,#boot .eye-mark{display:none!important}
+@media(max-width:380px){#boot .logo-tiles{gap:5px}#boot .logo-tiles span{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){#boot:before,#boot .logo-tiles span{animation:none!important}}
+ 
 /* layout */
 .wrap{width:min(560px,100%);margin:0 auto;padding:0 18px calc(90px + env(safe-area-inset-bottom))}
 .rv{opacity:0}.ready .rv{opacity:1;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0)*90ms)}
@@ -269,7 +292,7 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 <svg viewBox="0 0 230 230"><defs><path id="cp" d="M115,115 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
 <g class="spin1"><g class="spin2"><circle class="dash" cx="115" cy="115" r="76"/><text><textPath href="#cp" textLength="560" lengthAdjust="spacing">CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ CEASER MD ◆ </textPath></text><circle class="dot" cx="115" cy="25" r="3.5"/></g></g></svg>
 <div class="lg"><img src="logo.jpg" alt=""></div></div>
-<div class="boot-title">CEASER <span>MD</span></div><div class="eye-mark" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></div><div class="tk" id="tk"></div><div class="bm"><span id="bmsg">Starting</span><b id="bp">0%</b></div></div></div>
+<div class="logo-tiles" aria-label="CEASER"><span>C</span><span>E</span><span>A</span><span>S</span><span>E</span><span>R</span></div><div class="boot-title">CEASER <span>AI</span></div><div class="boot-status" id="bootStatus">Waking the engine...</div><div class="tk" id="tk"></div><div class="bm"><span id="bmsg">INITIALIZING</span><b id="bp">0%</b></div></div></div>
 <div class="photo" aria-hidden="true"><video class="photo-video" autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="veil" aria-hidden="true"></div><canvas id="net" aria-hidden="true"></canvas>
 
 <div class="wrap">
@@ -364,7 +387,7 @@ const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-moti
   let ms=3100;
   try{if(sessionStorage.getItem('cz'))ms=900;sessionStorage.setItem('cz','1')}catch(e){}
   if(reduce)ms=250;
-  const labels=['Waking the eyes','Scanning the signal','Building your session','Almost ready','Ready'];
+  const labels=['INITIALIZING','CONNECTING','LOADING MODULES','ALMOST READY','READY'];
   const t0=Date.now();
   const iv=setInterval(()=>{
     const t=Math.min(1,(Date.now()-t0)/ms);
@@ -372,7 +395,7 @@ const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-moti
     const p=t<1?Math.min(99,Math.max(1,eased*100)):100;
     $('tk').style.setProperty('--load',p+'%');
     $('bp').textContent=Math.floor(p)+'%';
-    $('bmsg').textContent=labels[Math.min(4,Math.floor(p/25))];
+    $('bmsg').textContent=labels[Math.min(4,Math.floor(p/25))];$('bootStatus').textContent=['Waking the engine...','Establishing secure link...','Preparing your session...','Finishing up...','Ready'][Math.min(4,Math.floor(p/25))];
     if(t>=1){
       clearInterval(iv);
       setTimeout(()=>{$('boot').classList.add('done');document.body.classList.add('ready');typer()},250);
