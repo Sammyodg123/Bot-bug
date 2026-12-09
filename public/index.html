@@ -69,6 +69,23 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2
 .tk i.on{height:14px;background:var(--tl);box-shadow:0 0 8px rgba(94,234,212,.7)}
 .tk i.hd{height:22px;background:#fff;box-shadow:0 0 14px var(--tl)}
 .bm{display:flex;justify-content:space-between;width:212px;font:600 11px var(--mono);color:var(--mu)}.bm b{color:var(--tl)}
+
+/* clean loading screen refresh */
+#boot{background:radial-gradient(ellipse at 50% 42%,rgba(24,55,65,.42),transparent 58%),#060a13;transition:opacity .55s ease,visibility .55s ease}
+#boot:before{inset:0;background:radial-gradient(circle at 50% 42%,rgba(94,234,212,.07),transparent 36%);animation:none}
+.pt{display:none}
+.bin{width:min(300px,82vw);gap:22px}
+.orb{width:104px;height:104px}
+.orb .halo{inset:0;background:radial-gradient(circle,rgba(94,234,212,.16),transparent 70%);animation:hl 3.5s ease-in-out infinite}
+.orb .lg{width:70px;height:70px;padding:2px;box-shadow:0 0 28px -10px rgba(94,234,212,.65);animation:lgin .8s cubic-bezier(.2,.9,.3,1.1) both}
+.orb .spin1,.orb .spin2,.orb svg{display:none}
+.tk{position:relative;display:block;width:212px;height:4px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+.tk:before{content:'';display:block;width:var(--load,0%);height:100%;border-radius:inherit;background:linear-gradient(90deg,#5eead4,#60a5fa);box-shadow:0 0 12px rgba(94,234,212,.5);transition:width .18s ease}
+.bm{width:212px;font-size:10px;letter-spacing:.04em}
+.bm b{font-weight:700}
+#boot.done{transform:translateY(-6px);filter:none}
+@media(prefers-reduced-motion:reduce){#boot,#boot:before,.orb .halo,.orb .lg{animation:none!important;transition:none!important}}
+
 /* layout */
 .wrap{width:min(560px,100%);margin:0 auto;padding:0 18px calc(90px + env(safe-area-inset-bottom))}
 .rv{opacity:0}.ready .rv{opacity:1;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0)*90ms)}
@@ -306,14 +323,26 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 <script>
 const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* loading screen */
-(()=>{let ms=3200;try{if(sessionStorage.getItem('cz'))ms=1100;sessionStorage.setItem('cz','1')}catch(e){}if(reduce)ms=300;
-if(!reduce)for(let i=0;i<20;i++){const d=document.createElement('i'),z=2+Math.random()*3;d.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*8}s`;$('pt').appendChild(d)}
-for(let q=0;q<24;q++)$('tk').appendChild(document.createElement('i'));
-const m=['Starting','Securing channel','Syncing relay','Loading console','Ready'],t0=Date.now();
-const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,p=t<1?Math.min(99,e*100):100;
-{const n=Math.floor(p/100*24),k=$('tk').children;for(let q=0;q<k.length;q++)k[q].className=q<n-1?'on':q===n-1?'hd':''}$('bp').textContent=Math.floor(p)+'%';$('bmsg').textContent=m[Math.min(4,Math.floor(p/22))];
-if(t>=1){clearInterval(iv);setTimeout(()=>{$('boot').classList.add('done');document.body.classList.add('ready');typer()},450)}},50)})();
+/* clean loading screen */
+(()=>{
+  let ms=2600;
+  try{if(sessionStorage.getItem('cz'))ms=900;sessionStorage.setItem('cz','1')}catch(e){}
+  if(reduce)ms=250;
+  const labels=['Starting','Securing connection','Preparing console','Almost ready','Ready'];
+  const t0=Date.now();
+  const iv=setInterval(()=>{
+    const t=Math.min(1,(Date.now()-t0)/ms);
+    const eased=1-Math.pow(1-t,3);
+    const p=t<1?Math.min(99,eased*100):100;
+    $('tk').style.setProperty('--load',p+'%');
+    $('bp').textContent=Math.floor(p)+'%';
+    $('bmsg').textContent=labels[Math.min(4,Math.floor(p/25))];
+    if(t>=1){
+      clearInterval(iv);
+      setTimeout(()=>{$('boot').classList.add('done');document.body.classList.add('ready');typer()},250);
+    }
+  },40);
+})();
 
 /* typing headline */
 function typer(){const el=$('tw'),W=['Pair','Auto','Instant','Secure'];if(reduce){el.textContent='Pair';return}
