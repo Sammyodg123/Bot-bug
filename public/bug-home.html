@@ -33,7 +33,37 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 @keyframes bankSweep{55%,100%{left:130%}}@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .status.online{color:#8af0d4}.status.offline{color:#b5c4d2}
 @media(max-width:390px){.bankcard{padding:17px;min-height:184px}.bankname{font-size:18px}}
-</style></head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap">
+</style>
+<style id="ceaser-dashboard-final">
+body{padding:18px 15px 42px}
+.wrap{width:min(100%,690px)}
+header{margin:3px 2px 14px}
+.dashboard{padding:clamp(17px,4vw,24px);border:1px solid rgba(178,226,239,.23);border-radius:25px;background:linear-gradient(145deg,rgba(7,19,34,.72),rgba(4,14,25,.66));backdrop-filter:blur(23px) saturate(140%);-webkit-backdrop-filter:blur(23px) saturate(140%);box-shadow:0 24px 65px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 10px}
+.welcome h1{margin:5px 0 3px;font-size:clamp(25px,6vw,34px);letter-spacing:-.06em}
+.welcome p{margin:0;color:var(--muted);font-size:11px}
+.secure-badge{flex:none;margin-bottom:4px;padding:7px 9px;border:1px solid rgba(98,232,209,.2);border-radius:99px;color:#aaf5e7;background:rgba(98,232,209,.06);font:700 8px var(--mono);letter-spacing:.1em}
+.bankcard{min-height:150px;margin:0 0 13px;padding:15px 17px;border-radius:20px;background:linear-gradient(125deg,rgba(12,43,58,.94),rgba(8,27,45,.92) 52%,rgba(10,55,58,.92));border-color:rgba(153,228,223,.34);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 16px 36px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.15)}
+.banklabel{margin-top:13px}.bankname{font-size:18px}.bankbottom{margin-top:9px}.bankbottom b{font-size:10px}
+.command-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:13px 15px;border:1px solid rgba(153,206,228,.2);border-radius:16px;background:rgba(6,18,31,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-decoration:none;transition:transform .2s,border-color .2s}
+.command-link:active{transform:scale(.99)}
+.command-link span{display:grid;gap:3px}.command-link small{color:var(--mint);font:700 8px var(--mono);letter-spacing:.17em}.command-link b{font-size:13px}.command-link em{color:var(--muted);font-size:10px;font-style:normal}.command-link i{font-style:normal;color:var(--mint);font-size:20px}
+.command-hub{position:relative;margin:0 0 15px;padding:13px 15px;border-color:rgba(94,234,212,.44);background:linear-gradient(110deg,rgba(12,57,63,.92),rgba(7,27,47,.94));box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.12),inset 0 1px rgba(255,255,255,.1);animation:hubGlow 3s ease-in-out infinite}
+.command-hub:before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(94,234,212,.28);pointer-events:none;animation:hubPulse 2.8s ease-out infinite}
+.command-hub small{color:#82f3df}.command-hub b{font-size:14px}.command-hub em{color:#d1e2e9}.command-hub i{font-size:23px;text-shadow:0 0 14px rgba(94,234,212,.6)}
+@keyframes hubGlow{0%,100%{box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.1),inset 0 1px rgba(255,255,255,.1)}50%{box-shadow:0 0 0 1px rgba(94,234,212,.18),0 12px 34px rgba(12,153,148,.2),inset 0 1px rgba(255,255,255,.13)}}
+@keyframes hubPulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.025)}}
+.section{margin-top:0}.section-head{margin-bottom:9px}
+.connect-panel{margin-top:13px;padding:14px;border:1px solid rgba(98,232,209,.22);border-radius:17px;background:rgba(3,13,23,.72);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
+.connect-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.connect-heading>div{display:grid;gap:3px}.connect-heading small{color:var(--mint);font:700 8px var(--mono);letter-spacing:.17em}.connect-heading b{font-size:14px}.connect-heading span{color:var(--muted);font-size:10px}
+.connect-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid rgba(98,232,209,.25);border-radius:13px;color:var(--mint);background:rgba(98,232,209,.08);font-size:22px}
+.pair{margin:0;padding:0;border:0;background:none}.pair label{font:700 9px var(--mono);letter-spacing:.13em}.pair .primary{min-height:52px;border-radius:14px;box-shadow:0 10px 27px rgba(75,193,191,.15)}
+.pair-locked{padding:12px;border:1px solid rgba(244,201,120,.2);border-radius:12px;color:#e7d4a6;background:rgba(244,201,120,.055);font-size:10px;line-height:1.55}
+@media(max-width:390px){.dashboard{padding:15px 13px}.bankcard{min-height:142px;padding:14px 15px}.bankname{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.command-hub,.command-hub:before{animation:none!important}}
+</style>
+</head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap">
 <header><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="right"><span class="state">● WORKSPACE</span><button class="logout" id="logout">Sign out</button></div></header>
 <section class="dashboard"><div class="welcome"><div><div class="kicker">PRIVATE CONTROL CENTRE</div><h1>Welcome, <span id="name">—</span></h1><p>Your private Pair Bug workspace.</p></div><span class="secure-badge">● SECURE</span></div>
 <div class="bankcard"><div class="banktop"><span>CEASER <i>PRIVATE</i></span><span class="bankchip">◈</span></div><div class="banklabel">ACCOUNT HOLDER</div><div class="bankname" id="accountName">—</div><div class="bankbottom"><div><small>WHATSAPP NUMBER</small><b id="accountPhone">NOT APPEARED YET</b></div><div class="bankstate"><i id="cardDot"></i><b id="cardStatus">WAITING</b></div></div><div class="bankshine"></div></div><a class="command-link command-hub" href="/bug-commands.html"><span><small>COMMAND HUB · 04</small><b>Open command library</b><em>Blank · Crash · Group JID · Ban GC</em></span><i>↗</i></a>
@@ -60,55 +90,3 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').te
 $('logout').onclick=()=>{sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');location.replace('/bug-login.html')};
 load();setInterval(load,20000);
 </script></body></html>
-<style id="ceaser-dashboard-layout">
-body{padding:18px 15px 42px}
-.wrap{width:min(100%,690px)}
-header{margin:3px 2px 14px}
-.dashboard{padding:clamp(18px,4vw,27px);border:1px solid rgba(178,226,239,.22);border-radius:25px;background:linear-gradient(145deg,rgba(9,24,41,.46),rgba(4,13,25,.34));backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 24px 65px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)}
-.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
-.welcome h1{margin:5px 0 3px;font-size:clamp(25px,6vw,34px);letter-spacing:-.06em}
-.welcome p{margin:0;color:var(--muted);font-size:11px}
-.secure-badge{flex:none;margin-bottom:4px;padding:7px 9px;border:1px solid rgba(98,232,209,.2);border-radius:99px;color:#aaf5e7;background:rgba(98,232,209,.06);font:700 8px var(--mono);letter-spacing:.1em}
-.bankcard{margin:0 0 19px;min-height:174px;padding:18px 19px;border-radius:21px}
-.banklabel{margin-top:17px}
-.bankbottom{margin-top:13px}
-.section{margin-top:0}
-.section-head{margin-bottom:9px}
-.session,.empty{padding:14px}
-.connect-panel{margin-top:15px;padding:16px;border:1px solid rgba(98,232,209,.22);border-radius:18px;background:rgba(2,12,22,.25)}
-.connect-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.connect-heading>div{display:grid;gap:3px}
-.connect-heading small{color:var(--mint);font:700 8px var(--mono);letter-spacing:.17em}
-.connect-heading b{font-size:14px}
-.connect-heading span{color:var(--muted);font-size:10px}
-.connect-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid rgba(98,232,209,.25);border-radius:13px;color:var(--mint);background:rgba(98,232,209,.08);font-size:22px}
-.pair{margin:0;padding:0;border:0;background:none}
-.pair label{font:700 9px var(--mono);letter-spacing:.13em}
-.pair .primary{min-height:54px;border-radius:14px;box-shadow:0 10px 27px rgba(75,193,191,.15)}
-.pair-locked{padding:12px;border:1px solid rgba(244,201,120,.2);border-radius:12px;color:#e7d4a6;background:rgba(244,201,120,.055);font-size:10px;line-height:1.55}
-.command-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:15px 17px;border:1px solid rgba(153,206,228,.2);border-radius:17px;background:rgba(6,18,31,.36);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-decoration:none;transition:transform .2s,border-color .2s}
-.command-link:active{transform:scale(.99)}
-.command-link span{display:grid;gap:3px}
-.command-link small{color:var(--mint);font:700 8px var(--mono);letter-spacing:.17em}
-.command-link b{font-size:13px}
-.command-link em{color:var(--muted);font-size:10px;font-style:normal}
-.command-link i{font-style:normal;color:var(--mint);font-size:20px}
-@media(max-width:390px){.dashboard{padding:17px 14px}.bankcard{min-height:164px;padding:16px}.bankname{font-size:18px}}
-</style>
-
-<style id="ceaser-dashboard-polish">
-.dashboard{padding:clamp(17px,4vw,24px);background:linear-gradient(145deg,rgba(7,19,34,.66),rgba(4,14,25,.58));backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%)}
-.welcome{margin-bottom:10px}
-.bankcard{min-height:154px;margin:0 0 13px;padding:16px 18px;border-radius:20px;background:linear-gradient(125deg,rgba(12,43,58,.94),rgba(8,27,45,.92) 52%,rgba(10,55,58,.92));border-color:rgba(153,228,223,.34);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 16px 36px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.15)}
-.banklabel{margin-top:14px}.bankname{font-size:18px}.bankbottom{margin-top:10px}.bankbottom b{font-size:10px}
-.command-hub{position:relative;margin:0 0 17px;padding:13px 15px;border-color:rgba(94,234,212,.42);background:linear-gradient(110deg,rgba(12,57,63,.84),rgba(7,27,47,.88));box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.12),inset 0 1px rgba(255,255,255,.1);animation:hubGlow 3s ease-in-out infinite}
-.command-hub:before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(94,234,212,.25);pointer-events:none;animation:hubPulse 2.8s ease-out infinite}
-.command-hub small{color:#82f3df}.command-hub b{font-size:14px}.command-hub em{color:#bfd4e0}
-.command-hub i{font-size:24px;text-shadow:0 0 14px rgba(94,234,212,.6)}
-@keyframes hubGlow{0%,100%{box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.1),inset 0 1px rgba(255,255,255,.1)}50%{box-shadow:0 0 0 1px rgba(94,234,212,.18),0 12px 34px rgba(12,153,148,.2),inset 0 1px rgba(255,255,255,.13)}}
-@keyframes hubPulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.025)}}
-.connect-panel{padding:14px;background:rgba(3,13,23,.62);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
-.pair{padding-top:1px}
-@media(max-width:390px){.dashboard{padding:15px 13px}.bankcard{min-height:146px;padding:14px 15px}.bankname{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.command-hub,.command-hub:before{animation:none!important}}
-</style>
