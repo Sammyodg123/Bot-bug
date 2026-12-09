@@ -20,7 +20,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .empty{text-align:center;padding:25px 14px}.empty b{display:block;font-size:13px}.empty span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
 .pair{margin-top:14px;padding:18px;border:1px solid rgba(98,232,209,.18);border-radius:17px;background:rgba(98,232,209,.035)}.pair label{display:block;margin-bottom:8px;color:#c9d9e5;font-size:11px;font-weight:700}.input{height:52px;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:rgba(0,7,15,.32)}.input:focus-within{border-color:var(--mint);box-shadow:0 0 0 4px rgba(98,232,209,.08)}.input span{color:var(--mint);font:700 15px var(--mono)}.input input{width:100%;border:0;outline:0;background:transparent;font-size:14px}.hint{margin:7px 2px;color:var(--muted);font-size:10px}
 .primary{width:100%;height:51px;margin-top:11px;padding:0 16px;border:0;border-radius:13px;background:linear-gradient(105deg,#55dfc9,#69aaff);color:#061724;font-size:13px;font-weight:800}.primary:disabled{opacity:.6}
-.message{min-height:16px;margin:8px 2px 0;color:var(--muted);font-size:10px}.message.error{color:#ff9eaa}.codebox{margin-top:13px;padding:14px;text-align:center;border:1px solid rgba(98,232,209,.28);border-radius:14px;background:rgba(98,232,209,.07)}.codebox small{display:block;color:var(--mint);font:700 9px var(--mono);letter-spacing:.16em}.codebox b{display:block;margin:9px;font:800 25px var(--mono);letter-spacing:.17em}.codebox button{padding:8px 13px;border:1px solid rgba(98,232,209,.3);border-radius:9px;color:var(--mint);background:rgba(98,232,209,.06);font-size:10px}.codebox p{margin:10px 0 0;color:var(--muted);font-size:10px}
+.message{min-height:16px;margin:8px 2px 0;color:var(--muted);font-size:10px}.message.error{color:#ff9eaa}.pair-progress{display:none;margin:12px 2px 2px}.pair-progress.active{display:block}.progress-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#a9c2d4;font:600 8px var(--mono);letter-spacing:.1em}.progress-track{height:6px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}.progress-fill{width:4%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#55dfc9,#69aaff);box-shadow:0 0 14px rgba(98,232,209,.45);transition:width .55s cubic-bezier(.2,.8,.2,1);position:relative}.progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:progressShine 1.5s linear infinite}@keyframes progressShine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.progress-note{margin-top:7px;color:var(--muted);font-size:9px;line-height:1.5}.codebox{margin-top:13px;padding:14px;text-align:center;border:1px solid rgba(98,232,209,.28);border-radius:14px;background:rgba(98,232,209,.07)}.codebox small{display:block;color:var(--mint);font:700 9px var(--mono);letter-spacing:.16em}.codebox b{display:block;margin:9px;font:800 25px var(--mono);letter-spacing:.17em}.codebox button{padding:8px 13px;border:1px solid rgba(98,232,209,.3);border-radius:9px;color:var(--mint);background:rgba(98,232,209,.06);font-size:10px}.codebox p{margin:10px 0 0;color:var(--muted);font-size:10px}
 .foot{margin:22px 4px 0;text-align:center;color:#7791a7;font:500 9px var(--mono);letter-spacing:.1em}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
@@ -80,7 +80,7 @@ header{margin:3px 2px 14px}
 <section class="dashboard"><div class="welcome"><div><div class="kicker">PRIVATE CONTROL CENTRE</div><h1>Welcome, <span id="name">—</span></h1><p>Your private Pair Bug workspace.</p></div><span class="secure-badge">● SECURE</span></div>
 <div class="bankcard"><div class="banktop"><span>CEASER <i>PRIVATE</i></span><span class="bankchip">◈</span></div><div class="banklabel">ACCOUNT HOLDER</div><div class="bankname" id="accountName">—</div><div class="bankbottom"><div><small>WHATSAPP NUMBER</small><b id="accountPhone">NOT APPEARED YET</b></div><div class="bankstate"><i id="cardDot"></i><b id="cardStatus">WAITING</b></div></div><div class="expiryline"><div><small>ACCESS EXPIRES</small><b id="expiryDate">Checking access…</b></div><span id="timeRemaining">—</span></div><div class="bankshine"></div></div><a class="command-link command-hub" href="/bug-commands.html"><span><small>COMMAND HUB · 04</small><b>Open command library</b><em>Blank · Crash · Group JID · Ban GC</em></span><i>↗</i></a>
 <div class="section"><div class="section-head"><b>LINKED WHATSAPP</b><span class="pill">LIMIT · 01</span></div><div id="sessions"><div class="empty"><b>Loading your session…</b><span>Checking the secure relay.</span></div></div>
-<div class="connect-panel" id="connectPanel"><div class="connect-heading"><div><small>NEW CONNECTION</small><b>Pair a WhatsApp number</b><span>One active number per account.</span></div><span class="connect-icon">＋</span></div><form class="pair" id="pairForm" hidden><label for="phone">WHATSAPP NUMBER</label><div class="input"><span>+</span><input id="phone" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="234810XXXXXXX" required></div><div class="hint">Country code first · digits only · 10–15 digits</div><button class="primary" id="pairButton" type="submit">Generate pairing code</button><p class="message" id="message" role="status" aria-live="polite"></p><div class="codebox" id="codeBox" hidden><small>YOUR WHATSAPP PAIRING CODE</small><b id="code"></b><button type="button" id="copy">Copy code</button><p>WhatsApp → Linked Devices → Link a device → Link with phone number instead.</p></div></form><div id="pairLocked" class="pair-locked" hidden>One number is already linked. Delete the current session above to connect another.</div></div>
+<div class="connect-panel" id="connectPanel"><div class="connect-heading"><div><small>NEW CONNECTION</small><b>Pair a WhatsApp number</b><span>One active number per account.</span></div><span class="connect-icon">＋</span></div><form class="pair" id="pairForm" hidden><label for="phone">WHATSAPP NUMBER</label><div class="input"><span>+</span><input id="phone" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="234810XXXXXXX" required></div><div class="hint">Country code first · digits only · 10–15 digits</div><button class="primary" id="pairButton" type="submit">Generate pairing code</button><p class="message" id="message" role="status" aria-live="polite"></p><div class="pair-progress" id="pairProgress" aria-live="polite"><div class="progress-top"><span id="progressTitle">INITIALIZING</span><span id="progressPercent">4%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-note" id="progressNote">Preparing your secure pairing request…</div></div><div class="codebox" id="codeBox" hidden><small>YOUR WHATSAPP PAIRING CODE</small><b id="code"></b><button type="button" id="copy">Copy code</button><p>WhatsApp → Linked Devices → Link a device → Link with phone number instead.</p></div></form><div id="pairLocked" class="pair-locked" hidden>One number is already linked. Delete the current session above to connect another.</div></div>
 </div></section><p class="foot">CEASER PRIVATE SYSTEM · SESSION LIMIT 01</p></main>
 <script>
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
@@ -104,10 +104,104 @@ box.replaceChildren();expiryAt=Number(d.expiresAt)||null;renderExpiry();if(!expi
 if(!session){$('cardStatus').textContent='NOT LINKED';box.append(empty('Number not appeared yet','Your WhatsApp number will appear here after pairing.'));return}
 const card=document.createElement('article');card.className='session';const top=document.createElement('div');top.className='sessiontop';const title=document.createElement('b');title.textContent='WhatsApp · Pair Bug';const status=document.createElement('span');status.className='status '+(session.status==='online'?'online':'offline');status.textContent=session.status==='online'?'ONLINE':session.status==='connecting'?'CONNECTING':'OFFLINE';top.append(title,status);const phone=document.createElement('strong');phone.className='phone';phone.textContent=session.phone||'Number unavailable';const actions=document.createElement('div');actions.className='actions';const date=document.createElement('small');date.textContent=session.createdAt?'Connected '+new Date(session.createdAt).toLocaleDateString():'Session active';const del=document.createElement('button');del.className='delete';del.textContent='Delete session';del.onclick=async()=>{if(!confirm('Delete this Pair Bug session?'))return;del.disabled=true;del.textContent='Deleting…';try{const dr=await fetch('/api/sessions/'+encodeURIComponent(session.id),{method:'DELETE',headers:headers()}),dd=await dr.json().catch(()=>({}));if(!dr.ok)throw Error(dd.error||'Delete failed');await load()}catch(e){alert(e.message);del.disabled=false;del.textContent='Delete session'}};actions.append(date,del);card.append(top,phone,actions);box.append(card)
 }catch(e){box.replaceChildren(empty('Could not load your session',e.message))}}
-let pollTimer;
-async function poll(id,n=0){if(n>60){$('message').textContent='Pairing timed out. Try again.';$('message').classList.add('error');$('pairButton').disabled=false;$('pairButton').textContent='Generate pairing code';return}
-try{const r=await fetch('/api/bug/job/'+encodeURIComponent(id),{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Unable to check pairing status.');if(d.status==='done'){$('message').textContent='Pairing code generated. Link it in WhatsApp.';$('code').textContent=d.displayCode||'';$('codeBox').hidden=false;$('pairButton').disabled=false;$('pairButton').textContent='Refresh dashboard';$('pairButton').type='button';$('pairButton').onclick=load;return}if(d.status==='error')throw Error(d.error||'Pairing failed.');$('message').textContent=d.status==='sent'?'Generating your code…':'Waiting for your Pair Bug host…';pollTimer=setTimeout(()=>poll(id,n+1),2000)}catch(e){$('message').textContent=e.message;$('message').classList.add('error');$('pairButton').disabled=false;$('pairButton').textContent='Generate pairing code'}}
-$('pairForm').addEventListener('submit',async e=>{e.preventDefault();const phone=$('phone').value.replace(/\D/g,'');if(!/^\d{10,15}$/.test(phone)){$('message').textContent='Enter 10–15 digits with your country code.';$('message').classList.add('error');return}clearTimeout(pollTimer);$('message').classList.remove('error');$('message').textContent='Sending secure pairing request…';$('codeBox').hidden=true;$('pairButton').disabled=true;$('pairButton').textContent='Working…';try{const r=await fetch('/api/bug/request-pair',{method:'POST',headers:headers(),body:JSON.stringify({phone})}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Pair request failed.');poll(d.id)}catch(e){$('message').textContent=e.message;$('message').classList.add('error');$('pairButton').disabled=false;$('pairButton').textContent='Generate pairing code'}});
+let pollTimer, pollStartedAt=0, pollErrors=0;
+function progress(percent,title,note,active=true){
+ const wrap=$('pairProgress'),fill=$('progressFill');
+ wrap.classList.toggle('active',active);
+ fill.style.width=Math.max(3,Math.min(100,percent))+'%';
+ $('progressPercent').textContent=Math.round(percent)+'%';
+ $('progressTitle').textContent=title;
+ $('progressNote').textContent=note;
+}
+function resetPairButton(){
+ $('pairButton').disabled=false;
+ $('pairButton').type='submit';
+ $('pairButton').onclick=null;
+ $('pairButton').textContent='Generate pairing code';
+}
+function pairError(message){
+ clearTimeout(pollTimer);
+ $('message').textContent=message;
+ $('message').classList.add('error');
+ progress(100,'PAIRING STOPPED','The request did not complete. Check the host console and try again.',false);
+ resetPairButton();
+}
+async function poll(id,n=0){
+ if(n>120){
+  return pairError('No pairing code received after 4 minutes. The bot host may be offline or unable to connect to WhatsApp.');
+ }
+ try{
+  const r=await fetch('/api/bug/job/'+encodeURIComponent(id),{headers:headers(),cache:'no-store'});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Unable to check pairing status.');
+  pollErrors=0;
+  if(d.status==='done'){
+   progress(100,'PAIRING CODE READY','The code has been returned by your bot host.',false);
+   $('message').classList.remove('error');
+   $('message').textContent='Your code is ready. Enter it in WhatsApp now.';
+   $('code').textContent=d.displayCode||'';
+   $('codeBox').hidden=false;
+   $('pairButton').disabled=false;
+   $('pairButton').type='button';
+   $('pairButton').textContent='Refresh dashboard';
+   $('pairButton').onclick=load;
+   return;
+  }
+  if(d.status==='error'){
+   return pairError(d.error||'The bot host could not generate a pairing code.');
+  }
+  const elapsed=Math.floor((Date.now()-pollStartedAt)/1000);
+  if(d.status==='sent'){
+   const p=Math.min(88,48+elapsed*.45);
+   progress(p,'WHATSAPP CONNECTING','The bot host received your request. Waiting for the WhatsApp handshake and pairing code…');
+   $('message').textContent='Bot host connected to the request. Generating your pairing code…';
+   $('pairButton').textContent='Connecting to WhatsApp…';
+  }else{
+   const p=Math.min(42,8+elapsed*.35);
+   progress(p,'WAITING FOR BOT HOST','Your request is queued. Waiting for bug-bot.js to pick it up…');
+   $('message').textContent='Request queued. Waiting for your Pair Bug host…';
+   $('pairButton').textContent='Waiting for bot host…';
+  }
+  pollTimer=setTimeout(()=>poll(id,n+1),1500);
+ }catch(e){
+  pollErrors++;
+  if(pollErrors>=8)return pairError(e.message||'Could not reach the pairing service.');
+  progress(35,'RECONNECTING','The dashboard is retrying its connection to the pairing service…');
+  $('message').textContent='Connection interrupted. Retrying…';
+  pollTimer=setTimeout(()=>poll(id,n+1),2000);
+ }
+}
+$('pairForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const phone=$('phone').value.replace(/\\D/g,'');
+ if(!/^\\d{10,15}$/.test(phone)){
+  $('message').textContent='Enter 10–15 digits with your country code.';
+  $('message').classList.add('error');
+  return;
+ }
+ clearTimeout(pollTimer);
+ pollStartedAt=Date.now();
+ pollErrors=0;
+ $('message').classList.remove('error');
+ $('message').textContent='Sending secure pairing request…';
+ $('codeBox').hidden=true;
+ $('pairButton').disabled=true;
+ $('pairButton').textContent='Sending request…';
+ progress(8,'INITIALIZING','Submitting your number to the secure Pair Bug relay…');
+ try{
+  const r=await fetch('/api/bug/request-pair',{
+   method:'POST',
+   headers:headers(),
+   body:JSON.stringify({phone})
+  });
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Pair request failed.');
+  if(!d.id)throw Error('The server did not return a pairing job ID.');
+  poll(d.id);
+ }catch(e){
+  pairError(e.message==='Failed to fetch'?'Server unreachable. Check your connection.':e.message);
+ }
+});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy code',1400)}catch(e){}};
 $('logout').onclick=()=>{sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');location.replace('/bug-login.html')};
 load();setInterval(load,20000);
