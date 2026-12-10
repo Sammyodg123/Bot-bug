@@ -10,7 +10,7 @@
 button,input{font:inherit;color:inherit}button{cursor:pointer}.video-bg,.shade{position:fixed;inset:0;pointer-events:none}.video-bg{z-index:-2;overflow:hidden;background:#080b18}.video-bg video{width:100%;height:100%;object-fit:cover;object-position:center}.shade{z-index:-1;background:linear-gradient(180deg,rgba(6,8,20,.74),rgba(6,8,20,.91)),radial-gradient(ellipse at 80% 10%,rgba(125,103,255,.18),transparent 42%)}
 .wrap{width:min(100%,760px);margin:auto;animation:rise .55s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 header{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 20px}.brand{font-size:12px;font-weight:800;letter-spacing:.2em}.brand span{color:var(--accent)}a{color:#d4d8ff;text-decoration:none;font-size:11px}
-.surface{position:relative;overflow:hidden;padding:clamp(19px,4vw,29px);border:1px solid var(--line);border-radius:27px;background:linear-gradient(145deg,rgba(19,23,45,.86),rgba(10,15,31,.82));backdrop-filter:blur(25px) saturate(145%);-webkit-backdrop-filter:blur(25px) saturate(145%);box-shadow:0 28px 85px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08)}
+.surface{position:relative;overflow:hidden;padding:clamp(19px,4vw,29px);border:1px solid var(--line);border-radius:27px;background:linear-gradient(145deg,rgba(19,23,45,.78),rgba(10,15,31,.74));backdrop-filter:blur(25px) saturate(145%);-webkit-backdrop-filter:blur(25px) saturate(145%);box-shadow:0 28px 85px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08)}
 .surface:before{content:"";position:absolute;width:280px;height:280px;right:-140px;top:-180px;border:1px solid rgba(184,162,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(184,162,255,.025),0 0 0 58px rgba(184,162,255,.018);pointer-events:none}
 .kicker{color:var(--accent);font:700 9px var(--mono);letter-spacing:.22em}h1{margin:9px 0 7px;font-size:clamp(30px,7vw,43px);letter-spacing:-.065em;line-height:1.05}p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:15px}.count{flex:none;padding:10px 12px;border:1px solid rgba(184,162,255,.22);border-radius:13px;background:rgba(184,162,255,.07);color:#d7cbff;font:700 10px var(--mono)}
 .section{margin-top:26px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 10px}.section-head b{font:700 9px var(--mono);letter-spacing:.16em}.section-head span{font:500 8px var(--mono);color:#8e9ab2}
@@ -20,7 +20,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 .cmd-index{position:relative;width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:13px;border:1px solid rgba(184,162,255,.24);background:rgba(184,162,255,.1);color:#d4c7ff;font:700 10px var(--mono)}
 .cmd-copy{position:relative;min-width:0;display:grid;gap:4px}.cmd-copy b{font:800 13px var(--sans);letter-spacing:-.02em}.cmd-copy small{color:var(--muted);font-size:9px;line-height:1.45}.hint-arrow{position:relative;margin-left:auto;color:var(--accent);font-size:20px}
 .library-note{margin-top:20px;padding:13px 15px;border:1px solid rgba(121,228,223,.15);border-radius:15px;background:rgba(121,228,223,.045);color:#aebdce;font-size:9px;line-height:1.7}
-[hidden]{display:none!important}.workflow{margin-top:16px;padding:20px;border:1px solid rgba(184,162,255,.28);border-radius:22px;background:linear-gradient(145deg,rgba(24,27,52,.96),rgba(9,17,35,.96));backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 24px 70px rgba(0,0,0,.4);animation:rise .3s ease both}
+[hidden]{display:none!important}.workflow{margin-top:16px;padding:20px;border:1px solid rgba(184,162,255,.28);border-radius:22px;background:linear-gradient(145deg,rgba(24,27,52,.88),rgba(9,17,35,.86));backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 24px 70px rgba(0,0,0,.4);animation:rise .3s ease both}
 .workflow-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.workflow-top h2{margin:6px 0 4px;font-size:22px;letter-spacing:-.045em}.workflow-top p{font-size:10px}.close{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.045);font-size:19px;color:#d7d4ee}
 .platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.platform{min-height:87px;display:grid;place-items:center;align-content:center;gap:9px;border:1px solid rgba(190,198,255,.16);border-radius:16px;background:rgba(255,255,255,.035);color:#e6e8f5;font-size:11px;font-weight:800;transition:.2s}.platform img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.15))}.platform.group-choice{font-size:23px;color:var(--cyan)}.platform.selected{border-color:rgba(121,228,223,.55);background:rgba(121,228,223,.09);box-shadow:0 0 25px rgba(121,228,223,.08)}
 .form-area{margin-top:16px;padding-top:15px;border-top:1px solid rgba(190,198,255,.12)}.form-area label{display:block;margin:0 2px 8px;color:#cbd1e4;font:700 8px var(--mono);letter-spacing:.15em}
@@ -63,11 +63,11 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <div class="platforms">
 <button class="platform" type="button" data-platform="iOS"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt=""><span>iOS</span></button>
 <button class="platform" type="button" data-platform="Android"><img src="https://cdn.simpleicons.org/android/3DDC84" alt=""><span>Android</span></button>
-<button class="platform group-choice" type="button" data-platform="Group" aria-label="Group">⌂<span>Group</span></button>
+<button class="platform group-choice" type="button" data-platform="Group" aria-label="Group">⌂<span>Group JID</span></button>
 </div>
-<div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
-<div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
 </div>
+<div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number with country code"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
+<div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Paste the full group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
 <div id="groupJidArea" hidden><div class="info">This section is reserved for listing the group JIDs available to the linked Pair Bug session. The live group-fetch handler is not connected yet.</div></div>
 <div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
 </section>
@@ -77,16 +77,84 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
-let active='',session=null,pollTimer=null;
+let active='',session=null,pollTimer=null,selectedPlatform='';
 async function getSession(){const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not load session');const s=(d.sessions||[]).find(x=>x.status==='online')||(d.sessions||[])[0];if(!s)throw Error('No linked WhatsApp session. Pair a number first.');if(s.status!=='online')throw Error('Your linked WhatsApp session is offline.');return s}
-function show(command){active=command;$('workflow').hidden=false;$('wfTitle').textContent=command==='groupjid'?'Group JIDs':command==='bangc'?'Ban GC':command[0].toUpperCase()+command.slice(1);$('platformArea').hidden=true;$('groupJidArea').hidden=command!=='groupjid';$('banArea').hidden=command!=='bangc';$('numberArea').hidden=command!=='blank'&&command!=='crash';$('wfSub').textContent='Checking your linked WhatsApp session…';$('groupJidArea').replaceChildren();$('banToast').textContent='';$('deviceToast').textContent='';$('workflow').scrollIntoView({behavior:'smooth',block:'nearest'});getSession().then(s=>{session=s;$('wfSub').textContent='Linked session · '+(s.phone||s.id);if(command==='groupjid')run({action:'groupjid'},$('wfSub'))}).catch(e=>{$('wfSub').textContent=e.message})}
+function resetForms(){
+ $('platformArea').hidden=true;$('numberArea').hidden=true;$('groupInfo').hidden=true;
+ $('banArea').hidden=true;$('groupJidArea').hidden=true;
+ $('deviceToast').textContent='';$('groupTargetToast').textContent='';$('banToast').textContent='';
+ $('targetNumber').value='';$('groupTargetJid').value='';$('groupJidInput').value='';
+ document.querySelectorAll('[data-platform]').forEach(b=>b.classList.remove('selected'));
+ selectedPlatform='';
+}
+function show(command){
+ active=command;resetForms();$('workflow').hidden=false;
+ $('wfTitle').textContent=command==='groupjid'?'Group JIDs':command==='bangc'?'Ban GC':command[0].toUpperCase()+command.slice(1);
+ $('wfSub').textContent='Checking your linked WhatsApp session…';
+ if(command==='groupjid')$('groupJidArea').hidden=false;
+ if(command==='bangc')$('banArea').hidden=false;
+ if(command==='blank')$('platformArea').hidden=false;
+ if(command==='crash')$('numberArea').hidden=false;
+ $('workflow').scrollIntoView({behavior:'smooth',block:'nearest'});
+ getSession().then(s=>{session=s;$('wfSub').textContent='Linked session · '+(s.phone||s.id);if(command==='groupjid')run({action:'groupjid'},$('wfSub'))}).catch(e=>{$('wfSub').textContent=e.message});
+}
 document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash','Group jid':'groupjid','Ban GC':'bangc'})[b.dataset.command])));
+document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{
+ selectedPlatform=b.dataset.platform;
+ document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('selected',x===b));
+ $('numberArea').hidden=selectedPlatform==='Group';
+ $('groupInfo').hidden=selectedPlatform!=='Group';
+ $('deviceToast').textContent='';$('groupTargetToast').textContent='';
+ $('wfSub').textContent=selectedPlatform==='Group'?'Enter the group JID for the Blank command.':'Enter the phone number for '+selectedPlatform+'.';
+}));
 $('closeWf').onclick=()=>{$('workflow').hidden=true;session=null;clearTimeout(pollTimer)};
-function renderGroups(groups){const area=$('groupJidArea');area.replaceChildren();const head=document.createElement('div');head.className='info';head.textContent=groups.length+' GROUPS FOUND';area.append(head);if(!groups.length){const p=document.createElement('p');p.textContent='No groups were returned for this linked session.';area.append(p);return}groups.forEach((g,i)=>{const card=document.createElement('div');card.className='info';const name=document.createElement('b');name.textContent=(i+1)+'. '+(g.name||'Unnamed group');const jid=document.createElement('p');jid.textContent=g.jid||'';const copy=document.createElement('button');copy.className='execute';copy.textContent='Copy JID';copy.onclick=async()=>{try{await navigator.clipboard.writeText(g.jid);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'}};card.append(name,jid,copy);area.append(card)})}
-async function run(payload,display){if(!session){display.textContent='No linked session available.';return}display.textContent='Sending request to bot host…';try{const r=await fetch('/api/bug/command',{method:'POST',headers:headers(),body:JSON.stringify({...payload,sessionName:session.id})}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Command request failed');await poll(d.id,display)}catch(e){display.textContent='✕ '+e.message}}
-async function poll(id,display,n=0){if(n>80){display.textContent='Host did not respond. Check that bug-bot.js and webpoller.js are running.';return}try{const r=await fetch('/api/bug/command/'+encodeURIComponent(id),{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Status check failed');if(d.status==='error')throw Error(d.error||'Command failed');if(d.status==='done'){if(active==='groupjid'){renderGroups(d.result?.groups||[]);$('wfSub').textContent=(d.result?.count??(d.result?.groups||[]).length)+' groups fetched'}else display.textContent='✓ Command executed successfully. Message sent once.';return}display.textContent='Waiting for bot host…';pollTimer=setTimeout(()=>poll(id,display,n+1),1500)}catch(e){display.textContent='✕ '+e.message}}
-$('deviceExecute').onclick=()=>{const phone=$('targetNumber').value.replace(/\D/g,'');if(!/^\d{9,15}$/.test(phone)){$('deviceToast').textContent='Enter a valid phone number with country code.';return}run({action:active,phone},$('deviceToast'))};
-$('banExecute').onclick=()=>{const groupJid=$('groupJidInput').value.trim();if(!/^\d{5,30}-\d{5,30}@g\.us$/.test(groupJid)){$('banToast').textContent='Enter a valid group JID.';return}run({action:'bangc',groupJid},$('banToast'))};
-(()=>{const video=document.querySelector('.video-bg video'),button=$('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span'),icon=button.querySelector('svg');video.muted=true;button.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted)video.play().catch(()=>{});label.textContent=video.muted?'SOUND OFF':'SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));button.setAttribute('aria-label',video.muted?'Turn video sound on':'Mute video sound')})})();
+function renderGroups(groups){
+ const area=$('groupJidArea');area.replaceChildren();
+ const head=document.createElement('div');head.className='info';head.textContent=groups.length+' GROUPS FOUND';area.append(head);
+ if(!groups.length){const p=document.createElement('p');p.textContent='No groups were returned for this linked session.';area.append(p);return}
+ groups.forEach((g,i)=>{const card=document.createElement('div');card.className='info';const name=document.createElement('b');name.textContent=(i+1)+'. '+(g.name||'Unnamed group');const jid=document.createElement('p');jid.textContent=g.jid||'';const copy=document.createElement('button');copy.className='execute';copy.textContent='Copy JID';copy.onclick=async()=>{try{await navigator.clipboard.writeText(g.jid);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'}};card.append(name,jid,copy);area.append(card)})
+}
+async function run(payload,display){
+ if(!session){display.textContent='No linked session available.';return}
+ display.textContent='Sending request to bot script…';
+ try{
+  const r=await fetch('/api/bug/command',{method:'POST',headers:headers(),body:JSON.stringify({...payload,sessionName:session.id})}),d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Command request failed');
+  await poll(d.id,display);
+ }catch(e){display.textContent='✕ '+e.message}
+}
+async function poll(id,display,n=0){
+ if(n>80){display.textContent='Bot script did not return a result. Check that bots.js and webpoller.js are running.';return}
+ try{
+  const r=await fetch('/api/bug/command/'+encodeURIComponent(id),{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Status check failed');
+  if(d.status==='error')throw Error(d.error||'Bot command failed');
+  if(d.status==='done'){
+   const result=d.result||{};
+   if(active==='groupjid'){renderGroups(result.groups||[]);$('wfSub').textContent=result.message||((result.count??(result.groups||[]).length)+' groups fetched');}
+   else display.textContent=result.message||'The bot returned a result without a message.';
+   return;
+  }
+  display.textContent='Waiting for bot script…';
+  pollTimer=setTimeout(()=>poll(id,display,n+1),1500);
+ }catch(e){display.textContent='✕ '+e.message}
+}
+$('deviceExecute').onclick=()=>{
+ const phone=$('targetNumber').value.replace(/\D/g,'');
+ if(!/^\d{9,15}$/.test(phone)){$('deviceToast').textContent='Enter a valid phone number with country code.';return}
+ const payload=active==='blank'?{action:'blank',platform:selectedPlatform,targetType:'phone',phone}:{action:'crash',phone};
+ run(payload,$('deviceToast'));
+};
+$('groupTargetExecute').onclick=()=>{
+ const groupJid=$('groupTargetJid').value.trim();
+ if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('groupTargetToast').textContent='Enter a valid group JID ending in @g.us.';return}
+ run({action:'blank',platform:'Group',targetType:'group',groupJid},$('groupTargetToast'));
+};
+$('banExecute').onclick=()=>{
+ const groupJid=$('groupJidInput').value.trim();
+ if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('banToast').textContent='Enter a valid group JID ending in @g.us.';return}
+ run({action:'bangc',groupJid},$('banToast'));
+};
+(()=>{const video=document.querySelector('.video-bg video'),button=$('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span');video.muted=true;button.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted)video.play().catch(()=>{});label.textContent=video.muted?'SOUND OFF':'SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));button.setAttribute('aria-label',video.muted?'Turn video sound on':'Mute video sound')})})();
 </script>
 </body></html>
