@@ -74,7 +74,15 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 @media(max-width:480px){.result-dialog{padding:28px}.result-dialog:after{inset:10px;border-radius:19px}.result-mark{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){.result-dialog.executing .result-mark,.result-dialog.executing .result-mark:before,.result-dialog.executing .result-mark:after,.executing-dots:after{animation:none!important}}
 
-/* Shared background video visibility + clear sound control */
+
+/* Minimal full-screen execution state: no spinner or progress bar */
+.result-dialog.executing .result-mark{width:12px;height:12px;margin-bottom:27px;border:0;border-radius:50%;background:#9ff8e8;box-shadow:0 0 0 7px rgba(121,228,223,.1),0 0 25px rgba(121,228,223,.8);font-size:0;animation:executeGlow 1.8s ease-in-out infinite}
+.result-dialog.executing .result-mark:before,.result-dialog.executing .result-mark:after{display:none}
+.result-dialog.executing #resultClose{display:block!important;width:auto;height:auto;margin-top:28px;padding:10px 17px;border:1px solid rgba(196,204,255,.22);border-radius:999px;background:rgba(255,255,255,.055);color:#dce5f5;font-size:9px;letter-spacing:.14em;box-shadow:none}
+.result-dialog.executing #resultTitle{font-size:clamp(28px,6vw,46px)}
+.result-dialog.executing #resultMessage{max-width:360px}
+@keyframes executeGlow{0%,100%{opacity:.65;box-shadow:0 0 0 6px rgba(121,228,223,.08),0 0 16px rgba(121,228,223,.55)}50%{opacity:1;box-shadow:0 0 0 11px rgba(121,228,223,.035),0 0 30px rgba(121,228,223,.95)}}
+\n/* Shared background video visibility + clear sound control */
 .video-bg,.photo{z-index:0!important}
 .video-bg video,.photo-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
 .video-shade,.shade,.veil{z-index:1!important}
@@ -91,14 +99,14 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <main class="wrap">
 <header><div class="brand">CEASER <span>·</span> COMMAND HUB</div><a href="/bug-home.html">← Dashboard</a></header>
 <section class="surface">
-<div class="hero-row"><div><div class="kicker">PAIR BUG · CONTROL INTERFACE</div><h1>Command library</h1><p>A cleaner workspace for your Pair Bug tools. Choose a command to open its control panel.</p></div><div class="count">04 TOOLS</div></div>
+<div class="hero-row"><div><div class="kicker">PAIR BUG · CONTROL INTERFACE</div><h1>Command library</h1><p>A cleaner workspace for your Pair Bug tools. Choose a command to open its control panel.</p></div><div class="count">05 TOOLS</div></div>
 <div class="section"><div class="section-head"><b>DEVICE TOOLS</b><span>BLANK · CRASH</span></div><div class="cards">
 <button class="cmd-card" type="button" data-command="Blank"><span class="cmd-index">01</span><span class="cmd-copy"><b>Blank</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
 <button class="cmd-card" type="button" data-command="Crash"><span class="cmd-index">02</span><span class="cmd-copy"><b>Crash</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
 </div></div>
 <div class="section"><div class="section-head"><b>GROUP TOOLS</b><span>GROUP JID · BAN GC</span></div><div class="cards">
 <button class="cmd-card" type="button" data-command="Group jid"><span class="cmd-index">03</span><span class="cmd-copy"><b>Group jid</b><small>View session group IDs</small></span><span class="hint-arrow">›</span></button>
-<button class="cmd-card" type="button" data-command="Ban GC"><span class="cmd-index">04</span><span class="cmd-copy"><b>Ban GC</b><small>Enter a group JID</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Find GID"><span class="cmd-index">05</span><span class="cmd-copy"><b>Find GID</b><small>Get a group ID from its invite link</small></span><span class="hint-arrow">›</span></button>\n<button class="cmd-card" type="button" data-command="Ban GC"><span class="cmd-index">04</span><span class="cmd-copy"><b>Ban GC</b><small>Enter a group JID</small></span><span class="hint-arrow">›</span></button>
 </div></div>
 </section>
 <section id="workflow" class="workflow" hidden aria-live="polite">
@@ -113,7 +121,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number with country code"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
 <div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Paste the full group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
 <div id="groupJidArea" hidden><div class="info">This section is reserved for listing the group JIDs available to the linked Pair Bug session. The live group-fetch handler is not connected yet.</div></div>
-<div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
+<div id="findGidArea" hidden class="form-area"><label for="inviteLinkInput">WHATSAPP GROUP INVITE LINK</label><input class="input" id="inviteLinkInput" type="url" inputmode="url" placeholder="https://chat.whatsapp.com/..." autocomplete="off"><button type="button" class="execute" id="findGidExecute">Find Group GID</button><div class="toast" id="findGidToast"></div></div>\n<div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
 </section>
 <div class="library-note">LIVE COMMANDS · Actions run once through your linked WhatsApp session.</div>
 </main>
@@ -124,7 +132,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
   <div id="resultEyebrow" class="result-eyebrow">COMMAND COMPLETED</div>
   <h3 id="resultTitle">Command executed successfully</h3>
   <p id="resultMessage">Your command has been completed by the linked bot session.</p>
-  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
+  <button id="resultCopy" class="result-close" type="button" hidden>COPY GROUP GID</button>\n  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
  </section>
 </div>
 
@@ -132,7 +140,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
-let active='',session=null,pollTimer=null,selectedPlatform='';
+let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='';
 function showExecuting(){
  const overlay=$('resultOverlay'),dialog=$('resultDialog');
  dialog.classList.remove('failed');dialog.classList.add('executing');
@@ -159,16 +167,16 @@ function hideResult(){
  $('resultOverlay').classList.remove('open');
  $('resultOverlay').setAttribute('aria-hidden','true');
 }
-$('resultClose').onclick=hideResult;
+$('resultClose').onclick=hideResult;\n$('resultCopy').onclick=async()=>{if(!lastFoundGid)return;try{await navigator.clipboard.writeText(lastFoundGid);$('resultCopy').textContent='COPIED ✓'}catch(_){$('resultCopy').textContent='COPY UNAVAILABLE'}};
 $('resultOverlay').addEventListener('click',e=>{if(e.target===$('resultOverlay'))hideResult()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('resultOverlay').classList.contains('open'))hideResult()});
-function commandLabel(){return ({blank:'Blank',crash:'Crash',bangc:'Ban GC',groupjid:'Group JID'})[active]||'Command';}
+function commandLabel(){return ({blank:'Blank',crash:'Crash',bangc:'Ban GC',groupjid:'Group JID',findgid:'Find GID'})[active]||'Command';}
 async function getSession(){const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not load session');const s=(d.sessions||[]).find(x=>x.status==='online')||(d.sessions||[])[0];if(!s)throw Error('No linked WhatsApp session. Pair a number first.');if(s.status!=='online')throw Error('Your linked WhatsApp session is offline.');return s}
 function resetForms(){
  $('platformArea').hidden=true;$('numberArea').hidden=true;$('groupInfo').hidden=true;
- $('banArea').hidden=true;$('groupJidArea').hidden=true;
+ $('banArea').hidden=true;$('groupJidArea').hidden=true;$('findGidArea').hidden=true;
  $('deviceToast').textContent='';$('groupTargetToast').textContent='';$('banToast').textContent='';
- $('targetNumber').value='';$('groupTargetJid').value='';$('groupJidInput').value='';
+ $('targetNumber').value='';$('groupTargetJid').value='';$('groupJidInput').value='';$('inviteLinkInput').value='';lastFoundGid='';
  document.querySelectorAll('[data-platform]').forEach(b=>b.classList.remove('selected'));
  selectedPlatform='';
 }
@@ -177,12 +185,12 @@ function show(command){
  $('wfTitle').textContent=command==='groupjid'?'Group JIDs':command==='bangc'?'Ban GC':command[0].toUpperCase()+command.slice(1);
  $('wfSub').textContent='Checking your linked WhatsApp session…';
  if(command==='groupjid')$('groupJidArea').hidden=false;
- if(command==='bangc')$('banArea').hidden=false;
+ if(command==='bangc')$('banArea').hidden=false;\n if(command==='findgid')$('findGidArea').hidden=false;
  if(command==='blank'||command==='crash')$('platformArea').hidden=false;
  $('workflow').scrollIntoView({behavior:'smooth',block:'nearest'});
  getSession().then(s=>{session=s;$('wfSub').textContent='Linked session · '+(s.phone||s.id);if(command==='groupjid')run({action:'groupjid'},$('wfSub'))}).catch(e=>{$('wfSub').textContent=e.message});
 }
-document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash','Group jid':'groupjid','Ban GC':'bangc'})[b.dataset.command])));
+document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash','Group jid':'groupjid','Find GID':'findgid','Ban GC':'bangc'})[b.dataset.command])));
 document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{
  selectedPlatform=b.dataset.platform;
  document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('selected',x===b));
@@ -217,7 +225,7 @@ async function poll(id,display,n=0){
   if(d.status==='done'){
    const result=d.result||{};
    if(result.success===false)throw Error(result.message||'The bot reported that this command failed.');
-   if(active==='groupjid'){
+   if(active==='findgid'){\n    lastFoundGid=String(result.groupJid||result.gid||'');\n    if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\\.us$/.test(lastFoundGid))throw Error('The bot did not return a valid group GID.');\n    const groupName=result.groupName||'WhatsApp group';\n    const message=groupName+'\\n'+lastFoundGid;\n    $('findGidToast').textContent='Group GID found: '+lastFoundGid;\n    showResult(true,'Group GID found',message);\n   }else if(active==='groupjid'){
     renderGroups(result.groups||[]);
     const message=result.message||((result.count??(result.groups||[]).length)+' groups fetched');
     $('wfSub').textContent=message;
@@ -244,7 +252,7 @@ $('groupTargetExecute').onclick=()=>{
  if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('groupTargetToast').textContent='Enter a valid group JID ending in @g.us.';return}
  run({action:active,platform:'Group',targetType:'group',groupJid},$('groupTargetToast'));
 };
-$('banExecute').onclick=()=>{
+$('findGidExecute').onclick=()=>{\n const inviteLink=$('inviteLinkInput').value.trim();\n if(!/^(?:https?:\\/\\/)?chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink)){$('findGidToast').textContent='Paste a valid WhatsApp group invite link.';return}\n run({action:'findgid',inviteLink},$('findGidToast'));\n};\n$('banExecute').onclick=()=>{
  const groupJid=$('groupJidInput').value.trim();
  if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('banToast').textContent='Enter a valid group JID ending in @g.us.';return}
  run({action:'bangc',groupJid},$('banToast'));
