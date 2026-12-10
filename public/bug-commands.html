@@ -146,8 +146,8 @@ function showExecuting(){
  dialog.classList.remove('failed');dialog.classList.add('executing');
  $('resultMark').textContent='';
  $('resultEyebrow').textContent='CEASER · LIVE EXECUTION';
- $('resultTitle').textContent='Executing '+commandLabel()+' command';
- $('resultMessage').textContent='Your request has been sent. Waiting for the linked bot session to finish.';
+ $('resultTitle').textContent='Executing command...';
+ $('resultMessage').textContent=commandLabel()+' is running. Please wait; this can take a little while.';
  $('resultClose').style.display='block';$('resultClose').textContent='CLOSE';$('resultCopy').hidden=true;
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
 }
