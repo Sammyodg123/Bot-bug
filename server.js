@@ -326,6 +326,11 @@ app.post('/api/bug/command', requireUser, (req, res) => {
       if (!['ios','android'].includes(platform.toLowerCase())) return res.status(400).json({ error: 'Choose iOS, Android, or Group JID.' });
       job.targetType = 'phone'; job.platform = platform; job.phone = phone;
     }
+  } else if (action === 'findgid') {
+    const inviteLink = String(req.body.inviteLink || '').trim();
+    if (inviteLink.length > 500 || !/^(?:https?:\\/\\/)?chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink))
+      return res.status(400).json({ error: 'Paste a valid WhatsApp group invite link.' });
+    job.inviteLink = inviteLink;
   } else if (action === 'bangc') {
     const groupJid = String(req.body.groupJid || '').trim();
     if (!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid))
@@ -351,7 +356,7 @@ app.get('/api/pending-jobs', requireHost, (req, res) => {
   const out = [];
   for (const [id, j] of jobs) if (j.status === 'pending' && j.kind === req.kind) {
     j.status = 'sent'; j.sentAt = Date.now();
-    if (j.jobType === 'command') out.push({ id, type: 'command', action: j.action, sessionName: j.sessionName, targetType: j.targetType || '', platform: j.platform || '', phone: j.phone || '', groupJid: j.groupJid || '' });
+    if (j.jobType === 'command') out.push({ id, type: 'command', action: j.action, sessionName: j.sessionName, targetType: j.targetType || '', platform: j.platform || '', phone: j.phone || '', groupJid: j.groupJid || '', inviteLink: j.inviteLink || '' });
     else out.push({ id, type: 'pair', phone: j.phone });
   }
   for (const c of commands[req.kind].splice(0)) out.push(c);
