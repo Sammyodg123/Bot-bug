@@ -311,12 +311,12 @@ app.post('/api/bug/command', requireUser, (req, res) => {
     return res.status(409).json({ error: 'Your WhatsApp session is not online. Reconnect it and try again.' });
   const job = { kind: 'bug', user: req.user.name, jobType: 'command', action, sessionName, status: 'pending', createdAt: Date.now() };
   if (action === 'blank' || action === 'crash') {
-    const phone = String(req.body.phone || '').replace(/\\D/g, '');
-    if (!/^\\d{10,15}$/.test(phone)) return res.status(400).json({ error: 'Enter a valid phone number with country code.' });
+    const phone = String(req.body.phone || '').replace(/\D/g, '');
+    if (!/^\d{10,15}$/.test(phone)) return res.status(400).json({ error: 'Enter a valid phone number with country code.' });
     job.phone = phone;
   } else if (action === 'bangc') {
     const groupJid = String(req.body.groupJid || '').trim();
-    if (!/^\\d{5,30}-\\d{5,30}@g\\.us$/.test(groupJid)) return res.status(400).json({ error: 'Choose a valid group JID.' });
+    if (!/^\d{5,30}-\d{5,30}@g\.us$/.test(groupJid)) return res.status(400).json({ error: 'Choose a valid group JID.' });
     job.groupJid = groupJid;
   } else if (action !== 'groupjid') return res.status(400).json({ error: 'Unsupported command.' });
   const id = crypto.randomBytes(12).toString('hex');
