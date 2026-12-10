@@ -328,7 +328,7 @@ app.post('/api/bug/command', requireUser, (req, res) => {
     }
   } else if (action === 'findgid') {
     const inviteLink = String(req.body.inviteLink || '').trim();
-    if (inviteLink.length > 500 || !/^(?:https?:\\/\\/)?chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink))
+    if (inviteLink.length > 500 || !/^(?:https?:\/\/)?chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink))
       return res.status(400).json({ error: 'Paste a valid WhatsApp group invite link.' });
     job.inviteLink = inviteLink;
   } else if (action === 'bangc') {
