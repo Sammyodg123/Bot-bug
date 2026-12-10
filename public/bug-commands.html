@@ -225,7 +225,14 @@ async function poll(id,display,n=0){
   if(d.status==='done'){
    const result=d.result||{};
    if(result.success===false)throw Error(result.message||'The bot reported that this command failed.');
-   if(active==='findgid'){\n    lastFoundGid=String(result.groupJid||result.gid||'');\n    if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\\.us$/.test(lastFoundGid))throw Error('The bot did not return a valid group GID.');\n    const groupName=result.groupName||'WhatsApp group';\n    const message=groupName+'\\n'+lastFoundGid;\n    $('findGidToast').textContent='Group GID found: '+lastFoundGid;\n    showResult(true,'Group GID found',message);\n   }else if(active==='groupjid'){
+   if(active==='findgid'){
+    lastFoundGid=String(result.groupJid||result.gid||'');
+    if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(lastFoundGid))throw Error('The bot did not return a valid group GID.');
+    const groupName=result.groupName||'WhatsApp group';
+    const message=groupName+'\n'+lastFoundGid;
+    $('findGidToast').textContent='Group GID found: '+lastFoundGid;
+    showResult(true,'Group GID found',message);
+   }else if(active==='groupjid'){
     renderGroups(result.groups||[]);
     const message=result.message||((result.count??(result.groups||[]).length)+' groups fetched');
     $('wfSub').textContent=message;
@@ -252,7 +259,12 @@ $('groupTargetExecute').onclick=()=>{
  if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('groupTargetToast').textContent='Enter a valid group JID ending in @g.us.';return}
  run({action:active,platform:'Group',targetType:'group',groupJid},$('groupTargetToast'));
 };
-$('findGidExecute').onclick=()=>{\n const inviteLink=$('inviteLinkInput').value.trim();\n if(!/^(?:https?:\\/\\/)?chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink)){$('findGidToast').textContent='Paste a valid WhatsApp group invite link.';return}\n run({action:'findgid',inviteLink},$('findGidToast'));\n};\n$('banExecute').onclick=()=>{
+$('findGidExecute').onclick=()=>{
+ const inviteLink=$('inviteLinkInput').value.trim();
+ if(!/^(?:https?:\/\/)?chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink)){$('findGidToast').textContent='Paste a valid WhatsApp group invite link.';return}
+ run({action:'findgid',inviteLink},$('findGidToast'));
+};
+$('banExecute').onclick=()=>{
  const groupJid=$('groupJidInput').value.trim();
  if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('banToast').textContent='Enter a valid group JID ending in @g.us.';return}
  run({action:'bangc',groupJid},$('banToast'));
