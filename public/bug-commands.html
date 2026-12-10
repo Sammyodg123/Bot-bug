@@ -148,18 +148,19 @@ function showExecuting(){
  $('resultEyebrow').textContent='CEASER · LIVE EXECUTION';
  $('resultTitle').textContent='Executing '+commandLabel()+' command';
  $('resultMessage').textContent='Your request has been sent. Waiting for the linked bot session to finish.';
- $('resultClose').style.display='none';
+ $('resultClose').style.display='block';$('resultClose').textContent='CLOSE';$('resultCopy').hidden=true;
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
 }
 function showResult(success,title,message){
  const overlay=$('resultOverlay'),dialog=$('resultDialog');
  dialog.classList.remove('executing');
  dialog.classList.toggle('failed',!success);
- $('resultClose').style.display='block';
+ $('resultClose').style.display='block';$('resultClose').textContent='CONTINUE';
  $('resultMark').textContent=success?'✓':'!';
  $('resultEyebrow').textContent=success?'COMMAND COMPLETED':'COMMAND FAILED';
  $('resultTitle').textContent=title;
  $('resultMessage').textContent=message;
+ $('resultCopy').hidden=!(success&&lastFoundGid);$('resultCopy').textContent='COPY GROUP GID';
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
  $('resultClose').focus();
 }
