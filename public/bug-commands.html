@@ -94,7 +94,6 @@ function show(command){
  if(command==='groupjid')$('groupJidArea').hidden=false;
  if(command==='bangc')$('banArea').hidden=false;
  if(command==='blank'||command==='crash')$('platformArea').hidden=false;
- if(command==='crash')$('platformArea').hidden=false;
  $('workflow').scrollIntoView({behavior:'smooth',block:'nearest'});
  getSession().then(s=>{session=s;$('wfSub').textContent='Linked session · '+(s.phone||s.id);if(command==='groupjid')run({action:'groupjid'},$('wfSub'))}).catch(e=>{$('wfSub').textContent=e.message});
 }
@@ -105,7 +104,7 @@ document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('clic
  $('numberArea').hidden=selectedPlatform==='Group';
  $('groupInfo').hidden=selectedPlatform!=='Group';
  $('deviceToast').textContent='';$('groupTargetToast').textContent='';
- $('wfSub').textContent=selectedPlatform==='Group'?'Enter the group JID for the Blank command.':'Enter the phone number for '+selectedPlatform+'.';
+ $('wfSub').textContent=selectedPlatform==='Group'?'Enter the group JID for the '+active+' command.':'Enter the phone number for '+selectedPlatform+'.';
 }));
 $('closeWf').onclick=()=>{$('workflow').hidden=true;session=null;clearTimeout(pollTimer)};
 function renderGroups(groups){
