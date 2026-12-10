@@ -28,6 +28,25 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 .execute{width:100%;height:49px;margin-top:10px;border:0;border-radius:13px;background:linear-gradient(105deg,#b8a2ff,#79e4df);color:#111529;font-size:12px;font-weight:800;box-shadow:0 12px 26px rgba(121,158,225,.14)}
 .info{margin-top:12px;padding:13px 14px;border-radius:14px;background:rgba(121,228,223,.055);border:1px solid rgba(121,228,223,.15);color:#bdcbd9;font-size:10px;line-height:1.65}.toast{min-height:16px;margin-top:10px;color:#a9f3e8;font-size:10px;line-height:1.5}
 @media(max-width:430px){body{padding:15px 12px 36px}.surface{padding:18px;border-radius:22px}.cards{gap:8px}.cmd-card{gap:9px;min-height:80px;padding:11px;border-radius:15px}.cmd-index{width:33px;height:33px}.cmd-copy b{font-size:12px}.workflow{padding:16px}.platforms{gap:7px}}
+
+/* Command completion dialog */
+.result-overlay{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:22px;background:rgba(3,7,18,.72);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.result-overlay.open{opacity:1;visibility:visible}
+.result-dialog{position:relative;width:min(100%,370px);overflow:hidden;padding:27px 23px 22px;border:1px solid rgba(184,162,255,.3);border-radius:25px;background:linear-gradient(145deg,rgba(28,32,61,.98),rgba(10,18,37,.98));box-shadow:0 30px 100px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.1);text-align:center;transform:translateY(18px) scale(.96);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.result-overlay.open .result-dialog{transform:translateY(0) scale(1)}
+.result-dialog:before{content:"";position:absolute;inset:-90px -60px auto;height:190px;background:radial-gradient(ellipse,rgba(121,228,223,.16),transparent 68%);pointer-events:none}
+.result-mark{position:relative;width:68px;height:68px;display:grid;place-items:center;margin:0 auto 17px;border:1px solid rgba(121,228,223,.42);border-radius:22px;background:linear-gradient(145deg,rgba(121,228,223,.18),rgba(184,162,255,.12));color:#9ff8e8;font-size:31px;box-shadow:0 0 34px rgba(121,228,223,.12);animation:resultPop .48s cubic-bezier(.18,.9,.25,1.3) both}
+.result-mark:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(121,228,223,.2);border-radius:27px;animation:resultRing 2.4s ease-out infinite}
+.result-dialog.failed .result-mark{border-color:rgba(255,133,153,.45);background:rgba(255,105,130,.12);color:#ff9eae;box-shadow:0 0 30px rgba(255,105,130,.1)}
+.result-dialog.failed .result-mark:after{border-color:rgba(255,133,153,.18)}
+.result-eyebrow{position:relative;color:#9dece1;font:700 9px var(--mono);letter-spacing:.2em}.result-dialog.failed .result-eyebrow{color:#ff9eae}
+.result-dialog h3{position:relative;margin:9px 0 8px;font-size:22px;letter-spacing:-.045em}.result-dialog p{position:relative;min-height:34px;font-size:11px;overflow-wrap:anywhere}
+.result-close{position:relative;width:100%;height:47px;margin-top:21px;border:0;border-radius:13px;background:linear-gradient(105deg,#b8a2ff,#79e4df);color:#111529;font-size:11px;font-weight:800;box-shadow:0 12px 28px rgba(121,158,225,.15)}
+.result-dialog.failed .result-close{background:linear-gradient(105deg,#ff9eae,#c4a9ff)}
+@keyframes resultPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes resultRing{0%{transform:scale(.86);opacity:.8}100%{transform:scale(1.28);opacity:0}}
+@media(prefers-reduced-motion:reduce){.result-overlay,.result-dialog,.result-mark,.result-mark:after{animation:none!important;transition:none!important}}
+
 @media(prefers-reduced-motion:reduce){.wrap,.cmd-card,.workflow{animation:none!important;transition:none!important}}
 
 /* Shared background video visibility + clear sound control */
@@ -73,11 +92,40 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 </section>
 <div class="library-note">LIVE COMMANDS · Actions run once through your linked WhatsApp session.</div>
 </main>
+
+<div id="resultOverlay" class="result-overlay" aria-hidden="true">
+ <section id="resultDialog" class="result-dialog" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultMessage">
+  <div id="resultMark" class="result-mark" aria-hidden="true">✓</div>
+  <div id="resultEyebrow" class="result-eyebrow">COMMAND COMPLETED</div>
+  <h3 id="resultTitle">Command executed successfully</h3>
+  <p id="resultMessage">Your command has been completed by the linked bot session.</p>
+  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
+ </section>
+</div>
+
 <button id="videoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><span>SOUND OFF</span></button><script>
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
 let active='',session=null,pollTimer=null,selectedPlatform='';
+function showResult(success,title,message){
+ const overlay=$('resultOverlay'),dialog=$('resultDialog');
+ dialog.classList.toggle('failed',!success);
+ $('resultMark').textContent=success?'✓':'!';
+ $('resultEyebrow').textContent=success?'COMMAND COMPLETED':'COMMAND FAILED';
+ $('resultTitle').textContent=title;
+ $('resultMessage').textContent=message;
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+ $('resultClose').focus();
+}
+function hideResult(){
+ $('resultOverlay').classList.remove('open');
+ $('resultOverlay').setAttribute('aria-hidden','true');
+}
+$('resultClose').onclick=hideResult;
+$('resultOverlay').addEventListener('click',e=>{if(e.target===$('resultOverlay'))hideResult()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('resultOverlay').classList.contains('open'))hideResult()});
+function commandLabel(){return ({blank:'Blank',crash:'Crash',bangc:'Ban GC',groupjid:'Group JID'})[active]||'Command';}
 async function getSession(){const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not load session');const s=(d.sessions||[]).find(x=>x.status==='online')||(d.sessions||[])[0];if(!s)throw Error('No linked WhatsApp session. Pair a number first.');if(s.status!=='online')throw Error('Your linked WhatsApp session is offline.');return s}
 function resetForms(){
  $('platformArea').hidden=true;$('numberArea').hidden=true;$('groupInfo').hidden=true;
@@ -120,7 +168,7 @@ async function run(payload,display){
   const r=await fetch('/api/bug/command',{method:'POST',headers:headers(),body:JSON.stringify({...payload,sessionName:session.id})}),d=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(d.error||'Command request failed');
   await poll(d.id,display);
- }catch(e){display.textContent='✕ '+e.message}
+ }catch(e){display.textContent='✕ '+e.message;showResult(false,commandLabel()+' failed',e.message)}
 }
 async function poll(id,display,n=0){
  if(n>80){display.textContent='Bot script did not return a result. Check that bots.js and webpoller.js are running.';return}
@@ -130,13 +178,22 @@ async function poll(id,display,n=0){
   if(d.status==='error')throw Error(d.error||'Bot command failed');
   if(d.status==='done'){
    const result=d.result||{};
-   if(active==='groupjid'){renderGroups(result.groups||[]);$('wfSub').textContent=result.message||((result.count??(result.groups||[]).length)+' groups fetched');}
-   else display.textContent=result.message||'The bot completed without returning a status message.';
+   if(result.success===false)throw Error(result.message||'The bot reported that this command failed.');
+   if(active==='groupjid'){
+    renderGroups(result.groups||[]);
+    const message=result.message||((result.count??(result.groups||[]).length)+' groups fetched');
+    $('wfSub').textContent=message;
+    showResult(true,'Group JIDs loaded',message);
+   }else{
+    const message=result.message||commandLabel()+' command has been executed successfully.';
+    display.textContent=message;
+    showResult(true,commandLabel()+' command completed',message);
+   }
    return;
   }
   display.textContent='Waiting for bot script…';
   pollTimer=setTimeout(()=>poll(id,display,n+1),1500);
- }catch(e){display.textContent='✕ '+e.message}
+ }catch(e){display.textContent='✕ '+e.message;showResult(false,commandLabel()+' failed',e.message)}
 }
 $('deviceExecute').onclick=()=>{
  const phone=$('targetNumber').value.replace(/\D/g,'');
