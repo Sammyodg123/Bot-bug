@@ -40,7 +40,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 .result-dialog.failed .result-mark{border-color:rgba(255,133,153,.45);background:rgba(255,105,130,.12);color:#ff9eae;box-shadow:0 0 30px rgba(255,105,130,.1)}
 .result-dialog.failed .result-mark:after{border-color:rgba(255,133,153,.18)}
 .result-eyebrow{position:relative;color:#9dece1;font:700 9px var(--mono);letter-spacing:.2em}.result-dialog.failed .result-eyebrow{color:#ff9eae}
-.result-dialog h3{position:relative;margin:9px 0 8px;font-size:22px;letter-spacing:-.045em}.result-dialog p{position:relative;min-height:34px;font-size:11px;overflow-wrap:anywhere}\n.result-cooldown{position:relative;margin-top:17px;color:#9dece1;font:700 11px var(--mono);letter-spacing:.08em}.execute:disabled{opacity:.42;filter:saturate(.45);cursor:not-allowed;transform:none;box-shadow:none}
+.result-dialog h3{position:relative;margin:9px 0 8px;font-size:22px;letter-spacing:-.045em}.result-dialog p{position:relative;min-height:34px;font-size:11px;overflow-wrap:anywhere}
+.result-cooldown{position:relative;margin-top:17px;color:#9dece1;font:700 11px var(--mono);letter-spacing:.08em}.execute:disabled{opacity:.42;filter:saturate(.45);cursor:not-allowed;transform:none;box-shadow:none}
 .result-close{position:relative;width:100%;height:47px;margin-top:21px;border:0;border-radius:13px;background:linear-gradient(105deg,#b8a2ff,#79e4df);color:#111529;font-size:11px;font-weight:800;box-shadow:0 12px 28px rgba(121,158,225,.15)}
 .result-dialog.failed .result-close{background:linear-gradient(105deg,#ff9eae,#c4a9ff)}
 @keyframes resultPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
@@ -82,7 +83,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 .result-dialog.executing #resultTitle{font-size:clamp(28px,6vw,46px)}
 .result-dialog.executing #resultMessage{max-width:360px}
 @keyframes executeGlow{0%,100%{opacity:.65;box-shadow:0 0 0 6px rgba(121,228,223,.08),0 0 16px rgba(121,228,223,.55)}50%{opacity:1;box-shadow:0 0 0 11px rgba(121,228,223,.035),0 0 30px rgba(121,228,223,.95)}}
-\n/* Shared background video visibility + clear sound control */
+
+/* Shared background video visibility + clear sound control */
 .video-bg,.photo{z-index:0!important}
 .video-bg video,.photo-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
 .video-shade,.shade,.veil{z-index:1!important}
@@ -123,7 +125,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number with country code"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
 <div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Paste the full group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
 <div id="groupJidArea" hidden><div class="info">Loading group JIDs from your linked WhatsApp session…</div></div>
-<div id="findGidArea" hidden class="form-area"><label for="inviteLinkInput">WHATSAPP GROUP INVITE LINK</label><input class="input" id="inviteLinkInput" type="url" inputmode="url" placeholder="https://chat.whatsapp.com/..." autocomplete="off"><button type="button" class="execute" id="findGidExecute">Find Group GID</button><div class="toast" id="findGidToast"></div></div>\n<div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
+<div id="findGidArea" hidden class="form-area"><label for="inviteLinkInput">WHATSAPP GROUP INVITE LINK</label><input class="input" id="inviteLinkInput" type="url" inputmode="url" placeholder="https://chat.whatsapp.com/..." autocomplete="off"><button type="button" class="execute" id="findGidExecute">Find Group JID</button><div class="toast" id="findGidToast"></div></div>
+<div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
 </section>
 <div class="library-note">LIVE COMMANDS · Actions run once through your linked WhatsApp session.</div>
 </main>
@@ -133,8 +136,10 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
   <div id="resultMark" class="result-mark" aria-hidden="true">✓</div>
   <div id="resultEyebrow" class="result-eyebrow">COMMAND COMPLETED</div>
   <h3 id="resultTitle">Command executed successfully</h3>
-  <p id="resultMessage">Your command has been completed by the linked bot session.</p>\n  <div id="resultCooldown" class="result-cooldown" aria-live="polite"></div>
-  <button id="resultCopy" class="result-close" type="button" hidden>COPY GROUP JID</button>\n  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
+  <p id="resultMessage">Your command has been completed by the linked bot session.</p>
+  <div id="resultCooldown" class="result-cooldown" aria-live="polite"></div>
+  <button id="resultCopy" class="result-close" type="button" hidden>COPY GROUP JID</button>
+  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
  </section>
 </div>
 
@@ -142,14 +147,29 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
-let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='',cooldownTimer=null,cooldownUntil=0;\nfunction startCooldown(){\n cooldownUntil=Date.now()+30000;\n document.querySelectorAll('.execute').forEach(button=>{button.disabled=true;});\n updateCooldown();\n clearInterval(cooldownTimer);\n cooldownTimer=setInterval(updateCooldown,250);\n}\nfunction updateCooldown(){\n const remaining=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));\n const line=$('resultCooldown');\n if(line)line.textContent=remaining>0?'NEXT COMMAND AVAILABLE IN '+remaining+'s':'You can execute another command now.';\n document.querySelectorAll('.execute').forEach(button=>{button.disabled=remaining>0;});\n if(remaining===0){clearInterval(cooldownTimer);cooldownTimer=null;}\n}
+let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='',cooldownTimer=null,cooldownUntil=0;
+function startCooldown(){
+ cooldownUntil=Date.now()+30000;
+ document.querySelectorAll('.execute').forEach(button=>{button.disabled=true;});
+ updateCooldown();
+ clearInterval(cooldownTimer);
+ cooldownTimer=setInterval(updateCooldown,250);
+}
+function updateCooldown(){
+ const remaining=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));
+ const line=$('resultCooldown');
+ if(line)line.textContent=remaining>0?'NEXT COMMAND AVAILABLE IN '+remaining+'s':'You can execute another command now.';
+ document.querySelectorAll('.execute').forEach(button=>{button.disabled=remaining>0;});
+ if(remaining===0){clearInterval(cooldownTimer);cooldownTimer=null;}
+}
 function showExecuting(){
  const overlay=$('resultOverlay'),dialog=$('resultDialog');
  dialog.classList.remove('failed');dialog.classList.add('executing');
  $('resultMark').textContent='';
  $('resultEyebrow').textContent='CEASER · LIVE EXECUTION';
  $('resultTitle').textContent='Executing command...';
- $('resultMessage').textContent=commandLabel()+' is running. Please wait; this can take a little while.';\n updateCooldown();
+ $('resultMessage').textContent=commandLabel()+' is running. Please wait; this can take a little while.';
+ updateCooldown();
  $('resultClose').style.display='block';$('resultClose').textContent='CLOSE';$('resultCopy').hidden=true;
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
 }
@@ -170,7 +190,8 @@ function hideResult(){
  $('resultOverlay').classList.remove('open');
  $('resultOverlay').setAttribute('aria-hidden','true');
 }
-$('resultClose').onclick=hideResult;\n$('resultCopy').onclick=async()=>{if(!lastFoundGid)return;try{await navigator.clipboard.writeText(lastFoundGid);$('resultCopy').textContent='COPIED ✓'}catch(_){$('resultCopy').textContent='COPY UNAVAILABLE'}};
+$('resultClose').onclick=hideResult;
+$('resultCopy').onclick=async()=>{if(!lastFoundGid)return;try{await navigator.clipboard.writeText(lastFoundGid);$('resultCopy').textContent='COPIED ✓'}catch(_){$('resultCopy').textContent='COPY UNAVAILABLE'}};
 $('resultOverlay').addEventListener('click',e=>{if(e.target===$('resultOverlay'))hideResult()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('resultOverlay').classList.contains('open'))hideResult()});
 function commandLabel(){return ({blank:'Blank',crash:'Crash',bangc:'Ban GC',groupjid:'Group JID',findgid:'Find Group JID',ping:'Ping'})[active]||'Command';}
@@ -188,7 +209,8 @@ function show(command){
  $('wfTitle').textContent=command==='groupjid'?'Group JIDs':command==='bangc'?'Ban GC':command[0].toUpperCase()+command.slice(1);
  $('wfSub').textContent='Checking your linked WhatsApp session…';
  if(command==='groupjid')$('groupJidArea').hidden=false;
- if(command==='bangc')$('banArea').hidden=false;\n if(command==='findgid')$('findGidArea').hidden=false;
+ if(command==='bangc')$('banArea').hidden=false;
+ if(command==='findgid')$('findGidArea').hidden=false;
  if(command==='blank'||command==='crash')$('platformArea').hidden=false;
  $('workflow').scrollIntoView({behavior:'smooth',block:'nearest'});
  if(command==='ping'){checkPing();return}getSession().then(s=>{session=s;$('wfSub').textContent='Linked session · '+(s.phone||s.id);if(command==='groupjid')run({action:'groupjid'},$('wfSub'))}).catch(e=>{$('wfSub').textContent=e.message});
@@ -255,8 +277,8 @@ async function poll(id,display,n=0){
     if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(lastFoundGid))throw Error('The bot did not return a valid group JID.');
     const groupName=result.groupName||'WhatsApp group';
     const message=groupName+'\n'+lastFoundGid;
-    $('findGidToast').textContent='Group GID found: '+lastFoundGid;
-    showResult(true,'Group GID found',message);
+    $('findGidToast').textContent='Group JID found: '+lastFoundGid;
+    showResult(true,'Group JID found',message);
    }else if(active==='groupjid'){
     renderGroups(result.groups||[]);
     const message=result.message||((result.count??(result.groups||[]).length)+' groups fetched');
