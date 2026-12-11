@@ -40,7 +40,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 .result-dialog.failed .result-mark{border-color:rgba(255,133,153,.45);background:rgba(255,105,130,.12);color:#ff9eae;box-shadow:0 0 30px rgba(255,105,130,.1)}
 .result-dialog.failed .result-mark:after{border-color:rgba(255,133,153,.18)}
 .result-eyebrow{position:relative;color:#9dece1;font:700 9px var(--mono);letter-spacing:.2em}.result-dialog.failed .result-eyebrow{color:#ff9eae}
-.result-dialog h3{position:relative;margin:9px 0 8px;font-size:22px;letter-spacing:-.045em}.result-dialog p{position:relative;min-height:34px;font-size:11px;overflow-wrap:anywhere}
+.result-dialog h3{position:relative;margin:9px 0 8px;font-size:22px;letter-spacing:-.045em}.result-dialog p{position:relative;min-height:34px;font-size:11px;overflow-wrap:anywhere}\n.result-cooldown{position:relative;margin-top:17px;color:#9dece1;font:700 11px var(--mono);letter-spacing:.08em}.execute:disabled{opacity:.42;filter:saturate(.45);cursor:not-allowed;transform:none;box-shadow:none}
 .result-close{position:relative;width:100%;height:47px;margin-top:21px;border:0;border-radius:13px;background:linear-gradient(105deg,#b8a2ff,#79e4df);color:#111529;font-size:11px;font-weight:800;box-shadow:0 12px 28px rgba(121,158,225,.15)}
 .result-dialog.failed .result-close{background:linear-gradient(105deg,#ff9eae,#c4a9ff)}
 @keyframes resultPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
@@ -105,8 +105,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <button class="cmd-card" type="button" data-command="Crash"><span class="cmd-index">02</span><span class="cmd-copy"><b>Crash</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
 </div></div>
 <div class="section"><div class="section-head"><b>GROUP TOOLS</b><span>GROUP JID · BAN GC</span></div><div class="cards">
-<button class="cmd-card" type="button" data-command="Group jid"><span class="cmd-index">03</span><span class="cmd-copy"><b>Group jid</b><small>View session group IDs</small></span><span class="hint-arrow">›</span></button>
-<button class="cmd-card" type="button" data-command="Find GID"><span class="cmd-index">05</span><span class="cmd-copy"><b>Find GID</b><small>Get a group ID from its invite link</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Group JID"><span class="cmd-index">03</span><span class="cmd-copy"><b>Group JID</b><small>View session group IDs</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Find Group JID"><span class="cmd-index">05</span><span class="cmd-copy"><b>Find Group JID</b><small>Get a group ID from its invite link</small></span><span class="hint-arrow">›</span></button>
 <button class="cmd-card" type="button" data-command="Ban GC"><span class="cmd-index">04</span><span class="cmd-copy"><b>Ban GC</b><small>Enter a group JID</small></span><span class="hint-arrow">›</span></button>
 <button class="cmd-card" type="button" data-command="Ping"><span class="cmd-index">06</span><span class="cmd-copy"><b>Ping</b><small>Check whether your linked number is online or offline</small></span><span class="hint-arrow">›</span></button>
 </div></div>
@@ -122,7 +122,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 </div>
 <div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number with country code"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
 <div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Paste the full group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
-<div id="groupJidArea" hidden><div class="info">This section is reserved for listing the group JIDs available to the linked Pair Bug session. The live group-fetch handler is not connected yet.</div></div>
+<div id="groupJidArea" hidden><div class="info">Loading group JIDs from your linked WhatsApp session…</div></div>
 <div id="findGidArea" hidden class="form-area"><label for="inviteLinkInput">WHATSAPP GROUP INVITE LINK</label><input class="input" id="inviteLinkInput" type="url" inputmode="url" placeholder="https://chat.whatsapp.com/..." autocomplete="off"><button type="button" class="execute" id="findGidExecute">Find Group GID</button><div class="toast" id="findGidToast"></div></div>\n<div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
 </section>
 <div class="library-note">LIVE COMMANDS · Actions run once through your linked WhatsApp session.</div>
@@ -133,8 +133,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
   <div id="resultMark" class="result-mark" aria-hidden="true">✓</div>
   <div id="resultEyebrow" class="result-eyebrow">COMMAND COMPLETED</div>
   <h3 id="resultTitle">Command executed successfully</h3>
-  <p id="resultMessage">Your command has been completed by the linked bot session.</p>
-  <button id="resultCopy" class="result-close" type="button" hidden>COPY GROUP GID</button>\n  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
+  <p id="resultMessage">Your command has been completed by the linked bot session.</p>\n  <div id="resultCooldown" class="result-cooldown" aria-live="polite"></div>
+  <button id="resultCopy" class="result-close" type="button" hidden>COPY GROUP JID</button>\n  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
  </section>
 </div>
 
@@ -142,14 +142,14 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
-let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='';
+let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='',cooldownTimer=null,cooldownUntil=0;\nfunction startCooldown(){\n cooldownUntil=Date.now()+30000;\n document.querySelectorAll('.execute').forEach(button=>{button.disabled=true;});\n updateCooldown();\n clearInterval(cooldownTimer);\n cooldownTimer=setInterval(updateCooldown,250);\n}\nfunction updateCooldown(){\n const remaining=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));\n const line=$('resultCooldown');\n if(line)line.textContent=remaining>0?'NEXT COMMAND AVAILABLE IN '+remaining+'s':'You can execute another command now.';\n document.querySelectorAll('.execute').forEach(button=>{button.disabled=remaining>0;});\n if(remaining===0){clearInterval(cooldownTimer);cooldownTimer=null;}\n}
 function showExecuting(){
  const overlay=$('resultOverlay'),dialog=$('resultDialog');
  dialog.classList.remove('failed');dialog.classList.add('executing');
  $('resultMark').textContent='';
  $('resultEyebrow').textContent='CEASER · LIVE EXECUTION';
  $('resultTitle').textContent='Executing command...';
- $('resultMessage').textContent=commandLabel()+' is running. Please wait; this can take a little while.';
+ $('resultMessage').textContent=commandLabel()+' is running. Please wait; this can take a little while.';\n updateCooldown();
  $('resultClose').style.display='block';$('resultClose').textContent='CLOSE';$('resultCopy').hidden=true;
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
 }
@@ -162,7 +162,7 @@ function showResult(success,title,message){
  $('resultEyebrow').textContent=success?'COMMAND COMPLETED':'COMMAND FAILED';
  $('resultTitle').textContent=title;
  $('resultMessage').textContent=message;
- $('resultCopy').hidden=!(success&&lastFoundGid);$('resultCopy').textContent='COPY GROUP GID';
+ $('resultCopy').hidden=!(success&&lastFoundGid);$('resultCopy').textContent='COPY GROUP JID';
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
  $('resultClose').focus();
 }
@@ -173,7 +173,7 @@ function hideResult(){
 $('resultClose').onclick=hideResult;\n$('resultCopy').onclick=async()=>{if(!lastFoundGid)return;try{await navigator.clipboard.writeText(lastFoundGid);$('resultCopy').textContent='COPIED ✓'}catch(_){$('resultCopy').textContent='COPY UNAVAILABLE'}};
 $('resultOverlay').addEventListener('click',e=>{if(e.target===$('resultOverlay'))hideResult()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('resultOverlay').classList.contains('open'))hideResult()});
-function commandLabel(){return ({blank:'Blank',crash:'Crash',bangc:'Ban GC',groupjid:'Group JID',findgid:'Find GID',ping:'Ping'})[active]||'Command';}
+function commandLabel(){return ({blank:'Blank',crash:'Crash',bangc:'Ban GC',groupjid:'Group JID',findgid:'Find Group JID',ping:'Ping'})[active]||'Command';}
 async function getSession(){const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not load session');const s=(d.sessions||[]).find(x=>x.status==='online')||(d.sessions||[])[0];if(!s)throw Error('No linked WhatsApp session. Pair a number first.');if(s.status!=='online')throw Error('Your linked WhatsApp session is offline.');return s}
 function resetForms(){
  $('platformArea').hidden=true;$('numberArea').hidden=true;$('groupInfo').hidden=true;
@@ -215,7 +215,7 @@ async function checkPing(){
   }
  }catch(e){display.textContent='Status check failed: '+e.message;showResult(false,'Ping failed',e.message)}
 }
-document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash','Group jid':'groupjid','Find GID':'findgid','Ban GC':'bangc','Ping':'ping'})[b.dataset.command])));
+document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash','Group JID':'groupjid','Find Group JID':'findgid','Ban GC':'bangc','Ping':'ping'})[b.dataset.command])));
 document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{
  selectedPlatform=b.dataset.platform;
  document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('selected',x===b));
@@ -242,7 +242,7 @@ async function run(payload,display){
  }catch(e){display.textContent='✕ '+e.message;showResult(false,commandLabel()+' failed',e.message)}
 }
 async function poll(id,display,n=0){
- if(n>80){const message='Bot script did not return a result. Check that bots.js and webpoller.js are running.';display.textContent=message;showResult(false,commandLabel()+' timed out',message);return}
+ if(n>80){const message='Bot script did not return a result. Check that bug-bot.js and webpoller.js are running.';display.textContent=message;showResult(false,commandLabel()+' timed out',message);return}
  try{
   const r=await fetch('/api/bug/command/'+encodeURIComponent(id),{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(d.error||'Status check failed');
@@ -252,7 +252,7 @@ async function poll(id,display,n=0){
    if(result.success===false)throw Error(result.message||'The bot reported that this command failed.');
    if(active==='findgid'){
     lastFoundGid=String(result.groupJid||result.gid||'');
-    if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(lastFoundGid))throw Error('The bot did not return a valid group GID.');
+    if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(lastFoundGid))throw Error('The bot did not return a valid group JID.');
     const groupName=result.groupName||'WhatsApp group';
     const message=groupName+'\n'+lastFoundGid;
     $('findGidToast').textContent='Group GID found: '+lastFoundGid;
