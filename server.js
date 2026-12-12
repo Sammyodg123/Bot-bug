@@ -327,9 +327,10 @@ app.post('/api/bug/command', requireUser, (req, res) => {
       job.targetType = 'phone'; job.platform = platform; job.phone = phone;
     }
   } else if (action === 'findgid') {
-    const inviteLink = String(req.body.inviteLink || '').trim();
-    if (inviteLink.length > 500 || !/^(?:https?:\/\/)?chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink))
-      return res.status(400).json({ error: 'Paste a valid WhatsApp group invite link.' });
+    const inviteLink = String(req.body.inviteLink || req.body.groupJid || '').trim();
+    const isJid = /^[0-9]{1,30}(?:-[0-9]{1,30})?@g\\.us$/.test(inviteLink);
+    const isInvite = inviteLink.length <= 500 && /^(?:https?:\\/\\/)?chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink);
+    if (!isJid && !isInvite) return res.status(400).json({ error: 'Paste a WhatsApp group invite link or a valid group JID.' });
     job.inviteLink = inviteLink;
   } else if (action === 'bangc') {
     const groupJid = String(req.body.groupJid || '').trim();
