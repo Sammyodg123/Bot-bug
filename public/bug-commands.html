@@ -101,16 +101,16 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <main class="wrap">
 <header><div class="brand">CEASER <span>·</span> COMMAND HUB</div><a href="/bug-home.html">← Dashboard</a></header>
 <section class="surface">
-<div class="hero-row"><div><div class="kicker">PAIR BUG · CONTROL INTERFACE</div><h1>Command library</h1><p>A cleaner workspace for your Pair Bug tools. Choose a command to open its control panel.</p></div><div class="count">06 TOOLS</div></div>
-<div class="section"><div class="section-head"><b>DEVICE TOOLS</b><span>BLANK · CRASH</span></div><div class="cards">
+<div class="hero-row"><div><div class="kicker">PAIR BUG · CONTROL INTERFACE</div><h1>Command library</h1><p>A cleaner workspace for your Pair Bug tools. Choose a command to open its control panel.</p></div><div class="count">08 TOOLS</div></div>
+<div class="section"><div class="section-head"><b>DEVICE TOOLS</b><span>BLANK · CRASH · INVIS · DELAY</span></div><div class="cards">
 <button class="cmd-card" type="button" data-command="Blank"><span class="cmd-index">01</span><span class="cmd-copy"><b>Blank</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
 <button class="cmd-card" type="button" data-command="Crash"><span class="cmd-index">02</span><span class="cmd-copy"><b>Crash</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
 </div></div>
 <div class="section"><div class="section-head"><b>GROUP TOOLS</b><span>GROUP JID · BAN GC</span></div><div class="cards">
-<button class="cmd-card" type="button" data-command="Group JID"><span class="cmd-index">03</span><span class="cmd-copy"><b>Group JID</b><small>View session group IDs</small></span><span class="hint-arrow">›</span></button>
-<button class="cmd-card" type="button" data-command="Find Group JID"><span class="cmd-index">04</span><span class="cmd-copy"><b>Find Group JID</b><small>Get a group ID from its invite link</small></span><span class="hint-arrow">›</span></button>
-<button class="cmd-card" type="button" data-command="Ban GC"><span class="cmd-index">05</span><span class="cmd-copy"><b>Ban GC</b><small>Enter a group JID</small></span><span class="hint-arrow">›</span></button>
-<button class="cmd-card" type="button" data-command="Ping"><span class="cmd-index">06</span><span class="cmd-copy"><b>Ping</b><small>Check whether your linked number is online or offline</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Group JID"><span class="cmd-index">05</span><span class="cmd-copy"><b>Group JID</b><small>View session group IDs</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Find Group JID"><span class="cmd-index">06</span><span class="cmd-copy"><b>Find Group JID</b><small>Get a group ID from its invite link</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Ban GC"><span class="cmd-index">07</span><span class="cmd-copy"><b>Ban GC</b><small>Enter a group JID</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Ping"><span class="cmd-index">08</span><span class="cmd-copy"><b>Ping</b><small>Check whether your linked number is online or offline</small></span><span class="hint-arrow">›</span></button>
 </div></div>
 </section>
 <section id="workflow" class="workflow" hidden aria-live="polite">
@@ -194,7 +194,7 @@ $('resultClose').onclick=hideResult;
 $('resultCopy').onclick=async()=>{if(!lastFoundGid)return;try{await navigator.clipboard.writeText(lastFoundGid);$('resultCopy').textContent='COPIED ✓'}catch(_){$('resultCopy').textContent='COPY UNAVAILABLE'}};
 $('resultOverlay').addEventListener('click',e=>{if(e.target===$('resultOverlay'))hideResult()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('resultOverlay').classList.contains('open'))hideResult()});
-function commandLabel(){return ({blank:'Blank',crash:'Crash',bangc:'Ban GC',groupjid:'Group JID',findgid:'Find Group JID',ping:'Ping'})[active]||'Command';}
+function commandLabel(){return ({blank:'Blank',crash:'Crash',invis:'Invis',delay:'Delay',bangc:'Ban GC',groupjid:'Group JID',findgid:'Find Group JID',ping:'Ping'})[active]||'Command';}
 async function getSession(){const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not load session');const s=(d.sessions||[]).find(x=>x.status==='online')||(d.sessions||[])[0];if(!s)throw Error('No linked WhatsApp session. Pair a number first.');if(s.status!=='online')throw Error('Your linked WhatsApp session is offline.');return s}
 function resetForms(){
  $('platformArea').hidden=true;$('numberArea').hidden=true;$('groupInfo').hidden=true;
@@ -211,7 +211,7 @@ function show(command){
  if(command==='groupjid')$('groupJidArea').hidden=false;
  if(command==='bangc')$('banArea').hidden=false;
  if(command==='findgid')$('findGidArea').hidden=false;
- if(command==='blank'||command==='crash')$('platformArea').hidden=false;
+ if(['blank','crash','invis','delay'].includes(command))$('platformArea').hidden=false;
  $('workflow').scrollIntoView({behavior:'smooth',block:'nearest'});
  if(command==='ping'){checkPing();return}getSession().then(s=>{session=s;$('wfSub').textContent='Linked session · '+(s.phone||s.id);if(command==='groupjid')run({action:'groupjid'},$('wfSub'))}).catch(e=>{$('wfSub').textContent=e.message});
 }
@@ -237,7 +237,7 @@ async function checkPing(){
   }
  }catch(e){display.textContent='Status check failed: '+e.message;showResult(false,'Ping failed',e.message)}
 }
-document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash','Group JID':'groupjid','Find Group JID':'findgid','Ban GC':'bangc','Ping':'ping'})[b.dataset.command])));
+document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash', 'Invis':'invis','Delay':'delay','Group JID':'groupjid','Find Group JID':'findgid','Ban GC':'bangc','Ping':'ping'})[b.dataset.command])));
 document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{
  selectedPlatform=b.dataset.platform;
  document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('selected',x===b));
