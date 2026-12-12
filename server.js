@@ -314,7 +314,7 @@ app.post('/api/bug/command', requireUser, (req, res) => {
   const platform = String(req.body.platform || '').trim();
   const targetType = String(req.body.targetType || '').toLowerCase();
 
-  if (action === 'blank' || action === 'crash') {
+  if (['blank','crash','invis','delay'].includes(action)) {
     if (targetType === 'group' || platform.toLowerCase() === 'group') {
       const groupJid = String(req.body.groupJid || '').trim();
       if (!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid))
