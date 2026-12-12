@@ -96,6 +96,25 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 #videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
 @media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
  .group-list{display:grid;gap:8px;margin-top:10px}.info b{display:block;margin-bottom:6px;color:#eaf7ff}.info p{overflow-wrap:anywhere;font-family:monospace;color:#9dece1} .error{color:#ffaaaa}
+
+/* Execution progress UI */
+.command-chip{position:relative;display:inline-flex;align-items:center;gap:9px;max-width:100%;margin:14px 0 4px;padding:8px 15px;border:1px solid rgba(184,162,255,.32);border-radius:999px;background:rgba(184,162,255,.09);font:700 10px var(--mono);color:#ded3ff;overflow-wrap:anywhere}
+.command-chip .dot{width:6px;height:6px;flex:none;border-radius:50%;background:#79e4df;box-shadow:0 0 10px #79e4df;animation:chipDot 1.4s ease-in-out infinite}
+.progress-block{position:relative;width:min(100%,430px);margin-top:26px;display:none}
+.result-dialog.executing .progress-block{display:block;animation:chipIn .4s ease both}
+.progress-head,.progress-foot{display:flex;justify-content:space-between;gap:10px;font:700 9px var(--mono);letter-spacing:.14em;color:#8f9cb6}
+.progress-head #progressPct{color:#9ff8e8}
+.progress-track{position:relative;height:6px;margin:10px 0 9px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.progress-fill{position:relative;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#b8a2ff,#79e4df);box-shadow:0 0 18px rgba(121,228,223,.55);transition:width .32s cubic-bezier(.25,.8,.3,1);overflow:hidden}
+.progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:fillShimmer 1.5s linear infinite}
+.result-meta{position:relative;display:none;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.result-dialog:not(.executing) .result-meta{display:flex;animation:chipIn .45s .12s ease both}
+.result-meta span{max-width:100%;padding:7px 12px;border:1px solid rgba(190,198,255,.16);border-radius:999px;background:rgba(255,255,255,.045);font:700 9px var(--mono);color:#b9c6da;overflow-wrap:anywhere}
+.result-meta b{color:#9ff8e8}
+@keyframes fillShimmer{to{transform:translateX(100%)}}
+@keyframes chipDot{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes chipIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
 </style></head><body>
 <div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="shade"></div>
 <main class="wrap">
@@ -139,6 +158,13 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
   <div id="resultEyebrow" class="result-eyebrow">COMMAND COMPLETED</div>
   <h3 id="resultTitle">Command executed successfully</h3>
   <p id="resultMessage">Your command has been completed by the linked bot session.</p>
+  <div id="commandChip" class="command-chip"><span class="dot"></span><span id="commandText">blank</span></div>
+  <div id="progressBlock" class="progress-block">
+    <div class="progress-head"><span id="progressStatus">Preparing request…</span><span id="progressPct">0%</span></div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    <div class="progress-foot"><span>ELAPSED</span><span id="resultElapsed">0.0s</span></div>
+  </div>
+  <div id="resultMeta" class="result-meta"></div>
   <div id="resultCooldown" class="result-cooldown" aria-live="polite"></div>
   <button id="resultCopy" class="result-close" type="button" hidden>COPY GROUP JID</button>
   <button id="resultClose" class="result-close" type="button">CONTINUE</button>
@@ -150,6 +176,7 @@ const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug
 if(!token||!username)location.replace('/bug-login.html');
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
 let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='',cooldownTimer=null,cooldownUntil=0;
+let progressTimer=null,progressValue=0,startedAt=0,lastPayload=null;
 function startCooldown(){
  cooldownUntil=Date.now()+30000;
  document.querySelectorAll('.execute').forEach(button=>{button.disabled=true;});
@@ -164,26 +191,85 @@ function updateCooldown(){
  document.querySelectorAll('.execute').forEach(button=>{button.disabled=remaining>0;});
  if(remaining===0){clearInterval(cooldownTimer);cooldownTimer=null;}
 }
-function showExecuting(){
+function commandEcho(payload){
+ const p=payload||{},parts=[commandLabel()];
+ if(p.platform)parts.push(String(p.platform).toUpperCase());
+ const target=p.phone||p.groupJid||p.inviteLink||'';
+ if(target)parts.push(String(target));
+ return parts.join(' · ');
+}
+function renderProgress(){
+ const pct=Math.round(progressValue);
+ $('progressFill').style.width=pct+'%';
+ $('progressPct').textContent=pct+'%';
+ $('progressStatus').textContent=pct<15?'Preparing request…':pct<40?'Connecting to bot session…':pct<68?'Waiting for command result…':pct<92?'Processing response…':'Finalising execution…';
+ $('resultElapsed').textContent=((Date.now()-startedAt)/1000).toFixed(1)+'s';
+}
+function startProgress(){
+ clearInterval(progressTimer);progressValue=0;startedAt=Date.now();
+ $('progressFill').style.width='0%';renderProgress();
+ progressTimer=setInterval(()=>{
+  const remaining=94-progressValue;
+  progressValue=Math.min(94,progressValue+Math.max(.35,remaining*.055));
+  renderProgress();
+ },240);
+}
+function finishProgress(){
+ clearInterval(progressTimer);progressTimer=null;progressValue=100;
+ $('progressFill').style.width='100%';$('progressPct').textContent='100%';
+ $('progressStatus').textContent='Completed';
+ if(startedAt)$('resultElapsed').textContent=((Date.now()-startedAt)/1000).toFixed(1)+'s';
+}
+function stopProgress(){clearInterval(progressTimer);progressTimer=null;}
+function showExecuting(payload){
+ lastPayload=payload||null;
  const overlay=$('resultOverlay'),dialog=$('resultDialog');
  dialog.classList.remove('failed');dialog.classList.add('executing');
  $('resultMark').textContent='';
  $('resultEyebrow').textContent='CEASER · LIVE EXECUTION';
- $('resultTitle').textContent='Executing command...';
- $('resultMessage').textContent=commandLabel()+' is running. Please wait; this can take a little while.';
+ $('commandText').textContent=commandEcho(lastPayload);
+ $('resultTitle').textContent='Executing command…';
+ $('resultMessage').textContent=commandLabel()+' is being processed by your linked bot session. Please wait for the result.';
+ $('resultMeta').replaceChildren();
  updateCooldown();
- $('resultClose').style.display='block';$('resultClose').textContent='CLOSE';$('resultCopy').hidden=true;
+ $('resultClose').style.display='none';$('resultCopy').hidden=true;
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+ startProgress();
+}
+function showComingSoon(){
+ stopProgress();
+ const dialog=$('resultDialog'),overlay=$('resultOverlay');
+ dialog.classList.remove('executing','failed');
+ $('resultMark').textContent='…';
+ $('resultEyebrow').textContent='CEASER · COMMAND UPDATE';
+ $('resultTitle').textContent=commandLabel()+' is Under Management';
+ $('resultMessage').textContent='This command is currently under management and is coming soon. It is not available to execute yet.';
+ $('commandText').textContent=commandLabel()+' · COMING SOON';
+ $('resultMeta').replaceChildren();
+ $('resultCooldown').textContent='';
+ $('resultCopy').hidden=true;
+ $('resultClose').style.display='block';$('resultClose').textContent='GOT IT';
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
 }
+
 function showResult(success,title,message){
+ finishProgress();
  const overlay=$('resultOverlay'),dialog=$('resultDialog');
- dialog.classList.remove('executing');
- dialog.classList.toggle('failed',!success);
+ dialog.classList.remove('executing');dialog.classList.toggle('failed',!success);
  $('resultClose').style.display='block';$('resultClose').textContent='CONTINUE';
  $('resultMark').textContent=success?'✓':'!';
- $('resultEyebrow').textContent=success?'COMMAND COMPLETED':'COMMAND FAILED';
- $('resultTitle').textContent=title;
- $('resultMessage').textContent=message;
+ $('resultEyebrow').textContent=success?'COMMAND EXECUTED SUCCESSFULLY':'COMMAND FAILED';
+ $('commandText').textContent=commandEcho(lastPayload);
+ $('resultTitle').textContent=title;$('resultMessage').textContent=message;
+ const meta=$('resultMeta');meta.replaceChildren();
+ const addMeta=(label,value)=>{
+  const chip=document.createElement('span'),b=document.createElement('b');
+  chip.append(document.createTextNode(label+' '));b.textContent=String(value);chip.append(b);meta.append(chip);
+ };
+ addMeta('TIME',new Date().toLocaleTimeString());
+ if(startedAt)addMeta('DURATION',((Date.now()-startedAt)/1000).toFixed(1)+'s');
+ const target=lastPayload&&(lastPayload.phone||lastPayload.groupJid||lastPayload.inviteLink);
+ if(target)addMeta('TARGET',target);
  $('resultCopy').hidden=!(success&&lastFoundGid);$('resultCopy').textContent='COPY GROUP JID';
  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
  $('resultClose').focus();
@@ -191,6 +277,7 @@ function showResult(success,title,message){
 function hideResult(){
  $('resultOverlay').classList.remove('open');
  $('resultOverlay').setAttribute('aria-hidden','true');
+ stopProgress();
 }
 $('resultClose').onclick=hideResult;
 $('resultCopy').onclick=async()=>{if(!lastFoundGid)return;try{await navigator.clipboard.writeText(lastFoundGid);$('resultCopy').textContent='COPIED ✓'}catch(_){$('resultCopy').textContent='COPY UNAVAILABLE'}};
@@ -219,7 +306,7 @@ function show(command){
 }
 
 async function checkPing(){
- const display=$('wfSub');showExecuting();display.textContent='Checking linked number status…';
+ const display=$('wfSub');showExecuting({action:'ping'});display.textContent='Checking linked number status…';
  try{
   const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(d.error||'Could not check session status.');
@@ -256,7 +343,9 @@ function renderGroups(groups){
  groups.forEach((g,i)=>{const card=document.createElement('div');card.className='info';const name=document.createElement('b');name.textContent=(i+1)+'. '+(g.name||'Unnamed group');const jid=document.createElement('p');jid.textContent=g.jid||'';const copy=document.createElement('button');copy.className='execute';copy.textContent='Copy JID';copy.onclick=async()=>{try{await navigator.clipboard.writeText(g.jid);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'}};card.append(name,jid,copy);area.append(card)})
 }
 async function run(payload,display){
- showExecuting();
+ if(active==='invis'||active==='delay'){showComingSoon();return;}
+ startCooldown();
+ showExecuting(payload);
  if(!session){display.textContent='No linked session available.';showResult(false,commandLabel()+' failed','No linked WhatsApp session is available. Please reconnect and try again.');return}
  display.textContent='Sending request to bot script…';
  try{
@@ -298,12 +387,14 @@ async function poll(id,display,n=0){
  }catch(e){display.textContent='✕ '+e.message;showResult(false,commandLabel()+' failed',e.message)}
 }
 $('deviceExecute').onclick=()=>{
+ if(active==='invis'||active==='delay'){showComingSoon();return;}
  const phone=$('targetNumber').value.replace(/\D/g,'');
  if(!/^\d{9,15}$/.test(phone)){$('deviceToast').textContent='Enter a valid phone number with country code.';return}
  const payload={action:active,platform:selectedPlatform,targetType:'phone',phone};
  run(payload,$('deviceToast'));
 };
 $('groupTargetExecute').onclick=()=>{
+ if(active==='invis'||active==='delay'){showComingSoon();return;}
  const groupJid=$('groupTargetJid').value.trim();
  if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('groupTargetToast').textContent='Enter a valid group JID ending in @g.us.';return}
  run({action:active,platform:'Group',targetType:'group',groupJid},$('groupTargetToast'));
