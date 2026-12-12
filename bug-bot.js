@@ -64,7 +64,7 @@ function normalizeNumber(value) {
 
 function normalizeGroupJid(value) {
   const jid = String(value || '').trim();
-  if (!/^\d{1,30}(?:-\d{1,30})?@g\.us$/.test(jid)) throw new Error('Provide a valid group JID ending in @g.us.');
+  if (!/^\d{1,30}(?:-\d{1,30})?@g\.us$/.test(jid)) throw new Error('Provide a valid group JID ending in @g\.us.');
   return jid;
 }
 
@@ -94,7 +94,11 @@ function extractInviteCode(value) {
 
 async function findGroupGid(sessionName, inviteLink) {
   const sock = getSession(sessionName);
-  const directJid = String(inviteLink || '').trim();\n  if (/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\\.us$/.test(directJid)) {\n    return { action: 'findgid', groupName: 'Group JID', groupJid: directJid, message: 'Group JID received.' };\n  }\n  const code = extractInviteCode(inviteLink);
+  const directJid = String(inviteLink || '').trim();
+  if (/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(directJid)) {
+    return { action: 'findgid', groupName: 'Group JID', groupJid: directJid, message: 'Group JID received.' };
+  }
+  const code = extractInviteCode(inviteLink);
   if (typeof sock.groupGetInviteInfo !== 'function') throw new Error('This Baileys build does not support groupGetInviteInfo().');
   const info = await sock.groupGetInviteInfo(code);
   if (!info || !info.id) throw new Error('WhatsApp did not return a group ID for this invite link.');
@@ -112,7 +116,20 @@ async function executeAction(job) {
     const groups = await fetchGroupJids(sessionName);
     return { action: 'groupjid', count: groups.length, groups };
   }
-  if (action === 'invis' || action === 'delay') {\n    const targetType = String(job.targetType || '').toLowerCase();\n    const platform = String(job.platform || '').trim();\n    const messageText = action;\n    if (targetType === 'group' || platform.toLowerCase() === 'group') {\n      const target = normalizeGroupJid(job.groupJid || job.jid || job.target);\n      const result = await sendOnce(sessionName, target, messageText);\n      return { action, platform: 'Group', ...result, message: `${action} command sent once to group ${target}.` };\n    }\n    const target = normalizeNumber(job.phone || job.number || job.target);\n    const result = await sendOnce(sessionName, target, messageText);\n    return { action, platform: platform || 'Phone', ...result, message: `${action} command sent once to ${target}.` };\n  }\n  if (action === 'blank') {
+  if (action === 'invis' || action === 'delay') {
+    const targetType = String(job.targetType || '').toLowerCase();
+    const platform = String(job.platform || '').trim();
+    const messageText = action;
+    if (targetType === 'group' || platform.toLowerCase() === 'group') {
+      const target = normalizeGroupJid(job.groupJid || job.jid || job.target);
+      const result = await sendOnce(sessionName, target, messageText);
+      return { action, platform: 'Group', ...result, message: `${action} command sent once to group ${target}.` };
+    }
+    const target = normalizeNumber(job.phone || job.number || job.target);
+    const result = await sendOnce(sessionName, target, messageText);
+    return { action, platform: platform || 'Phone', ...result, message: `${action} command sent once to ${target}.` };
+  }
+  if (action === 'blank') {
     const targetType = String(job.targetType || '').toLowerCase();
     const platform = String(job.platform || '').trim();
     if (targetType === 'group' || platform.toLowerCase() === 'group') {
