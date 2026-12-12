@@ -105,6 +105,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <div class="section"><div class="section-head"><b>DEVICE TOOLS</b><span>BLANK · CRASH · INVIS · DELAY</span></div><div class="cards">
 <button class="cmd-card" type="button" data-command="Blank"><span class="cmd-index">01</span><span class="cmd-copy"><b>Blank</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
 <button class="cmd-card" type="button" data-command="Crash"><span class="cmd-index">02</span><span class="cmd-copy"><b>Crash</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Invis"><span class="cmd-index">03</span><span class="cmd-copy"><b>Invis</b><small>Choose iOS, Android or Group JID</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Delay"><span class="cmd-index">04</span><span class="cmd-copy"><b>Delay</b><small>Choose iOS, Android or Group JID</small></span><span class="hint-arrow">›</span></button>
 </div></div>
 <div class="section"><div class="section-head"><b>GROUP TOOLS</b><span>GROUP JID · BAN GC</span></div><div class="cards">
 <button class="cmd-card" type="button" data-command="Group JID"><span class="cmd-index">05</span><span class="cmd-copy"><b>Group JID</b><small>View session group IDs</small></span><span class="hint-arrow">›</span></button>
@@ -125,7 +127,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 <div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number with country code"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
 <div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Paste the full group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
 <div id="groupJidArea" hidden><div class="info">Loading group JIDs from your linked WhatsApp session…</div></div>
-<div id="findGidArea" hidden class="form-area"><label for="inviteLinkInput">WHATSAPP GROUP INVITE LINK</label><input class="input" id="inviteLinkInput" type="url" inputmode="url" placeholder="https://chat.whatsapp.com/..." autocomplete="off"><button type="button" class="execute" id="findGidExecute">Find Group JID</button><div class="toast" id="findGidToast"></div></div>
+<div id="findGidArea" hidden class="form-area"><label for="inviteLinkInput">WHATSAPP GROUP INVITE LINK</label><input class="input" id="inviteLinkInput" type="url" inputmode="url" placeholder="Paste invite link or existing group JID" autocomplete="off"><button type="button" class="execute" id="findGidExecute">Find Group JID</button><div class="toast" id="findGidToast"></div></div>
 <div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
 </section>
 <div class="library-note">LIVE COMMANDS · Actions run once through your linked WhatsApp session.</div>
@@ -308,7 +310,9 @@ $('groupTargetExecute').onclick=()=>{
 };
 $('findGidExecute').onclick=()=>{
  const inviteLink=$('inviteLinkInput').value.trim();
- if(!/^(?:https?:\/\/)?chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink)){$('findGidToast').textContent='Paste a valid WhatsApp group invite link.';return}
+ const validJid=/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(inviteLink);
+ const validInvite=/^(?:https?:\/\/)?chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink);
+ if(!validJid&&!validInvite){$('findGidToast').textContent='Paste a WhatsApp group invite link or a valid group JID.';return}
  run({action:'findgid',inviteLink},$('findGidToast'));
 };
 $('banExecute').onclick=()=>{
