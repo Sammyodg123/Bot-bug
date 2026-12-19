@@ -104,7 +104,27 @@ function store(file, def) {
 const users  = { bot: store('users_bot.json', {}),  bug: store('users_bug.json', {}) };    // separate username databases
 const owners = { bot: store('owners_bot.json', {}), bug: store('owners_bug.json', {}) };
 const licenses = store('licenses_bug.json', {});
+const bugAccess = store('bug_access.json', { enabled:false, openedAt:0, expiresAt:0 });
 const keyHash = value => crypto.createHash('sha256').update(String(value || '')).digest('hex');
+function closeTemporaryBugAccess() {
+  let changed = false;
+  for (const [name, rec] of Object.entries(users.bug.d)) {
+    if (!rec.openAccess) continue;
+    delete users.bug.d[name]; changed = true;
+    for (const [sessionName, owner] of Object.entries(owners.bug.d)) if (owner.user === name) {
+      delete owners.bug.d[sessionName]; tombs.bug.set(sessionName, Date.now());
+      commands.bug.push({ id: crypto.randomBytes(6).toString('hex'), type:'delete', sessionName });
+    }
+  }
+  if (changed) { users.bug.save(); owners.bug.save(); }
+  bugAccess.d = { enabled:false, openedAt:0, expiresAt:0 };
+  bugAccess.save();
+}
+function expireBugAccessIfNeeded() {
+  if (bugAccess.d.enabled && bugAccess.d.expiresAt <= Date.now()) closeTemporaryBugAccess();
+}
+setInterval(expireBugAccessIfNeeded, 10000).unref?.();
+
 function purgeExpiredLicenses() {
   const now = Date.now(); let changed = false;
   for (const [id, rec] of Object.entries(licenses.d)) if (rec.expiresAt <= now) {
@@ -141,6 +161,7 @@ function readToken(tok) {
     if (!d.exp || d.exp < Date.now()) return null;
     if (d.a) { if (!ADMIN_CODE && !BUG_PIN) return null; return { name: 'admin', kind: k, admin: true }; }
     if (!users[k].d[d.u]) return null;
+    if (k === 'bug' && users[k].d[d.u].openAccess && (!bugAccess.d.enabled || bugAccess.d.expiresAt <= Date.now())) return null;
     if (users[k].d[d.u].expiresAt && users[k].d[d.u].expiresAt <= Date.now()) return null;
     return { name: d.u, kind: k, admin: false };
   } catch (_) { return null; }
@@ -193,6 +214,7 @@ app.post('/api/auth/login', (req, res) => {
   if (!rec || !safeEqual(hashPw(pw, rec.salt), rec.hash)) { fail(req); return res.status(401).json({ error: 'Wrong username or password.' }); }
   res.json({ token: sign('bot', u), username: u });
 });
+app.get('/api/bug/access-status', (_req, res) => { expireBugAccessIfNeeded(); res.set('Cache-Control','no-store').json({ enabled:!!bugAccess.d.enabled && bugAccess.d.expiresAt>Date.now(), expiresAt:bugAccess.d.expiresAt || 0 }); });
 app.post('/api/bug/login', (req, res) => {
   if (limited(req, res)) return;
   const u = cleanName(req.body.username), supplied = String(req.body.pin || '');
@@ -229,6 +251,15 @@ app.post('/api/bug/login', (req, res) => {
       users.bug.save();
     }
     return res.json({ token: sign('bug', u), username: u, expiresAt: existing.expiresAt || null });
+  }
+
+  // During an admin-open window, any valid new username/password can create a temporary account.
+  if (bugAccess.d.enabled && bugAccess.d.expiresAt > Date.now()) {
+    if (supplied.length < 6 || supplied.length > 64) return res.status(400).json({ error:'Password must be 6-64 characters.' });
+    const salt = crypto.randomBytes(16).toString('hex');
+    users.bug.d[u] = { createdAt:Date.now(), expiresAt:bugAccess.d.expiresAt, salt, hash:hashPw(supplied,salt), openAccess:true };
+    users.bug.save();
+    return res.json({ token:sign('bug',u), username:u, expiresAt:bugAccess.d.expiresAt, temporary:true });
   }
 
   // A new username can claim an unused generated access password only once.
@@ -395,6 +426,25 @@ app.post('/api/host/sessions', requireHost, (req, res) => {
   }
   if (dirty) owners[kind].save();
   res.json({ ok: true });
+});
+
+// ---- admin: temporary public Pair Bug access window ----
+app.get('/api/admin/bug-access', requireUser, requireAdmin, (req,res) => {
+  if (req.user.kind !== 'bug') return res.status(403).json({error:'Pair Bug admin access required.'});
+  expireBugAccessIfNeeded();
+  res.json({enabled:!!bugAccess.d.enabled, openedAt:bugAccess.d.openedAt||0, expiresAt:bugAccess.d.expiresAt||0});
+});
+app.post('/api/admin/bug-access', requireUser, requireAdmin, (req,res) => {
+  if (req.user.kind !== 'bug') return res.status(403).json({error:'Pair Bug admin access required.'});
+  const action=String(req.body.action||'');
+  if(action==='close'){closeTemporaryBugAccess();return res.json({enabled:false,removed:true});}
+  if(action!=='open')return res.status(400).json({error:'Choose open or close.'});
+  const amount=Number(req.body.amount),unit=String(req.body.unit||'');
+  const multipliers={hours:3600000,days:86400000,weeks:604800000,months:2592000000};
+  if(!Number.isInteger(amount)||amount<1||amount>30||!multipliers[unit])return res.status(400).json({error:'Choose a duration from 1 to 30 hours, days, weeks or months.'});
+  bugAccess.d={enabled:true,openedAt:Date.now(),expiresAt:Date.now()+amount*multipliers[unit]};
+  bugAccess.save();
+  res.json({enabled:true,openedAt:bugAccess.d.openedAt,expiresAt:bugAccess.d.expiresAt});
 });
 
 // ---- admin: see every user + session for this side (bot or bug) ----
