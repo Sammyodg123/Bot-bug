@@ -46,6 +46,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 @keyframes codeReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.codebox{animation:none}}
 
+
+/* CEASER Christmas edition */
+:root{--mint:#e4c477;--blue:#d58b91;--line:rgba(229,202,142,.2)}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.72);color:#f0d99f;font:700 9px var(--mono,system-ui);letter-spacing:.13em}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.panel,.surface,.hero,.license,.member,.workflow{border-color:rgba(224,194,126,.22)!important}
+.primary,.submit{background:linear-gradient(105deg,#d9b96e,#8ed8b5)!important;color:#102019!important}
+.install-app{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1800;padding:10px 13px;border:1px solid rgba(232,201,130,.42);border-radius:999px;background:rgba(12,36,27,.92);color:#f3dfaa;font:800 9px system-ui;letter-spacing:.08em;box-shadow:0 8px 25px rgba(0,0,0,.32);backdrop-filter:blur(14px)}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none!important}}
 </style>
 <style id="ceaser-dashboard-final">
 body{padding:18px 15px 42px}
@@ -88,7 +99,7 @@ header{margin:3px 2px 14px}
 #videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
 @media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
 </style>
-</head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><div class="holiday-snow" aria-hidden="true"></div><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap"><div class="holiday-topper">CEASER · SEASON’S GREETINGS 𓅓</div>
 <header><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="right"><span class="state">● WORKSPACE</span><button class="logout" id="logout">Sign out</button></div></header>
 <section class="dashboard"><div class="welcome"><div><div class="kicker">PRIVATE CONTROL CENTRE</div><h1>Welcome, <span id="name">—</span></h1><p>Your private Pair Bug workspace.</p></div><span class="secure-badge">● SECURE</span></div>
 <div class="bankcard"><div class="banktop"><span>CEASER <i>PRIVATE</i></span><span class="bankchip">◈</span></div><div class="banklabel">ACCOUNT HOLDER</div><div class="bankname" id="accountName">—</div><div class="bankbottom"><div><small>WHATSAPP NUMBER</small><b id="accountPhone">NOT APPEARED YET</b></div><div class="bankstate"><i id="cardDot"></i><b id="cardStatus">WAITING</b></div></div><div class="expiryline"><div><small>ACCESS EXPIRES</small><b id="expiryDate">Checking access…</b></div><span id="timeRemaining">—</span></div><div class="bankshine"></div></div><a class="command-link command-hub" href="/bug-commands.html"><span><small>COMMAND HUB · 04</small><b>Open command library</b><em>Blank · Crash · Group JID · Ban GC</em></span><i>↗</i></a>
