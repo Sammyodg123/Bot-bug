@@ -1,1 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101d"><title>CEASER · Ban Checker</title><style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:#07101d;color:#f4f8ff;font-family:Manrope,system-ui,sans-serif}.bg,.shade{position:fixed;inset:0}.bg{z-index:-2}.bg video{width:100%;height:100%;object-fit:cover;opacity:.45}.shade{z-index:-1;background:#040914c9}.panel{width:min(100%,460px);padding:30px 24px;text-align:center;border:1px solid #b1cfeb2b;border-radius:25px;background:#081423d9;backdrop-filter:blur(24px);box-shadow:0 25px 80px #0008}.mark{font-size:27px;color:#68e8d4}.eyebrow{margin-top:13px;color:#68e8d4;font:700 9px monospace;letter-spacing:.2em}h1{margin:10px 0;font-size:27px;letter-spacing:-.05em}p{color:#9aabc0;font-size:11px;line-height:1.7}.ring{width:74px;height:74px;margin:23px auto 14px;border:2px solid #68e8d422;border-top-color:#68e8d4;border-right-color:#7caaff;border-radius:50%;animation:spin 1.5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.state{display:inline-block;padding:8px 12px;border:1px solid #68e8d444;border-radius:99px;color:#b7fff0;background:#68e8d411;font:700 9px monospace;letter-spacing:.12em}.field{display:flex;gap:8px;margin-top:18px}.field input{min-width:0;flex:1;height:46px;padding:0 12px;border:1px solid #b1cfeb33;border-radius:12px;background:#030a14;color:white}.field button{border:0;border-radius:12px;padding:0 14px;background:linear-gradient(110deg,#68e8d4,#7caaff);color:#07131c;font-weight:800}.hint{min-height:16px;margin-top:7px;color:#ffc9a8;font-size:10px}.back{display:inline-block;margin-top:18px;color:#b9fff1;text-decoration:none;font-size:11px}@media(prefers-reduced-motion:reduce){.ring{animation:none}}</style></head><body><div class="bg"><video autoplay muted loop playsinline><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div><div class="shade"></div><main class="panel"><div class="mark">𓅓</div><div class="eyebrow">CEASER PROJECT WORKSPACE</div><h1>Ban Checker</h1><p>Enter a number to open the checker workspace. The service is being prepared.</p><form id="f"><div class="field"><input id="n" inputmode="numeric" placeholder="Enter phone number" maxlength="15" required><button>CHECK</button></div><div class="hint" id="hint"></div></form><div class="ring"></div><div class="state">UNDER DEVELOPMENT</div><p>This workspace is being prepared. No live check or action is performed yet.</p><a class="back" href="/">← Back to CEASER projects</a></main><script>const n=document.getElementById("n");n.oninput=()=>n.value=n.value.replace(/\\D/g,"");document.getElementById("f").onsubmit=e=>{e.preventDefault();document.getElementById("hint").textContent="Ban Checker is still under development. No check was performed."}</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101d"><title>CEASER · Ban Checker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:#07101d;color:#f4f8ff;font-family:Manrope,system-ui,sans-serif}
+.bg,.shade{position:fixed;inset:0}.bg{z-index:-2}.bg video{width:100%;height:100%;object-fit:cover;opacity:.45}.shade{z-index:-1;background:#040914d4}
+.panel{width:min(100%,480px);padding:30px 24px;text-align:center;border:1px solid #b1cfeb2b;border-radius:25px;background:#081423e8;backdrop-filter:blur(24px);box-shadow:0 25px 80px #0008}
+.mark{font-size:27px;color:#68e8d4}.eyebrow{margin-top:13px;color:#68e8d4;font:700 9px monospace;letter-spacing:.2em}
+h1{margin:10px 0;font-size:27px;letter-spacing:-.05em}p{color:#9aabc0;font-size:11px;line-height:1.7}
+.field{display:flex;gap:8px;margin-top:20px}.field input{min-width:0;flex:1;height:48px;padding:0 13px;border:1px solid #b1cfeb33;border-radius:12px;background:#030a14;color:white;font-size:15px;outline:none}.field input:focus{border-color:#68e8d4}
+.field button{border:0;border-radius:12px;padding:0 16px;background:linear-gradient(110deg,#68e8d4,#7caaff);color:#07131c;font-weight:900;letter-spacing:.04em}.field button:disabled{opacity:.55}
+.hint{min-height:18px;margin-top:9px;color:#ffc9a8;font-size:10px}.result{display:none;margin-top:22px;padding:18px;border:1px solid #b1cfeb25;border-radius:17px;background:#030a148c;text-align:left}
+.result.show{display:block}.verdict{text-align:center;font-size:20px;font-weight:900;letter-spacing:.04em}.verdict.good{color:#68e8b8}.verdict.bad{color:#ff758c}.verdict.unknown{color:#ffd28a}
+.sub{text-align:center;margin:5px 0 15px;color:#9aabc0;font-size:10px}.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cell{padding:10px;border-radius:10px;background:#ffffff08;min-width:0}.cell small{display:block;color:#7f91a8;font:700 8px monospace;letter-spacing:.1em;text-transform:uppercase}.cell strong{display:block;margin-top:5px;color:#eaf3ff;font-size:11px;overflow-wrap:anywhere}
+.state{display:inline-block;margin-top:20px;padding:8px 12px;border:1px solid #68e8d444;border-radius:99px;color:#b7fff0;background:#68e8d411;font:700 9px monospace;letter-spacing:.12em}
+.back{display:inline-block;margin-top:18px;color:#b9fff1;text-decoration:none;font-size:11px}
+@media(max-width:380px){.panel{padding:25px 17px}.field{flex-direction:column}.field button{height:44px}.rows{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bg"><video autoplay muted loop playsinline><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div><div class="shade"></div>
+<main class="panel">
+  <div class="mark">𓅓</div><div class="eyebrow">CEASER PROJECT WORKSPACE</div>
+  <h1>Ban Checker</h1>
+  <p>Check a WhatsApp number's ban status. Enter the full number with its country code.</p>
+  <form id="form">
+    <div class="field"><input id="number" inputmode="numeric" autocomplete="tel" placeholder="e.g. 2348012345678" maxlength="15" required><button id="submit" type="submit">CHECK</button></div>
+    <div class="hint" id="hint" role="status" aria-live="polite"></div>
+  </form>
+  <section class="result" id="result" aria-live="polite">
+    <div class="verdict" id="verdict"></div><div class="sub" id="sub"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <div class="state" id="state">READY TO CHECK</div>
+  <p id="foot">Your number is sent securely to the CEASER server. The API key is never exposed to your browser.</p>
+  <a class="back" href="/">← Back to CEASER projects</a>
+</main>
+<script>
+const form=document.getElementById('form'),numberInput=document.getElementById('number'),submit=document.getElementById('submit');
+const hint=document.getElementById('hint'),result=document.getElementById('result'),verdict=document.getElementById('verdict'),sub=document.getElementById('sub'),rows=document.getElementById('rows'),state=document.getElementById('state');
+numberInput.addEventListener('input',()=>{numberInput.value=numberInput.value.replace(/\D/g,'').slice(0,15)});
+function cell(label,value){const box=document.createElement('div');box.className='cell';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=value||'—';box.append(small,strong);return box}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();const number=numberInput.value.trim();
+ if(!/^\d{8,15}$/.test(number)){hint.textContent='Enter 8–15 digits, including the country code.';return}
+ submit.disabled=true;submit.textContent='CHECKING…';hint.textContent='Contacting the ban-check service…';state.textContent='CHECK IN PROGRESS';result.classList.remove('show');
+ try{
+  const response=await fetch('/api/ban-check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({number})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.ok)throw new Error(data.error||'The check could not be completed.');
+  const r=data.result||{};
+  verdict.className='verdict '+(r.verdict==='SPARED'?'good':r.verdict==='DEFEATED'?'bad':'unknown');
+  verdict.textContent=r.verdict==='DEFEATED'?'NUMBER HAS BEEN DEFEATED':r.verdict==='SPARED'?'NUMBER IS SPARED':r.verdict==='INVALID'?'INVALID NUMBER':'STATUS UNKNOWN';
+  sub.textContent='+'+r.number+' · '+(r.banned?'Banned':r.invalid?'Invalid':'Active');
+  rows.replaceChildren(
+   cell('Ban type',r.banned?(r.kind==='PERMANENT'?'Permanent':r.kind==='TEMPORARY'?'Temporary':'Unconfirmed'):'Not banned'),
+   cell('Ban type source',r.banTypeSource),
+   cell('Reason',r.reason),cell('Category',r.category),
+   cell('Banned on',r.bannedAt),
+   cell('Ban ends',r.kind==='PERMANENT'?'Never':r.expiresAt),
+   cell('Time left',r.kind==='PERMANENT'?'Never':r.timeLeft),
+   cell('Review',r.review)
+  );
+  result.classList.add('show');state.textContent=r.banned?'BAN STATUS FOUND':r.invalid?'INVALID NUMBER':'CHECK COMPLETE';hint.textContent='';
+ }catch(error){hint.textContent=error.message||'Something went wrong. Try again.';state.textContent='CHECK FAILED'}
+ finally{submit.disabled=false;submit.textContent='CHECK'}
+});
+</script>
+</body></html>
