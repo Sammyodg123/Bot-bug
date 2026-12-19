@@ -1,18 +1,89 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101d"><title>CEASER · Ban Checker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110f">
+<title>CEASER · WhatsApp Ban Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07101a;--ink:#f4f8ff;--muted:#9aabc0;--line:#b1cfeb2b;--mint:#68e8d4;--blue:#7caaff}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}.bg,.shade{position:fixed;inset:0}.bg{z-index:-2}.bg video{width:100%;height:100%;object-fit:cover;opacity:.42}.shade{z-index:-1;background:linear-gradient(180deg,#040914b8,#040914e8)}.wrap{width:min(100%,520px)}.top{display:flex;align-items:center;justify-content:space-between;margin:0 4px 15px}.brand{font:700 12px 'Space Grotesk';letter-spacing:.24em;color:#d9fff8}.back{color:#a9c4d5;text-decoration:none;font-size:11px}.panel{padding:clamp(22px,6vw,34px);border:1px solid var(--line);border-radius:25px;background:#081423e8;backdrop-filter:blur(24px);box-shadow:0 25px 80px #0008}.mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #68e8d455;border-radius:15px;color:var(--mint);font-size:25px;background:#68e8d411}.eyebrow{margin-top:22px;color:var(--mint);font:700 9px 'Space Grotesk';letter-spacing:.2em}h1{margin:9px 0;font:600 clamp(29px,7vw,38px)/1.1 'Space Grotesk';letter-spacing:-.05em}p{color:var(--muted);font-size:12px;line-height:1.75}.field{display:flex;gap:9px;margin-top:24px}.field input{min-width:0;flex:1;height:49px;padding:0 14px;border:1px solid #b1cfeb44;border-radius:12px;background:#030a14;color:#fff;font:500 14px Manrope;outline:none}.field input:focus{border-color:var(--mint)}button{border:0;border-radius:12px;padding:0 18px;background:linear-gradient(110deg,var(--mint),var(--blue));color:#07131c;font:800 10px 'Space Grotesk';letter-spacing:.08em}button:disabled{opacity:.55}.hint{min-height:20px;margin:10px 2px 0;color:#ffc9a8;font-size:11px}.result{display:none;margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#020a13a8}.result.show{display:block}.verdict{font:700 11px 'Space Grotesk';letter-spacing:.13em;color:var(--mint)}.rows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.row small{display:block;color:#8395a8;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.row b{display:block;margin-top:5px;font-size:12px;overflow-wrap:anywhere}.foot{margin:18px 2px 0;color:#73869a;font-size:9px;text-align:center}@media(max-width:390px){.field{flex-direction:column}.field button{height:46px}.rows{gap:12px}}
-</style></head><body><div class="bg"><video autoplay muted loop playsinline><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div><div class="shade"></div>
-<main class="wrap"><header class="top"><div class="brand">𓅓 CEASER</div><a class="back" href="/">← Back to projects</a></header><section class="panel"><div class="mark">◎</div><div class="eyebrow">NUMBER STATUS LOOKUP</div><h1>Ban Checker</h1><p>Check a WhatsApp number's ban status using the connected verification API. Enter the number with its country code.</p>
-<form id="form"><div class="field"><input id="number" name="number" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="+2348012345678" aria-label="Phone number" required><button id="submit" type="submit">CHECK NUMBER</button></div><div class="hint" id="hint" role="status" aria-live="polite"></div></form>
+:root{color-scheme:dark;--bg:#07110f;--panel:#101c19;--line:#ffffff18;--text:#f4f7f5;--muted:#9baaa4;--green:#25d366;--green2:#12b886}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.backdrop{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 15%,#163d31 0%,#0a1c17 38%,#050b0a 100%)}
+.backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#02080655,#020806c9)}
+.wrap{width:min(100%,440px)}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 24px}
+.brand{font:700 13px "Space Grotesk";letter-spacing:.22em;color:#e6fff0}
+.back{font-size:12px;color:#a7b9b0;text-decoration:none}
+.card{padding:clamp(24px,7vw,34px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#14231feF,#0c1715f5);box-shadow:0 28px 90px #0008}
+.logo{width:54px;height:54px;border-radius:18px;background:#25d36616;border:1px solid #25d36655;display:grid;place-items:center;color:var(--green);font-size:27px}
+.eyebrow{margin:27px 0 9px;color:var(--green);font:700 10px "Space Grotesk";letter-spacing:.2em}
+h1{font:600 clamp(28px,7vw,35px)/1.15 "Space Grotesk";letter-spacing:-.045em;margin:0}
+.intro{font-size:13px;line-height:1.75;color:var(--muted);margin:13px 0 28px}
+.label{display:block;margin:0 0 10px;font-size:12px;font-weight:600;color:#dce8e1}
+.phonebox{display:flex;gap:9px;padding:7px;border:1px solid #ffffff28;border-radius:15px;background:#07110f;transition:border-color .2s,box-shadow .2s}
+.phonebox:focus-within{border-color:#25d366aa;box-shadow:0 0 0 3px #25d36618}
+.country{width:112px;flex:0 0 112px;border:0;border-right:1px solid #ffffff1c;border-radius:8px;background:transparent;color:#eaf4ee;padding:0 7px;font:600 13px "DM Sans";outline:none}
+.country option{background:#10201a;color:#fff}
+.number{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#fff;padding:0 8px;font:500 16px "DM Sans";letter-spacing:.02em}
+.number::placeholder{color:#65766d}
+.submit{width:100%;height:52px;margin-top:15px;border:0;border-radius:14px;background:var(--green);color:#06200f;font:700 12px "Space Grotesk";letter-spacing:.1em;cursor:pointer;transition:transform .15s,filter .15s}
+.submit:active{transform:scale(.985)}.submit:disabled{opacity:.6;cursor:wait}
+.helper{font-size:11px;color:#82948a;line-height:1.6;margin:12px 2px 0;min-height:18px}
+.result{display:none;margin-top:22px;padding:17px;border:1px solid var(--line);border-radius:16px;background:#07110f}
+.result.show{display:block}
+.verdict{font:700 12px "Space Grotesk";letter-spacing:.12em;color:var(--green)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}
+.row small{display:block;color:#809188;font-size:9px;letter-spacing:.09em;text-transform:uppercase}
+.row b{display:block;margin-top:5px;font-size:12px;overflow-wrap:anywhere}
+.foot{text-align:center;color:#718178;font-size:10px;margin:22px 0 0}
+@media(max-width:360px){.country{width:100px;flex-basis:100px}.card{padding:22px}.rows{gap:12px}}
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+<main class="wrap">
+<header class="top"><div class="brand">𓅓 CEASER</div><a class="back" href="/">← Back to projects</a></header>
+<section class="card">
+<div class="logo" aria-hidden="true">◉</div>
+<div class="eyebrow">WHATSAPP NUMBER LOOKUP</div>
+<h1>Enter phone number</h1>
+<p class="intro">Choose the country code and enter the WhatsApp number you want to check. Use the number without the first zero after the country code.</p>
+<form id="form">
+<label class="label" for="number">Phone number</label>
+<div class="phonebox">
+<select class="country" id="country" aria-label="Country calling code">
+<option value="234" selected>🇳🇬 +234</option>
+<option value="1">🇺🇸 +1</option><option value="1">🇨🇦 +1</option>
+<option value="44">🇬🇧 +44</option><option value="233">🇬🇭 +233</option>
+<option value="254">🇰🇪 +254</option><option value="27">🇿🇦 +27</option>
+<option value="256">🇺🇬 +256</option><option value="255">🇹🇿 +255</option>
+<option value="91">🇮🇳 +91</option><option value="971">🇦🇪 +971</option>
+<option value="966">🇸🇦 +966</option><option value="49">🇩🇪 +49</option>
+<option value="33">🇫🇷 +33</option><option value="39">🇮🇹 +39</option>
+<option value="34">🇪🇸 +34</option><option value="61">🇦🇺 +61</option>
+<option value="55">🇧🇷 +55</option><option value="86">🇨🇳 +86</option>
+</select>
+<input class="number" id="number" name="number" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="801 234 5678" aria-label="Phone number" required>
+</div>
+<button class="submit" id="submit" type="submit">CHECK NUMBER</button>
+<div class="helper" id="hint" role="status" aria-live="polite"></div>
+</form>
 <section class="result" id="result" aria-live="polite"><div class="verdict" id="verdict"></div><div class="rows" id="rows"></div></section>
-<div class="foot">CEASER · Results depend on the upstream API response.</div></section></main>
+<div class="foot">CEASER · Number checks are processed by the connected verification service.</div>
+</section>
+</main>
 <script>
-const form=document.getElementById('form'),number=document.getElementById('number'),submit=document.getElementById('submit'),hint=document.getElementById('hint'),result=document.getElementById('result'),verdict=document.getElementById('verdict'),rows=document.getElementById('rows');
-number.addEventListener('input',()=>{number.value=number.value.replace(/[^+0-9]/g,'').replace(/(?!^)\+/g,'')});
+const form=document.getElementById('form'),number=document.getElementById('number'),country=document.getElementById('country'),submit=document.getElementById('submit'),hint=document.getElementById('hint'),result=document.getElementById('result'),verdict=document.getElementById('verdict'),rows=document.getElementById('rows');
+number.addEventListener('input',()=>{number.value=number.value.replace(/[^0-9]/g,'')});
 function addRow(label,value){const el=document.createElement('div');el.className='row';const small=document.createElement('small');small.textContent=label;const b=document.createElement('b');b.textContent=value??'Not provided';el.append(small,b);rows.append(el)}
-form.addEventListener('submit',async e=>{e.preventDefault();const value=number.value.replace(/\D/g,'');result.classList.remove('show');rows.replaceChildren();hint.textContent='';if(value.length<8||value.length>15){hint.textContent='Enter a valid number with country code (8–15 digits).';return}
-submit.disabled=true;submit.textContent='CHECKING…';hint.textContent='Contacting the checker service…';
-try{const response=await fetch('/api/ban-check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({number:value})});let data;try{data=await response.json()}catch{throw new Error('The server returned an unreadable response.')};if(!response.ok||!data.ok)throw new Error(data.error||'The check could not be completed.');const r=data.result||{};verdict.textContent=r.invalid?'INVALID NUMBER':r.banned===true?'BANNED':r.banned===false?'NOT BANNED':'STATUS UNKNOWN';addRow('Number','+'+r.number);addRow('Ban type',r.kind==='PERMANENT'?'Permanent':r.kind==='TEMPORARY'?'Temporary':'Unconfirmed');addRow('Reason',r.reason||'Not provided');addRow('Category',r.category||'Not provided');addRow('Banned at',r.bannedAt||'Not provided');addRow('Expires',r.expiresAt||'Not applicable');addRow('Time left',r.timeLeft||'Not applicable');addRow('Review',r.review||'Not provided');addRow('Classification',r.banTypeSource||'Not confirmed');result.classList.add('show');hint.textContent='Check completed.'}catch(error){hint.textContent=error.message||'Unable to complete the check.'}finally{submit.disabled=false;submit.textContent='CHECK NUMBER'}});
-</script></body></html>
+form.addEventListener('submit',async e=>{e.preventDefault();const local=number.value.replace(/\D/g,'').replace(/^0+/,'');const value=country.value+local;result.classList.remove('show');rows.replaceChildren();hint.textContent='';
+if(local.length<6||local.length>12){hint.textContent='Enter a valid phone number for the selected country.';return}
+submit.disabled=true;submit.textContent='CHECKING…';hint.textContent='Checking number…';
+try{const response=await fetch('/api/ban-check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({number:value})});let data;try{data=await response.json()}catch{throw new Error('The checker service returned an unreadable response.')};if(!response.ok||!data.ok)throw new Error(data.error||'The check could not be completed.');const r=data.result||{};verdict.textContent=r.invalid?'INVALID NUMBER':r.banned===true?'BANNED':r.banned===false?'NOT BANNED':'STATUS UNKNOWN';addRow('Number','+'+(r.number||value));addRow('Ban type',r.kind==='PERMANENT'?'Permanent':r.kind==='TEMPORARY'?'Temporary':'Unconfirmed');addRow('Reason',r.reason||'Not provided');addRow('Category',r.category||'Not provided');addRow('Banned at',r.bannedAt||'Not provided');addRow('Expires',r.expiresAt||'Not applicable');addRow('Time left',r.timeLeft||'Not applicable');addRow('Review',r.review||'Not provided');addRow('Classification',r.banTypeSource||'Not confirmed');result.classList.add('show');hint.textContent='Check completed.'}
+catch(error){hint.textContent=error.message||'Unable to complete the check.'}
+finally{submit.disabled=false;submit.textContent='CHECK NUMBER'}});
+</script>
+</body></html>
