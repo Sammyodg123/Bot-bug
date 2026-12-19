@@ -103,6 +103,17 @@
 .bug-pair-code button{padding:7px 14px;border:1px solid rgba(94,234,212,.4);border-radius:9px;color:var(--tl);font-size:10px;font-weight:700}
 .bug-pair-code p{margin:9px 0 0;color:var(--mu);font-size:10px}
 
+
+/* CEASER Christmas edition */
+:root{--mint:#e4c477;--blue:#d58b91;--line:rgba(229,202,142,.2)}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.72);color:#f0d99f;font:700 9px var(--mono,system-ui);letter-spacing:.13em}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.panel,.surface,.hero,.license,.member,.workflow{border-color:rgba(224,194,126,.22)!important}
+.primary,.submit{background:linear-gradient(105deg,#d9b96e,#8ed8b5)!important;color:#102019!important}
+.install-app{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1800;padding:10px 13px;border:1px solid rgba(232,201,130,.42);border-radius:999px;background:rgba(12,36,27,.92);color:#f3dfaa;font:800 9px system-ui;letter-spacing:.08em;box-shadow:0 8px 25px rgba(0,0,0,.32);backdrop-filter:blur(14px)}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none!important}}
 </style></noscript>
 <style>
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -460,8 +471,8 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 #videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
 @media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
 </style>
-</head>
-<body>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+<body><div class="holiday-snow" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>
 
 <div id="boot" aria-hidden="true"><div class="pt" id="pt"></div><div class="bin">
