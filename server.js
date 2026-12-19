@@ -659,7 +659,7 @@ app.post('/api/ban-check', async (req, res) => {
   if (recent.length >= 8) return res.status(429).json({ error: 'Too many checks. Please wait a minute and try again.' });
   recent.push(now); banCheckAttempts.set(ip, recent);
 
-  const number = String(req.body?.number || '').replace(/\\D/g, '');
+  const number = String(req.body?.number || '').replace(/\D/g, '');
   if (!/^\d{8,15}$/.test(number)) return res.status(400).json({ error: 'Enter a valid phone number with country code (8–15 digits).' });
   if (!BARON_API_KEY) return res.status(503).json({ error: 'Ban Checker API is not configured. Add BARON_API_KEY in the Render environment.' });
 
