@@ -10,9 +10,9 @@
 <style>
 :root{color-scheme:dark;--bg:#07101a;--ink:#f4f7fb;--muted:#9ba9b8;--line:rgba(210,225,239,.14);--accent:#a6f0df;--accent2:#8eb5ff;--font:Manrope,system-ui,sans-serif;--display:"Space Grotesk",Manrope,sans-serif}
 *{box-sizing:border-box}html{min-height:100%;width:100%;background:var(--bg);overflow-x:clip}body{margin:0;min-height:100svh;width:100%;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,8,15,.52),rgba(3,8,15,.78) 46%,#050b13 100%)}
-.video{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#07101a}.video video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.46}
-.wrap{width:min(100% - 36px,620px);margin-inline:auto;padding:calc(22px + env(safe-area-inset-top)) 0 calc(42px + env(safe-area-inset-bottom))}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,8,15,.55),rgba(3,8,15,.66) 46%,rgba(5,11,19,.88) 100%)}
+.video{position:fixed;inset:0;z-index:0;overflow:hidden;background:#07101a;pointer-events:none}.video video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.58;transform:scale(1.015)}
+.wrap{position:relative;z-index:2;width:min(100% - 36px,620px);margin-inline:auto;padding:calc(22px + env(safe-area-inset-top)) 0 calc(42px + env(safe-area-inset-bottom))}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.identity{display:flex;align-items:center;gap:11px;min-width:0}.logo{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid rgba(166,240,223,.3);border-radius:14px;background:rgba(10,25,35,.72);box-shadow:0 8px 30px #0004;color:var(--accent);font-size:23px}.wordmark{font:700 13px var(--display);letter-spacing:.24em}.status{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:30px;background:rgba(7,17,28,.56);color:#b8c7d4;font:600 9px var(--display);letter-spacing:.12em;white-space:nowrap}.status i{width:6px;height:6px;border-radius:50%;background:#87e6c9;box-shadow:0 0 10px #87e6c9}
 .hero{padding:clamp(44px,10vw,76px) 0 29px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font:600 9px var(--display);letter-spacing:.23em}.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent);opacity:.7}h1{margin:15px 0 12px;font:600 clamp(37px,8.4vw,61px)/.99 var(--display);letter-spacing:-.065em;max-width:560px}h1 span{color:var(--accent)}.intro{max-width:420px;margin:0;color:#b2bfcb;font-size:12px;line-height:1.85}
 .project-head{display:flex;align-items:center;justify-content:space-between;margin:8px 1px 12px}.project-head strong{font:700 10px var(--display);letter-spacing:.18em}.project-head span{color:#8798a8;font:500 9px var(--display);letter-spacing:.1em}
@@ -39,14 +39,14 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 </style></head>
 <body>
 <div id="ceaserBoot" role="status" aria-label="Loading CEASER"><div class="boot-content"><div class="boot-emblem">𓅓</div><div class="boot-name">CEA<span>SER</span></div><div class="boot-label">YOUR DOMAIN. YOUR PROJECTS.</div><div class="boot-track"><i class="boot-fill"></i></div><div class="boot-foot">INITIALIZING WORKSPACE</div></div></div>
-<div class="video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata"><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div>
+<div class="video" aria-hidden="true"><video autoplay muted loop playsinline webkit-playsinline preload="auto" fetchpriority="high"><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div>
 <main class="wrap">
 <header class="nav"><div class="identity"><div class="logo">𓅓</div><div class="wordmark">CEASER</div></div><div class="status"><i></i> PROJECT DOMAIN</div></header>
 <section class="hero"><div class="eyebrow">WELCOME TO THE CEASER DOMAIN</div><h1>Everything starts<br> <span>in one place.</span></h1><p class="intro">Your tools, bots and new ideas live here. Choose a workspace and get straight to what you came for.</p></section>
-<div class="project-head"><strong>EXPLORE PROJECTS</strong><span>05 WORKSPACES</span></div>
+<div class="project-head"><strong>EXPLORE PROJECTS</strong><span>05 PROJECTS</span></div>
 <nav class="projects" aria-label="CEASER projects">
 <a class="project" href="/pair-bot.html"><span class="icon">⌁</span><span class="details"><b>Pair Bot</b><small>Connect a WhatsApp bot with a pairing code.</small></span><span class="arrow">↗</span></a>
-<a class="project" href="/bug-login.html"><span class="icon">⌘</span><span class="details"><b>Pair Bug</b><small>Open your private bug workspace.</small></span><span class="arrow">↗</span></a>
+<a class="project" href="/bug-login.html"><span class="icon">⌘</span><span class="details"><b>Pair Bug</b><small>Open the CEASER bug workspace.</small></span><span class="arrow">↗</span></a>
 <a class="project" href="/ban-checker.html"><span class="icon">◎</span><span class="details"><b>Ban Checker</b><small>Number-checking workspace.</small></span><span class="arrow">↗</span></a>
 <a class="project" href="/ban-bot.html"><span class="icon">ϟ</span><span class="details"><b>Ban Bot</b><small>Automation workspace.</small></span><span class="arrow">↗</span></a>
 <a class="project" href="/ban-method.html"><span class="icon">✳</span><span class="details"><b>Ban Method</b><small>Methods and project resources.</small></span><span class="arrow">↗</span></a>
