@@ -527,6 +527,187 @@ app.post('/api/webpay/webhook', (req, res) => {
   alertOwner(record).catch(() => {});
   res.status(202).json({ ok: true, payment: record });
 });
+
+// ---- CEASER BAN CHECKER: server-side Baron API proxy -------------------
+const BARON_API_URL = String(process.env.BARON_API_URL || 'https://baron0.com/api/v2/check').trim();
+const BARON_API_KEY = String(process.env.BARON_API_KEY || process.env.BANCHECK_API_KEY || '').trim();
+const banCheckAttempts = new Map();
+
+function banPick(obj, aliases) {
+  const wanted = new Set(aliases.map(k => String(k).toLowerCase().replace(/[^a-z0-9]/g, '')));
+  const queue = [obj], seen = new Set();
+  while (queue.length) {
+    const cur = queue.shift();
+    if (!cur || typeof cur !== 'object' || seen.has(cur)) continue;
+    seen.add(cur);
+    for (const [key, value] of Object.entries(cur)) {
+      if (wanted.has(key.toLowerCase().replace(/[^a-z0-9]/g, '')) &&
+          value !== undefined && value !== null && value !== '' &&
+          (typeof value !== 'object')) return value;
+    }
+    for (const value of Object.values(cur)) {
+      if (value && typeof value === 'object') queue.push(value);
+    }
+  }
+  return undefined;
+}
+function banBool(value) {
+  if (value === true || value === 1) return true;
+  if (value === false || value === 0) return false;
+  if (typeof value === 'string') {
+    if (/^(true|yes|y|1)$/i.test(value.trim())) return true;
+    if (/^(false|no|n|0)$/i.test(value.trim())) return false;
+  }
+  return null;
+}
+function banDateMs(value) {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value === 'number' || /^\\d+(?:\\.\\d+)?$/.test(String(value))) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n <= 0) return null;
+    return n < 1e12 ? n * 1000 : n;
+  }
+  const parsed = Date.parse(String(value));
+  return Number.isFinite(parsed) ? parsed : null;
+}
+function banFormatDate(value) {
+  const ms = banDateMs(value);
+  return ms ? new Date(ms).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : null;
+}
+function banRemainingMs(value) {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value === 'number' || /^\\d+(?:\\.\\d+)?$/.test(String(value))) {
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 ? n * 1000 : null;
+  }
+  const s = String(value).toLowerCase();
+  let total = 0, found = false;
+  const re = /(\\d+(?:\\.\\d+)?)\\s*(days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\\b/g;
+  let match;
+  while ((match = re.exec(s))) {
+    found = true;
+    const unit = match[2];
+    const factor = /^d/.test(unit) ? 86400000 : /^(h|hr)/.test(unit) ? 3600000 : /^(m|min)/.test(unit) ? 60000 : 1000;
+    total += Number(match[1]) * factor;
+  }
+  return found && total > 0 ? total : null;
+}
+function normalizeBanResult(number, payload) {
+  const statusRaw = banPick(payload, ['status','ban_status','state','result']);
+  const status = String(statusRaw ?? '').toLowerCase();
+  const bannedRaw = banPick(payload, ['banned','is_banned','isbanned','isBan']);
+  const invalidRaw = banPick(payload, ['invalid','is_invalid','invalid_number']);
+  const permanentRaw = banPick(payload, ['permanent','is_permanent','permanently_banned']);
+  const temporaryRaw = banPick(payload, ['temporary','is_temporary','temp']);
+  const typeRaw = banPick(payload, ['ban_type','duration_type','ban_kind']);
+  const expiryRaw = banPick(payload, ['expires_at','expiry','expiration','unban_at','unban_time','ban_until','banned_until','ends_at','ban_end','ban_expires_at','expires']);
+  const remainingRaw = banPick(payload, ['remaining_seconds','remaining','time_left','ban_remaining']);
+  const invalid = banBool(invalidRaw) === true || /invalid|not[\\s_-]?valid|malformed/.test(status);
+  const statusSaysClean = /not[\\s_-]?banned|unbanned|clean|active|no[\\s_-]?ban|safe/.test(status);
+  const statusSaysBanned = /banned|blocked|restricted|suspended/.test(status) && !statusSaysClean;
+  const bannedFlag = banBool(bannedRaw);
+  const banned = invalid ? false : bannedFlag !== null ? bannedFlag : statusSaysBanned ? true : statusSaysClean ? false : null;
+
+  const expiryMs = banDateMs(expiryRaw);
+  const remainingMs = banRemainingMs(remainingRaw);
+  const typeText = String(typeRaw ?? '').toLowerCase();
+  const saysPermanent = banBool(permanentRaw) === true || /permanent|forever|lifetime|indefinite/.test(typeText) || /permanent|forever|lifetime|indefinite/.test(status);
+  const saysTemporary = banBool(temporaryRaw) === true || /temporary|timed|soft/.test(typeText) || /temporary|timed|soft/.test(status);
+  let kind = null;
+  if (banned === true) {
+    const hasFutureExpiry = expiryMs !== null && expiryMs > Date.now();
+    const hasPositiveRemaining = remainingMs !== null && remainingMs > 0;
+    if (saysPermanent && !saysTemporary && !hasFutureExpiry && !hasPositiveRemaining) kind = 'PERMANENT';
+    else if (saysTemporary && !saysPermanent) kind = 'TEMPORARY';
+    else if ((hasFutureExpiry || hasPositiveRemaining) && !saysPermanent) kind = 'TEMPORARY';
+  }
+  const conflicting = saysPermanent && (saysTemporary || (expiryMs !== null && expiryMs > Date.now()) || (remainingMs !== null && remainingMs > 0));
+  if (conflicting) kind = null;
+
+  const reason = banPick(payload, ['violation_reason','ban_reason','reason','message','detail']);
+  const category = banPick(payload, ['violation_category','category']);
+  const bannedAt = banPick(payload, ['ban_time','banned_at','ban_date','banned_on','ban_timestamp']);
+  const review = banPick(payload, ['review_status','appeal_status','review','under_review','in_review','review_requested']);
+  const timeLeftMs = kind === 'TEMPORARY'
+    ? (expiryMs !== null ? expiryMs - Date.now() : remainingMs)
+    : null;
+  const timeLeft = timeLeftMs === null ? null : timeLeftMs <= 0 ? 'Expired' : (() => {
+    const mins = Math.floor(timeLeftMs / 60000);
+    const days = Math.floor(mins / 1440), hours = Math.floor((mins % 1440) / 60), rest = mins % 60;
+    return [days ? days + 'd' : '', hours ? hours + 'h' : '', rest + 'm'].filter(Boolean).join(' ');
+  })();
+
+  return {
+    number, invalid, banned, known: banned !== null,
+    verdict: invalid ? 'INVALID' : banned === true ? 'DEFEATED' : banned === false ? 'SPARED' : 'UNKNOWN',
+    kind: kind || 'UNCONFIRMED',
+    banTypeSource: kind ? (saysPermanent || saysTemporary ? 'API classification' : 'Expiry/remaining time') : 'Insufficient or conflicting API evidence',
+    reason: reason === undefined ? null : String(reason).replace(/<[^>]*>/g, '').slice(0, 180),
+    category: category === undefined ? null : String(category).slice(0, 80),
+    bannedAt: banFormatDate(bannedAt),
+    expiresAt: kind === 'TEMPORARY' ? (banFormatDate(expiryRaw) || null) : null,
+    timeLeft,
+    review: review === undefined ? null : String(review).slice(0, 80),
+    checkedAt: new Date().toISOString()
+  };
+}
+
+app.post('/api/ban-check', async (req, res) => {
+  const now = Date.now();
+  const ip = String(req.ip || req.socket?.remoteAddress || 'unknown');
+  const recent = (banCheckAttempts.get(ip) || []).filter(t => now - t < 60_000);
+  if (recent.length >= 8) return res.status(429).json({ error: 'Too many checks. Please wait a minute and try again.' });
+  recent.push(now); banCheckAttempts.set(ip, recent);
+
+  const number = String(req.body?.number || '').replace(/\\D/g, '');
+  if (!/^\\d{8,15}$/.test(number)) return res.status(400).json({ error: 'Enter a valid phone number with country code (8–15 digits).' });
+  if (!BARON_API_KEY) return res.status(503).json({ error: 'Ban Checker API is not configured. Add BARON_API_KEY in the Render environment.' });
+
+  try {
+    const headers = {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      authorization: 'Bearer ' + BARON_API_KEY,
+      'x-api-key': BARON_API_KEY
+    };
+    const attempts = [
+      { method: 'POST', body: { number: '+' + number } },
+      { method: 'POST', body: { number, phone: number, phoneNumber: number } },
+      { method: 'GET', url: BARON_API_URL + (BARON_API_URL.includes('?') ? '&' : '?') + 'number=%2B' + number }
+    ];
+    let response = null, data = null, lastStatus = 0;
+    for (const attempt of attempts) {
+      const url = attempt.url || BARON_API_URL;
+      const upstream = await fetch(url, {
+        method: attempt.method, headers,
+        body: attempt.body ? JSON.stringify(attempt.body) : undefined,
+        signal: AbortSignal.timeout(20000)
+      });
+      lastStatus = upstream.status;
+      const raw = await upstream.text();
+      try { data = JSON.parse(raw); } catch { data = null; }
+      if (upstream.ok && data && typeof data === 'object') { response = upstream; break; }
+      if (upstream.status === 401 || upstream.status === 403) {
+        return res.status(502).json({ error: 'Baron rejected the API key. Check BARON_API_KEY in Render.' });
+      }
+      if (upstream.status === 429) return res.status(503).json({ error: 'The Ban Checker API rate limit has been reached. Try again shortly.' });
+      if (![404,405,400,415,422].includes(upstream.status)) break;
+    }
+    if (!response || !data) {
+      console.error('[ban-check] Baron API request failed with HTTP', lastStatus);
+      return res.status(502).json({ error: lastStatus === 404 ? 'Ban Checker endpoint not found. Check BARON_API_URL in Render.' : 'The Ban Checker API did not return a valid result.' });
+    }
+    const result = normalizeBanResult(number, data);
+    if (!result.known && !result.invalid) {
+      return res.status(502).json({ error: 'The API response did not contain a recognizable ban status. Check the configured Baron endpoint and response format.' });
+    }
+    return res.json({ ok: true, result });
+  } catch (error) {
+    console.error('[ban-check] Request failed:', String(error?.message || error).slice(0, 180));
+    return res.status(502).json({ error: 'Could not reach the Ban Checker API. Try again shortly.' });
+  }
+});
+
 app.get('/api/config', (_req, res) => res.json({ telegramBot: TELEGRAM_BOT_USERNAME, devHandle: DEV_TELEGRAM_USERNAME }));
 
 const PORT = process.env.PORT || 3000;
