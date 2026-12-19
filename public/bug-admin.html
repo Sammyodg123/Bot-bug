@@ -31,11 +31,30 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 #videoSoundToggle[aria-pressed="true"]{border-color:rgba(94,234,212,.72);color:#9ff8e8;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 25px rgba(94,234,212,.28)}
 #videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
 @media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
-</style></head><body>
+
+/* CEASER Christmas edition */
+:root{--mint:#e4c477;--blue:#d58b91;--line:rgba(229,202,142,.2)}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.72);color:#f0d99f;font:700 9px var(--mono,system-ui);letter-spacing:.13em}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.panel,.surface,.hero,.license,.member,.workflow{border-color:rgba(224,194,126,.22)!important}
+.primary,.submit{background:linear-gradient(105deg,#d9b96e,#8ed8b5)!important;color:#102019!important}
+.install-app{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1800;padding:10px 13px;border:1px solid rgba(232,201,130,.42);border-radius:999px;background:rgba(12,36,27,.92);color:#f3dfaa;font:800 9px system-ui;letter-spacing:.08em;box-shadow:0 8px 25px rgba(0,0,0,.32);backdrop-filter:blur(14px)}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none!important}}
+</style><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><div class="holiday-snow" aria-hidden="true"></div>
 <div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="shade"></div>
-<main class="wrap">
+<main class="wrap"><div class="holiday-topper">CEASER · SEASON’S GREETINGS 𓅓</div>
 <header><div class="brand">CEASER <span>·</span> ADMIN CONSOLE</div><button class="logout" id="logout">Sign out ↗</button></header>
 <section class="hero"><div class="kicker">PRIVATE CONTROL CENTER</div><h1>Welcome, Admin.</h1><div class="muted">Manage Pair Bug members, access keys and linked WhatsApp sessions from one place.</div><div class="stats"><div class="stat"><small>MEMBERS</small><b id="memberCount">—</b></div><div class="stat"><small>SESSIONS</small><b id="sessionCount">—</b></div><div class="stat"><small>HOST STATUS</small><b id="hostStatus" style="font-size:12px">—</b></div></div></section>
+
+<section class="panel" id="openAccessPanel">
+ <div class="panelhead"><h2>Temporary site access</h2><span class="tag" id="accessState">CHECKING</span></div>
+ <div class="muted">When opened, new visitors can create a temporary Pair Bug login using any valid username and password. Closing access revokes every account created during this window and queues deletion of their linked sessions.</div>
+ <div class="grid2" style="margin-top:10px"><div class="field"><label for="accessAmount">OPEN FOR</label><input id="accessAmount" type="number" min="1" max="30" value="1"></div><div class="field"><label for="accessUnit">PERIOD</label><select id="accessUnit"><option value="hours">Hours</option><option value="days" selected>Days</option><option value="weeks">Weeks</option><option value="months">Months</option></select></div></div>
+ <div class="actions"><button class="primary" id="openAccessBtn">Open site access</button><button class="danger" id="closeAccessBtn">Close access now</button></div>
+ <div class="toast" id="accessMessage" aria-live="polite"></div>
+</section>
 <section class="panel"><div class="panelhead"><h2>Member accounts</h2><button class="primary" id="newUser">＋ New user</button></div><div class="muted" style="margin-bottom:12px">See every username, remaining access time and linked session. Expired access is automatically revoked.</div><div id="users" class="userlist"><div class="empty">Loading members…</div></div></section>
 <section class="panel"><div class="panelhead"><h2>Access keys</h2><button class="secondary" id="refresh">Refresh ↻</button></div><div id="licenses" class="licenselist"><div class="empty">Loading access keys…</div></div></section>
 <section id="createFlow" class="modal" hidden>
@@ -65,7 +84,28 @@ $('generatePassword').onclick=async()=>{$('generatePassword').disabled=true;try{
 $('copyPassword').onclick=async()=>{try{await navigator.clipboard.writeText($('generatedPassword').textContent);$('copyPassword').textContent='Copied ✓'}catch(e){$('createToast').textContent='Select and copy the password manually.'}};
 $('finishCreate').onclick=()=>{$('createFlow').hidden=true;$('stepKicker').textContent='NEW MEMBER · STEP 1';$('stepTitle').textContent='Choose access duration';$('stepDesc').textContent='Set how long the generated access password will remain valid.';$('copyPassword').textContent='Copy password';$('generatePassword').textContent='Generate password'};
 $('refresh').onclick=load;$('logout').onclick=()=>{sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');sessionStorage.removeItem('ceaser_bug_admin');location.replace('/bug-login.html')};
-load();setInterval(()=>{document.querySelectorAll('.tag').forEach(el=>{if(el.textContent.includes('remaining')){}});load()},30000);
+
+async function loadAccess(){
+ try{const a=await api('/api/admin/bug-access');$('accessState').textContent=a.enabled?'OPEN':'CLOSED';$('accessState').style.color=a.enabled?'#aaf5e7':'#ffabb8';$('accessMessage').textContent=a.enabled?'Open until '+fmtDate(a.expiresAt):'Closed. Temporary open-access accounts are not accepted.'}
+ catch(e){$('accessMessage').textContent=e.message}
+}
+$('openAccessBtn').onclick=async()=>{
+ const amount=Number($('accessAmount').value),unit=$('accessUnit').value;
+ if(!Number.isInteger(amount)||amount<1||amount>30){$('accessMessage').textContent='Choose between 1 and 30.';return}
+ $('openAccessBtn').disabled=true;
+ try{const a=await api('/api/admin/bug-access',{method:'POST',body:JSON.stringify({action:'open',amount,unit})});$('accessMessage').textContent='Site access opened until '+fmtDate(a.expiresAt);await loadAccess()}
+ catch(e){$('accessMessage').textContent=e.message}
+ finally{$('openAccessBtn').disabled=false}
+};
+$('closeAccessBtn').onclick=async()=>{
+ if(!confirm('Close temporary access and revoke all accounts created during the open window?'))return;
+ $('closeAccessBtn').disabled=true;
+ try{await api('/api/admin/bug-access',{method:'POST',body:JSON.stringify({action:'close'})});$('accessMessage').textContent='Access closed. Temporary accounts revoked.';await load();await loadAccess()}
+ catch(e){$('accessMessage').textContent=e.message}
+ finally{$('closeAccessBtn').disabled=false}
+};
+
+loadAccess();load();setInterval(()=>{document.querySelectorAll('.tag').forEach(el=>{if(el.textContent.includes('remaining')){}});load()},30000);
 </script><button id="videoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><span>SOUND OFF</span></button><script>
 (()=>{const video=document.querySelector('.photo-video, .video-bg video');const button=document.getElementById('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span');const icon=button.querySelector('svg');const off='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>';const on='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 5a10 10 0 0 1 0 14"/>';video.muted=true;video.defaultMuted=true;video.volume=.85;button.addEventListener('click',()=>{const enable=video.muted;video.muted=!enable;if(enable){const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{video.muted=true;label.textContent='TAP TO PLAY';button.setAttribute('aria-label','Tap to play video sound');button.setAttribute('aria-pressed','false');icon.innerHTML=off})}label.textContent=enable?'SOUND ON':'SOUND OFF';button.setAttribute('aria-label',enable?'Mute video sound':'Turn video sound on');button.setAttribute('aria-pressed',enable?'true':'false');icon.innerHTML=enable?on:off});})();
 </script></body></html>
