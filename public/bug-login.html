@@ -38,6 +38,17 @@ input::placeholder{color:#6e8296}
 .foot a{color:#b8d4e7;text-decoration:none}
 .back{display:inline-flex;align-items:center;gap:8px;margin:17px 4px 0;color:#a9c3d6;text-decoration:none;font-size:12px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* CEASER Christmas edition */
+:root{--mint:#e4c477;--blue:#d58b91;--line:rgba(229,202,142,.2)}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.72);color:#f0d99f;font:700 9px var(--mono,system-ui);letter-spacing:.13em}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.panel,.surface,.hero,.license,.member,.workflow{border-color:rgba(224,194,126,.22)!important}
+.primary,.submit{background:linear-gradient(105deg,#d9b96e,#8ed8b5)!important;color:#102019!important}
+.install-app{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1800;padding:10px 13px;border:1px solid rgba(232,201,130,.42);border-radius:999px;background:rgba(12,36,27,.92);color:#f3dfaa;font:800 9px system-ui;letter-spacing:.08em;box-shadow:0 8px 25px rgba(0,0,0,.32);backdrop-filter:blur(14px)}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none!important}}
 </style>
 <style id="ceaser-login-final">
 .panel{padding:clamp(30px,7vw,44px);border-radius:30px;border-color:rgba(172,226,239,.3);background:linear-gradient(145deg,rgba(11,28,47,.58),rgba(4,14,26,.44));box-shadow:0 34px 95px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12),0 0 55px rgba(72,203,196,.08);backdrop-filter:blur(27px) saturate(150%);-webkit-backdrop-filter:blur(27px) saturate(150%)}
@@ -67,10 +78,10 @@ input::placeholder{color:#6e8296}
 #videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
 @media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
 </style>
-</head><body><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div>
-<main class="shell"><div class="top"><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="online"><i></i> PRIVATE ACCESS</div></div>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><div class="holiday-snow" aria-hidden="true"></div><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div>
+<main class="shell"><div class="holiday-topper">CEASER · SEASON’S GREETINGS 𓅓</div><div class="top"><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="online"><i></i> PRIVATE ACCESS</div></div>
 <section class="panel">
-<div class="kicker">SECURE SIGN IN</div><h1>Welcome back.</h1><p class="sub">Log in to open your Pair Bug workspace and manage your linked WhatsApp session.</p>
+<div class="kicker">SECURE SIGN IN</div><h1>Welcome back.</h1><p class="sub">Log in to open your Pair Bug workspace and manage your linked WhatsApp session.</p><div id="openAccessNotice" class="contact-strip" hidden><div class="contact-copy"><b>Temporary access is OPEN</b><span>Choose a username and a password to create your temporary login. It expires when the admin closes access or the timer ends.</span></div></div>
 <form id="login" autocomplete="on">
 <label for="username">USERNAME</label><div class="input"><span class="symbol">@</span><input id="username" name="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Your username" required></div>
 <label for="password">PASSWORD</label><div class="input"><span class="symbol">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button class="reveal" type="button" id="reveal">SHOW</button></div>
@@ -92,7 +103,7 @@ input::placeholder{color:#6e8296}
   </div>
 </div><a class="back" href="/">← Back to pairing</a></main>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);fetch('/api/bug/access-status',{cache:'no-store'}).then(r=>r.json()).then(s=>{if(s.enabled){$('openAccessNotice').hidden=false;$('password').autocomplete='new-password'}}).catch(()=>{});
 $('reveal').onclick=()=>{const p=$('password'),show=p.type==='password';p.type=show?'text':'password';$('reveal').textContent=show?'HIDE':'SHOW'};
 $('login').addEventListener('submit',async e=>{e.preventDefault();const btn=$('submit'),err=$('error');err.textContent='';btn.disabled=true;btn.querySelector('span').textContent='Verifying access…';
 try{const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),pin:$('password').value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Unable to sign in.');sessionStorage.setItem('ceaser_bug_token',d.token);sessionStorage.setItem('ceaser_bug_user',d.username);sessionStorage.setItem('ceaser_bug_admin',d.admin?'1':'0');location.replace(d.admin?'/bug-admin.html':'/bug-home.html')}
