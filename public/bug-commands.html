@@ -115,10 +115,35 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
 @keyframes chipDot{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes chipIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 
-</style></head><body>
+
+/* CEASER Christmas edition — restrained evergreen, cranberry and warm gold */
+:root{--accent:#e7c77c;--cyan:#83e2c1;--line:rgba(232,211,161,.2)}
+body{background:#07130f}
+.shade{background:linear-gradient(180deg,rgba(3,15,11,.42),rgba(5,10,18,.68)),radial-gradient(ellipse at 80% 8%,rgba(174,42,59,.18),transparent 45%)}
+.surface,.workflow{border-color:rgba(224,194,126,.24)}
+.kicker{color:#e8c982}.count{border-color:rgba(224,194,126,.3);background:rgba(224,194,126,.08);color:#f2dda8}
+.cmd-index{border-color:rgba(224,194,126,.3);background:rgba(224,194,126,.09);color:#f2dda8}
+.execute,.result-close{background:linear-gradient(105deg,#d9b96e,#8ed8b5);color:#102019}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.7);color:#f0d99f;font:700 9px var(--mono);letter-spacing:.13em;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.28;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+.wrap{z-index:3}
+#channelPromo{position:fixed;left:14px;bottom:76px;z-index:1500;width:min(330px,calc(100vw - 28px));display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid rgba(224,194,126,.32);border-radius:17px;background:linear-gradient(135deg,rgba(13,37,28,.96),rgba(26,23,30,.96));box-shadow:0 18px 55px rgba(0,0,0,.48),0 0 25px rgba(224,194,126,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:promoIn .55s cubic-bezier(.2,.8,.2,1) both}
+#channelPromo[hidden]{display:none!important}
+#channelPromo .promo-avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid rgba(232,201,130,.5);border-radius:50%;background:linear-gradient(145deg,#214b39,#6e2837);color:#f5dfaa;font-size:19px;font-weight:900}
+#channelPromo .promo-copy{min-width:0;display:grid;gap:3px;flex:1}
+#channelPromo .promo-copy b{font-size:10px;color:#f7e6bf}
+#channelPromo .promo-copy span{font-size:9px;color:#bdcbbb;line-height:1.35}
+#channelPromo .promo-link{padding:8px 10px;border-radius:10px;background:linear-gradient(110deg,#d8b66c,#a6d8b9);color:#13251b;font-size:9px;font-weight:900;white-space:nowrap}
+#channelPromo .promo-dismiss{align-self:flex-start;padding:2px 4px;border:0;background:transparent;color:#c7cbbb;font-size:17px;line-height:1}
+@keyframes promoIn{from{opacity:0;transform:translate(-18px,12px)}to{opacity:1;transform:none}}
+@media(max-width:480px){#channelPromo{left:10px;bottom:70px;width:min(330px,calc(100vw - 20px))}}
+@media(prefers-reduced-motion:reduce){.holiday-snow,#channelPromo{animation:none!important}}
+</style><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
 <div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261209-WA0338.mp4" type="video/mp4"></video></div><div class="shade"></div>
-<main class="wrap">
-<header><div class="brand">CEASER <span>·</span> COMMAND HUB</div><a href="/bug-home.html">← Dashboard</a></header>
+<div class="holiday-snow" aria-hidden="true"></div><main class="wrap">
+<div class="holiday-topper">CEASER · SEASON’S GREETINGS 𓅓</div><header><div class="brand">CEASER <span>·</span> COMMAND HUB</div><a href="/bug-home.html">← Dashboard</a></header>
 <section class="surface">
 <div class="hero-row"><div><div class="kicker">PAIR BUG · CONTROL INTERFACE</div><h1>Command library</h1><p>A cleaner workspace for your Pair Bug tools. Choose a command to open its control panel.</p></div><div class="count">08 TOOLS</div></div>
 <div class="section"><div class="section-head"><b>DEVICE TOOLS</b><span>BLANK · CRASH · INVIS · DELAY</span></div><div class="cards">
@@ -171,14 +196,22 @@ header{display:flex;align-items:center;justify-content:space-between;margin:3px 
  </section>
 </div>
 
+<aside id="channelPromo" aria-label="CEASER WhatsApp channel promotion" hidden>
+ <div class="promo-avatar" aria-hidden="true">𓅓</div>
+ <div class="promo-copy"><b>𝕮𝖊𝖆𝖘𝖊𝖗 · WhatsApp Channel</b><span>Updates, releases and new tools.</span></div>
+ <a class="promo-link" href="https://whatsapp.com/channel/0029VbDJkwbB4hdbezuO9s2X" target="_blank" rel="noopener">VIEW CHANNEL ↗</a>
+ <button class="promo-dismiss" id="dismissChannelPromo" type="button" aria-label="Dismiss channel promotion">×</button>
+</aside>
 <button id="videoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><span>SOUND OFF</span></button><script>
-const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
+const $=id=>document.getElementById(id);
+(()=>{const ad=$('channelPromo');if(!ad)return;if(sessionStorage.getItem('ceaser_channel_ad_dismissed')!=='1')ad.hidden=false;$('dismissChannelPromo').onclick=()=>{ad.hidden=true;sessionStorage.setItem('ceaser_channel_ad_dismissed','1')}})();
+const token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
 if(!token||!username)location.replace('/bug-login.html');
 const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
 let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='',cooldownTimer=null,cooldownUntil=0;
 let progressTimer=null,progressValue=0,startedAt=0,lastPayload=null;
 function startCooldown(){
- cooldownUntil=Date.now()+30000;
+ cooldownUntil=Date.now()+10000;
  document.querySelectorAll('.execute').forEach(button=>{button.disabled=true;});
  updateCooldown();
  clearInterval(cooldownTimer);
@@ -413,4 +446,4 @@ $('banExecute').onclick=()=>{
 };
 (()=>{const video=document.querySelector('.video-bg video'),button=$('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span');video.muted=true;button.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted)video.play().catch(()=>{});label.textContent=video.muted?'SOUND OFF':'SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));button.setAttribute('aria-label',video.muted?'Turn video sound on':'Mute video sound')})})();
 </script>
-</body></html>
+<button class="install-app" id="installAppButton" type="button">INSTALL APP ↓</button><script>let ceaserInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ceaserInstallPrompt=e});document.getElementById("installAppButton")?.addEventListener("click",async()=>{if(ceaserInstallPrompt){ceaserInstallPrompt.prompt();await ceaserInstallPrompt.userChoice;ceaserInstallPrompt=null}else alert("To install CEASER: open this site in Chrome, tap the menu ⋮, then choose Install app or Add to Home screen.")});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script></body></html>
