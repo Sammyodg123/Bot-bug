@@ -6,14 +6,19 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07130f",
-  "theme_color": "#123326",
+  "background_color": "#070b10",
+  "theme_color": "#070b10",
   "icons": [
     {
       "src": "/icons/ceaser-app.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
+  ],
+  "id": "/",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
   ]
 }
