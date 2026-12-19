@@ -1,0 +1,19 @@
+{
+  "name": "CEASER Pair Bug",
+  "short_name": "CEASER",
+  "description": "CEASER Pair Bug command and session dashboard.",
+  "start_url": "/bug-home.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07130f",
+  "theme_color": "#123326",
+  "icons": [
+    {
+      "src": "/icons/ceaser-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
