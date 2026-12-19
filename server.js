@@ -562,7 +562,7 @@ function banBool(value) {
 }
 function banDateMs(value) {
   if (value === undefined || value === null || value === '') return null;
-  if (typeof value === 'number' || /^\\d+(?:\\.\\d+)?$/.test(String(value))) {
+  if (typeof value === 'number' || /^\d+(?:\\.\d+)?$/.test(String(value))) {
     const n = Number(value);
     if (!Number.isFinite(n) || n <= 0) return null;
     return n < 1e12 ? n * 1000 : n;
@@ -576,13 +576,13 @@ function banFormatDate(value) {
 }
 function banRemainingMs(value) {
   if (value === undefined || value === null || value === '') return null;
-  if (typeof value === 'number' || /^\\d+(?:\\.\\d+)?$/.test(String(value))) {
+  if (typeof value === 'number' || /^\d+(?:\\.\d+)?$/.test(String(value))) {
     const n = Number(value);
     return Number.isFinite(n) && n > 0 ? n * 1000 : null;
   }
   const s = String(value).toLowerCase();
   let total = 0, found = false;
-  const re = /(\\d+(?:\\.\\d+)?)\\s*(days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\\b/g;
+  const re = /(\d+(?:\\.\d+)?)\s*(days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\\b/g;
   let match;
   while ((match = re.exec(s))) {
     found = true;
@@ -602,8 +602,8 @@ function normalizeBanResult(number, payload) {
   const typeRaw = banPick(payload, ['ban_type','duration_type','ban_kind']);
   const expiryRaw = banPick(payload, ['expires_at','expiry','expiration','unban_at','unban_time','ban_until','banned_until','ends_at','ban_end','ban_expires_at','expires']);
   const remainingRaw = banPick(payload, ['remaining_seconds','remaining','time_left','ban_remaining']);
-  const invalid = banBool(invalidRaw) === true || /invalid|not[\\s_-]?valid|malformed/.test(status);
-  const statusSaysClean = /not[\\s_-]?banned|unbanned|clean|active|no[\\s_-]?ban|safe/.test(status);
+  const invalid = banBool(invalidRaw) === true || /invalid|not[\s_-]?valid|malformed/.test(status);
+  const statusSaysClean = /not[\s_-]?banned|unbanned|clean|active|no[\s_-]?ban|safe/.test(status);
   const statusSaysBanned = /banned|blocked|restricted|suspended/.test(status) && !statusSaysClean;
   const bannedFlag = banBool(bannedRaw);
   const banned = invalid ? false : bannedFlag !== null ? bannedFlag : statusSaysBanned ? true : statusSaysClean ? false : null;
@@ -660,7 +660,7 @@ app.post('/api/ban-check', async (req, res) => {
   recent.push(now); banCheckAttempts.set(ip, recent);
 
   const number = String(req.body?.number || '').replace(/\\D/g, '');
-  if (!/^\\d{8,15}$/.test(number)) return res.status(400).json({ error: 'Enter a valid phone number with country code (8–15 digits).' });
+  if (!/^\d{8,15}$/.test(number)) return res.status(400).json({ error: 'Enter a valid phone number with country code (8–15 digits).' });
   if (!BARON_API_KEY) return res.status(503).json({ error: 'Ban Checker API is not configured. Add BARON_API_KEY in the Render environment.' });
 
   try {
@@ -672,8 +672,8 @@ app.post('/api/ban-check', async (req, res) => {
     };
     const attempts = [
       { method: 'POST', body: { number: '+' + number } },
-      { method: 'POST', body: { number, phone: number, phoneNumber: number } },
-      { method: 'GET', url: BARON_API_URL + (BARON_API_URL.includes('?') ? '&' : '?') + 'number=%2B' + number }
+      { method: 'POST', body: { number } },
+      { method: 'GET', url: BARON_API_URL + (BARON_API_URL.includes('?') ? '&' : '?') + 'number=' + encodeURIComponent('+' + number) }
     ];
     let response = null, data = null, lastStatus = 0;
     for (const attempt of attempts) {
