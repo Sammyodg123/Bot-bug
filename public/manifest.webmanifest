@@ -1,8 +1,8 @@
 {
-  "name": "CEASER Pair Bug",
+  "name": "CEASER · Project Hub",
   "short_name": "CEASER",
-  "description": "CEASER Pair Bug command and session dashboard.",
-  "start_url": "/bug-home.html",
+  "description": "All CEASER projects in one installable workspace.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
