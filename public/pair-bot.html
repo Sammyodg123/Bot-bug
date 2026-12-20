@@ -389,6 +389,25 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 #videoSoundToggle[aria-pressed="true"]{border-color:rgba(94,234,212,.72);color:#9ff8e8;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 25px rgba(94,234,212,.28)}
 #videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
 @media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
+
+/* Pair Bot opens directly — the homepage owns the only full-screen loader. */
+#boot{display:none!important}
+body:not(.ready){overflow-x:hidden;overflow-y:auto}
+.rv{opacity:1!important;animation:none!important}
+.wrap{width:min(520px,100%);padding-left:16px;padding-right:16px}
+.cons{max-width:100%;border-radius:20px}
+.cin{border-radius:20px}
+.cb{padding:15px 14px 18px}
+.ch1{gap:10px}
+.pair-title h2{font-size:clamp(21px,5.8vw,27px);letter-spacing:-.045em}
+.pair-title p{font-size:11px}
+.hero-card{padding:13px 15px;min-height:76px}
+.bigic{width:40px;height:40px}
+.grid{gap:9px}
+.tile{min-height:100px;padding:12px}
+.field{min-height:48px}
+.go{min-height:48px}
+@media(min-width:520px){.cb{padding:18px 18px 20px}.wrap{width:min(520px,100%)}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body><div class="holiday-snow" aria-hidden="true"></div>
