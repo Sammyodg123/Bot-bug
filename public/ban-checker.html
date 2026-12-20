@@ -105,9 +105,9 @@ input:focus{border-color:#25d36677;box-shadow:0 0 0 3px #25d36622}
 <div class="popup-handle"></div>
 <div class="popup-head"><div class="popup-title" id="popupTitle">🚫 CEASER CHECKER</div><button class="popup-close" id="popupClose" aria-label="Close">×</button></div>
 <div class="verdict-band" id="verdictBand"><span class="vi" id="verdictIcon">◉</span><span><span class="vt" id="verdictText">—</span><span class="vs" id="verdictSub">Scan complete</span></span></div>
-<div class="section-title">Information</div>
+<div class="section-title">📋 SCAN SUMMARY</div>
 <div class="rows" id="infoRows"></div>
-<div class="section-title" id="banSectionTitle" style="display:none">Ban information</div>
+<div class="section-title" id="banSectionTitle" style="display:none">⚖️ BAN DETAILS</div>
 <div class="rows" id="banRows" style="display:none"></div>
 <p class="popup-foot">🙏 Thanks for using CEASER.</p>
 </div>
@@ -144,7 +144,7 @@ const isClean=r.banned===false;
 
 verdictBand.className='verdict-band '+(isInvalid?'unknown':isBanned?'banned':isClean?'clean':'unknown');
 verdictIcon.textContent=isInvalid?'⚠️':isBanned?'🚫':isClean?'✅':'❔';
-verdictText.textContent=isInvalid?'INVALID NUMBER':isBanned?'BANNED':isClean?'NOT BANNED':'STATUS UNKNOWN';
+verdictText.textContent=isInvalid?'⚠ INVALID NUMBER':isBanned?(r.kind==='PERMANENT'?'⛔ PERMANENTLY BANNED':r.kind==='TEMPORARY'?'⛔ TEMPORARILY BANNED':'⛔ BANNED'):isClean?'✅ NOT BANNED':'❔ STATUS UNKNOWN';
 verdictSub.textContent=isInvalid?'Could not be verified':isBanned?'This number is currently restricted':isClean?'No restriction found':'Insufficient evidence from source';
 
 infoRows.replaceChildren();
@@ -152,16 +152,18 @@ addRow(infoRows,'Number','+'+(r.number||digits));
 if(country)addRow(infoRows,'Country',country.label);
 if(country)addRow(infoRows,'Country code','+'+country.code);
 addRow(infoRows,'Status',isInvalid?'Invalid':isBanned?'Banned':isClean?'Clean':'Unknown');
-addRow(infoRows,'Checked',new Date(r.checkedAt||Date.now()).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'/'));
+addRow(infoRows,'Scanned',new Date(r.checkedAt||Date.now()).toISOString().replace('T',' ').slice(0,16)+' UTC');
 
 if(isBanned){
 banSectionTitle.style.display='';banRows.style.display='';banRows.replaceChildren();
-addRow(banRows,'Ban type',r.kind==='PERMANENT'?'Permanent':r.kind==='TEMPORARY'?'Temporary':'Unconfirmed');
-addRow(banRows,'Category',r.category||'Not provided');
+addRow(banRows,'Ban type',r.kind==='PERMANENT'?'🔒 Permanent':r.kind==='TEMPORARY'?'⏳ Temporary':'Unconfirmed');
+addRow(banRows,'Violation','—');
+addRow(banRows,'Category',r.category||'Account');
 addRow(banRows,'Reason',r.reason||'Not provided');
-addRow(banRows,'Can appeal',r.review?r.review:'Not provided');
-addRow(banRows,'Ban date',r.bannedAt||'Not provided');
-addRow(banRows,'Expiry date',r.expiresAt||(r.kind==='PERMANENT'?'N/A':r.timeLeft||'Not provided'));
+addRow(banRows,'Review',r.review===true?'✅ Available':r.review===false?'Unavailable':r.review||'Not confirmed');
+addRow(banRows,'Banned on',r.bannedAt||'—');
+addRow(banRows,'Ban ends',r.kind==='PERMANENT'?'Never':r.expiresAt||'Not provided');
+addRow(banRows,'Time left',r.kind==='PERMANENT'?'♾ Never':r.timeLeft||'Not provided');
 }else{
 banSectionTitle.style.display='none';banRows.style.display='none';
 }
