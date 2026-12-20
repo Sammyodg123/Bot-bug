@@ -16,19 +16,30 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });
-// Home page: inject the site's real address into the link-preview (thumbnail) tags.
+// Every page: inject the site's real address into its link-preview (thumbnail) tags.
 // og:image must be an absolute URL, so it is filled in per request. Set PUBLIC_URL to force a domain.
-const INDEX_FILE = path.join(__dirname, 'public', 'index.html');
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const INDEX_FILE = path.join(PUBLIC_DIR, 'index.html');
 const PUBLIC_URL = String(process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, '');
-function sendIndex(req, res, next) {
-  let html;
-  try { html = fs.readFileSync(INDEX_FILE, 'utf8'); } catch (_) { return next(); }
+function originFor(req) {
   const host = String(req.get('host') || '');
-  const origin = PUBLIC_URL || (/^[a-z0-9.\-:]+$/i.test(host) ? req.protocol + '://' + host : '');
-  res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }).send(html.split('__ORIGIN__').join(origin));
+  return PUBLIC_URL || (/^[a-z0-9.\-:]+$/i.test(host) ? req.protocol + '://' + host : '');
 }
-app.get(['/', '/index.html'], sendIndex);
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: '1h', index: false }));
+function sendHtmlFile(filePath, req, res, next) {
+  let html;
+  try { html = fs.readFileSync(filePath, 'utf8'); } catch (_) { return next(); }
+  res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }).send(html.split('__ORIGIN__').join(originFor(req)));
+}
+app.get(['/', '/index.html'], (req, res, next) => sendHtmlFile(INDEX_FILE, req, res, next));
+// Any other top-level .html page in /public gets the same __ORIGIN__ substitution,
+// so every page's thumbnail (og:image) resolves to a real, absolute URL.
+app.get(/^\/([a-zA-Z0-9\-_]+)\.html$/, (req, res, next) => {
+  const name = req.params[0] + '.html';
+  const filePath = path.join(PUBLIC_DIR, name);
+  if (!filePath.startsWith(PUBLIC_DIR)) return next();
+  sendHtmlFile(filePath, req, res, next);
+});
+app.use(express.static(PUBLIC_DIR, { extensions: ['html'], maxAge: '1h', index: false }));
 
 // ---- secrets: bot and bug are fully separate ----
 const POLL_SECRET = process.env.WEBPAIR_SECRET || 'change-me';          // bot host -> relay

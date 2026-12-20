@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050d0b">
-<title>CEASER · WhatsApp Ban Check</title>
+<title>CEASER · WhatsApp Ban Check</title><link rel="canonical" href="__ORIGIN__/ban-checker.html"><link rel="icon" href="/logo.jpg"><link rel="apple-touch-icon" href="/logo.jpg"><meta property="og:type" content="website"><meta property="og:site_name" content="CEASER"><meta property="og:title" content="CEASER · WhatsApp Ban Check"><meta property="og:description" content="Live WhatsApp number ban lookup — instant, clean results."><meta property="og:url" content="__ORIGIN__/ban-checker.html"><meta property="og:image" content="__ORIGIN__/og.jpg"><meta property="og:image:secure_url" content="__ORIGIN__/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CEASER logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CEASER · WhatsApp Ban Check"><meta name="twitter:description" content="Live WhatsApp number ban lookup — instant, clean results."><meta name="twitter:image" content="__ORIGIN__/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -9,8 +9,11 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100svh;background:#050d0b;color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:clip;position:relative}
 
+.video-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#050d0b}.video-bg video{width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.4;transform:scale(1.02)}
+.video-shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,13,10,.62),rgba(4,13,10,.78) 55%,rgba(3,10,8,.92))}
+
 /* animated scan backdrop */
-.scan-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#123b2c,#071712 52%,#040a08)}
+.scan-bg{position:fixed;inset:0;z-index:0;overflow:hidden}
 .scan-bg .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;mix-blend-mode:screen;animation:orbit 20s ease-in-out infinite}
 .scan-bg .orb.o1{width:260px;height:260px;left:-70px;top:10%;background:radial-gradient(circle,#25d366,transparent 70%)}
 .scan-bg .orb.o2{width:220px;height:220px;right:-60px;top:46%;background:radial-gradient(circle,#7caaff,transparent 70%);animation-delay:-7s;animation-duration:26s}
@@ -25,7 +28,7 @@ body{margin:0;min-height:100svh;background:#050d0b;color:var(--text);font-family
 .brand{font:700 13px "Space Grotesk";letter-spacing:.22em;color:#e6fff0;display:flex;align-items:center;gap:7px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:30px;color:#cfe8dd;text-decoration:none;font:600 11px "DM Sans";background:rgba(255,255,255,.04)}
 
-.card{position:relative;padding:clamp(22px,6.5vw,30px);border:1px solid rgba(122,245,207,.18);border-radius:26px;background:linear-gradient(165deg,rgba(14,32,26,.82),rgba(6,15,12,.92));box-shadow:0 30px 90px #000a,inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(18px)}
+.card{position:relative;padding:clamp(22px,6.5vw,30px);border:1px solid rgba(122,245,207,.2);border-radius:26px;background:linear-gradient(165deg,rgba(14,32,26,.58),rgba(6,15,12,.66));box-shadow:0 30px 90px #000a,inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
 .scan-ring{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,rgba(37,211,102,.16),rgba(122,170,255,.06));border:1px solid rgba(122,245,207,.35)}
 .scan-ring:before{content:"";position:absolute;inset:-5px;border-radius:22px;border:1px solid rgba(122,245,207,.25);animation:pulse-ring 2.4s ease-out infinite}
 @keyframes pulse-ring{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
@@ -52,7 +55,7 @@ input:focus{border-color:#25d36677;box-shadow:0 0 0 3px #25d36622}
 .overlay{position:fixed;inset:0;z-index:999;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,8,6,.74);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .overlay.show{opacity:1;visibility:visible}
 @media(min-width:620px){.overlay{align-items:center;padding:18px}}
-.popup{width:100%;max-width:440px;max-height:92svh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:26px 26px 0 0;background:linear-gradient(170deg,#0f241d,#060f0c 65%);border:1px solid rgba(122,245,207,.16);box-shadow:0 -14px 70px #000c;transform:translateY(30px);transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:4px 0 max(18px,env(safe-area-inset-bottom))}
+.popup{width:100%;max-width:440px;max-height:92svh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:26px 26px 0 0;background:linear-gradient(170deg,rgba(15,36,29,.88),rgba(6,15,12,.94) 65%);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(122,245,207,.18);box-shadow:0 -14px 70px #000c;transform:translateY(30px);transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:4px 0 max(18px,env(safe-area-inset-bottom))}
 .overlay.show .popup{transform:translateY(0)}
 @media(min-width:620px){.popup{border-radius:26px;transform:translateY(16px) scale(.97)}}
 .popup-handle{width:38px;height:4px;border-radius:10px;background:#ffffff26;margin:10px auto 0}
@@ -77,6 +80,8 @@ input:focus{border-color:#25d36677;box-shadow:0 0 0 3px #25d36622}
 .row .v{font-weight:700;font-size:12px;text-align:right;overflow-wrap:anywhere;color:#f0f5f2}
 .popup-foot{text-align:center;color:#5e736c;font-size:10.5px;margin:20px 20px 4px;line-height:1.7}
 </style></head><body>
+<div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline webkit-playsinline preload="auto"><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div>
+<div class="video-shade" aria-hidden="true"></div>
 <div class="scan-bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="scanline"></div></div>
 <main class="wrap">
 <header class="top"><div class="brand">𓅓 CEASER</div><a class="back" href="/">← Back</a></header>
