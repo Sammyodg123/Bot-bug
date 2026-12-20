@@ -635,8 +635,9 @@ function normalizeBanResult(number, payload) {
   const conflicting = saysPermanent && (saysTemporary || (expiryMs !== null && expiryMs > Date.now()) || (remainingMs !== null && remainingMs > 0));
   if (conflicting) kind = null;
 
-  const reason = banPick(payload, ['violation_reason','ban_reason','reason','message','detail']);
-  const category = banPick(payload, ['violation_category','category']);
+  const violation = banPick(payload, ['violation','violation_type','violation_name','policy_violation']);
+  const reason = banPick(payload, ['violation_reason','ban_reason','reason','message','detail','description']);
+  const category = banPick(payload, ['violation_category','category','ban_category']);
   const bannedAt = banPick(payload, ['ban_time','banned_at','ban_date','banned_on','ban_timestamp']);
   const review = banPick(payload, ['review_status','appeal_status','review','under_review','in_review','review_requested']);
   const timeLeftMs = kind === 'TEMPORARY'
@@ -653,12 +654,13 @@ function normalizeBanResult(number, payload) {
     verdict: invalid ? 'INVALID' : banned === true ? 'DEFEATED' : banned === false ? 'SPARED' : 'UNKNOWN',
     kind: kind || 'UNCONFIRMED',
     banTypeSource: kind ? (saysPermanent || saysTemporary ? 'API classification' : 'Expiry/remaining time') : 'Insufficient or conflicting API evidence',
+    violation: violation === undefined ? null : String(violation).replace(/<[^>]*>/g, '').slice(0, 120),
     reason: reason === undefined ? null : String(reason).replace(/<[^>]*>/g, '').slice(0, 180),
     category: category === undefined ? null : String(category).slice(0, 80),
     bannedAt: banFormatDate(bannedAt),
     expiresAt: kind === 'TEMPORARY' ? (banFormatDate(expiryRaw) || null) : null,
     timeLeft,
-    review: review === undefined ? null : String(review).slice(0, 80),
+    review: review === undefined ? null : (typeof review === 'boolean' ? review : String(review).slice(0, 80)),
     checkedAt: new Date().toISOString()
   };
 }
