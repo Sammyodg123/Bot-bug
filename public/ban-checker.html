@@ -157,7 +157,7 @@ addRow(infoRows,'Scanned',new Date(r.checkedAt||Date.now()).toISOString().replac
 if(isBanned){
 banSectionTitle.style.display='';banRows.style.display='';banRows.replaceChildren();
 addRow(banRows,'Ban type',r.kind==='PERMANENT'?'🔒 Permanent':r.kind==='TEMPORARY'?'⏳ Temporary':'Unconfirmed');
-addRow(banRows,'Violation','—');
+addRow(banRows,'Violation',r.violation||'—');
 addRow(banRows,'Category',r.category||'Account');
 addRow(banRows,'Reason',r.reason||'Not provided');
 addRow(banRows,'Review',r.review===true?'✅ Available':r.review===false?'Unavailable':r.review||'Not confirmed');
