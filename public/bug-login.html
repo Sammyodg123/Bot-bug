@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111c"><title>Pair Bug Login · CEASER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07111c;--ink:#eff8ff;--muted:#9aafc2;--mint:#62e8d1;--blue:#69aaff;--line:rgba(173,211,232,.2);--sans:Manrope,system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--sans);color:var(--ink)}
+body{min-height:100svh;display:grid;place-items:center;overflow-x:hidden;padding:26px 18px;background:radial-gradient(ellipse at 18% 15%,rgba(71,121,207,.25),transparent 42%),radial-gradient(ellipse at 85% 85%,rgba(28,198,172,.18),transparent 44%),linear-gradient(145deg,#081222,#071a2a 55%,#062c32)}
+.video-bg,.video-shade{position:fixed;inset:0;pointer-events:none}.video-bg{z-index:-2;overflow:hidden;background:#06101d}.video-bg video{width:100%;height:100%;object-fit:cover;object-position:center}.video-shade{z-index:-1;background:linear-gradient(180deg,rgba(4,10,22,.56),rgba(4,10,22,.74)),radial-gradient(ellipse at 50% 50%,rgba(5,16,28,.12),rgba(4,10,22,.48))}body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(132,220,229,.12);border-radius:50%;width:68vmax;height:68vmax;animation:orbit 34s linear infinite}
+body:before{top:-44vmax;right:-30vmax}body:after{bottom:-50vmax;left:-34vmax;width:78vmax;height:78vmax;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.shell{width:min(100%,440px);position:relative;z-index:1;animation:enter .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 4px 16px}
+.brand{font-size:13px;font-weight:800;letter-spacing:.2em}.brand span{color:var(--mint)}
+.online{display:flex;align-items:center;gap:8px;color:#b5f6e9;font:600 9px var(--mono);letter-spacing:.12em;padding:9px 12px;border:1px solid rgba(98,232,209,.25);border-radius:99px;background:rgba(98,232,209,.07)}
+.online i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px var(--mint)}}
+.panel{position:relative;overflow:hidden;padding:clamp(25px,7vw,38px);border:1px solid rgba(178,226,239,.26);border-radius:28px;background:linear-gradient(145deg,rgba(14,28,46,.48),rgba(5,17,29,.38));backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 30px 90px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.11),0 0 42px rgba(71,190,190,.07)}
+.panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 70%);transform:translateX(-110%);animation:shine 7s ease-in-out infinite;pointer-events:none}
+@keyframes shine{55%,100%{transform:translateX(110%)}}
+.kicker{color:var(--mint);font:700 9px var(--mono);letter-spacing:.24em}
+h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.055em;line-height:1.15;margin:11px 0 8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 28px}
+label{display:block;margin:17px 2px 8px;color:#c6d7e5;font-size:11px;font-weight:700;letter-spacing:.04em}
+.input{height:56px;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid var(--line);border-radius:15px;background:rgba(1,8,17,.3);transition:.2s}
+.input:focus-within{border-color:var(--mint);box-shadow:0 0 0 4px rgba(98,232,209,.09),0 0 25px rgba(98,232,209,.08)}
+.input .symbol{color:var(--mint);font:700 17px var(--mono)}
+input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 14px var(--sans)}
+input::placeholder{color:#6e8296}
+.reveal{padding:8px;color:#a8bfd0;font-size:11px}
+.error{min-height:20px;margin:10px 2px 0;color:#ff9eaa;font-size:11px}
+.submit{width:100%;height:55px;margin-top:9px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;border-radius:15px;background:linear-gradient(105deg,#55dfc9,#69aaff);color:#061724;font-size:14px;font-weight:800;box-shadow:0 12px 28px rgba(71,195,195,.18);transition:transform .2s,filter .2s}
+.submit:active{transform:scale(.985)}.submit:disabled{opacity:.65}
+.foot{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 0;color:#8098ad;font:500 9px var(--mono);letter-spacing:.08em}
+.foot a{color:#b8d4e7;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;margin:17px 4px 0;color:#a9c3d6;text-decoration:none;font-size:12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* CEASER Christmas edition */
+:root{--mint:#e4c477;--blue:#d58b91;--line:rgba(229,202,142,.2)}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.72);color:#f0d99f;font:700 9px var(--mono,system-ui);letter-spacing:.13em}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.panel,.surface,.hero,.license,.member,.workflow{border-color:rgba(224,194,126,.22)!important}
+.primary,.submit{background:linear-gradient(105deg,#d9b96e,#8ed8b5)!important;color:#102019!important}
+.install-app{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1800;padding:10px 13px;border:1px solid rgba(232,201,130,.42);border-radius:999px;background:rgba(12,36,27,.92);color:#f3dfaa;font:800 9px system-ui;letter-spacing:.08em;box-shadow:0 8px 25px rgba(0,0,0,.32);backdrop-filter:blur(14px)}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none!important}}
+</style>
+<style id="ceaser-login-final">
+.panel{padding:clamp(30px,7vw,44px);border-radius:30px;border-color:rgba(172,226,239,.3);background:linear-gradient(145deg,rgba(11,28,47,.58),rgba(4,14,26,.44));box-shadow:0 34px 95px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12),0 0 55px rgba(72,203,196,.08);backdrop-filter:blur(27px) saturate(150%);-webkit-backdrop-filter:blur(27px) saturate(150%)}
+.shell{width:min(100%,470px)}h1{font-size:clamp(30px,7vw,37px)}
+.input{height:59px;border-radius:16px;background:rgba(0,8,18,.34)}
+.submit{height:58px;border-radius:16px;letter-spacing:.01em}
+.online{background:rgba(98,232,209,.09);box-shadow:0 0 22px rgba(98,232,209,.07)}
+.contact-strip{margin:14px 2px 0;padding:15px 16px;border:1px solid rgba(172,226,239,.23);border-radius:18px;background:linear-gradient(135deg,rgba(13,30,48,.78),rgba(5,18,31,.72));backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 15px 35px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07)}
+.contact-copy{display:grid;gap:3px;margin-bottom:11px}.contact-copy b{font-size:12px}.contact-copy span{color:#9fb4c7;font-size:10px;line-height:1.5}
+.contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.contact-actions a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid rgba(155,211,224,.2);border-radius:12px;background:rgba(255,255,255,.045);color:#d9f7f4;text-decoration:none;font-size:10px;font-weight:800;transition:transform .2s,border-color .2s,background .2s}
+.contact-actions a:active{transform:scale(.97);background:rgba(94,234,212,.1)}
+.contact-actions svg{width:17px;height:17px;fill:currentColor}
+.back{margin-top:13px}
+@media(min-width:520px){.contact-strip{display:flex;align-items:center;justify-content:space-between;gap:14px}.contact-copy{margin:0}.contact-actions{min-width:205px}}
+@media(prefers-reduced-motion:reduce){.shell,.panel{animation:none!important}}
+
+/* Shared background video visibility + clear sound control */
+.video-bg,.photo{z-index:0!important}
+.video-bg video,.photo-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
+.video-shade,.shade,.veil{z-index:1!important}
+#net{z-index:2!important}
+.wrap,.shell{position:relative;z-index:3}
+#videoSoundToggle{position:fixed;left:max(16px,env(safe-area-inset-left));right:auto;bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(5,13,26,.88);color:#f4fbff;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 22px rgba(94,234,212,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#videoSoundToggle svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#videoSoundToggle[aria-pressed="true"]{border-color:rgba(94,234,212,.72);color:#9ff8e8;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 25px rgba(94,234,212,.28)}
+#videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
+@media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><div class="holiday-snow" aria-hidden="true"></div><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div>
+<main class="shell"><div class="holiday-topper">CEASER · SEASON’S GREETINGS 𓅓</div><div class="top"><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="online"><i></i> PRIVATE ACCESS</div></div>
+<section class="panel">
+<div class="kicker">SECURE SIGN IN</div><h1>Welcome back.</h1><p class="sub">Log in to open your Pair Bug workspace and manage your linked WhatsApp session.</p><div id="openAccessNotice" class="contact-strip" hidden><div class="contact-copy"><b>Temporary access is OPEN</b><span>Choose a username and a password to create your temporary login. It expires when the admin closes access or the timer ends.</span></div></div>
+<form id="login" autocomplete="on">
+<label for="username">USERNAME</label><div class="input"><span class="symbol">@</span><input id="username" name="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Your username" required></div>
+<label for="password">PASSWORD</label><div class="input"><span class="symbol">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button class="reveal" type="button" id="reveal">SHOW</button></div>
+<p class="error" id="error" role="status" aria-live="polite"></p>
+<button class="submit" id="submit" type="submit"><span>Continue to dashboard</span><b>↗</b></button>
+</form><div class="foot"><span>CEASER PRIVATE SYSTEM</span><span>ENCRYPTED SESSION</span></div>
+</section>
+<div class="contact-strip">
+  <div class="contact-copy"><b>Need access?</b><span>Contact the owner / developer for login assistance.</span></div>
+  <div class="contact-actions">
+    <a href="https://wa.me/2347066248340" target="_blank" rel="noopener" aria-label="Contact owner on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.1 21.7h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.5-4.4 9.9-9.8 9.9Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="https://t.me/Lord_CeAser_Himself" target="_blank" rel="noopener" aria-label="Contact owner on Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 1.6 20 22c-.3 1.5-1.1 1.9-2.3 1.2l-6.4-4.7-3.1 3c-.3.3-.6.6-1.2.6l.5-6.5L19.3 5.5c.5-.5-.1-.7-.8-.3L4.2 14.1l-6.3-2c-1.4-.4-1.4-1.4.3-2L21.9 1.6c1.2-.5 2.2.3 1.6 0Z"/></svg>
+      <span>Telegram</span>
+    </a>
+  </div>
+</div><a class="back" href="/">← Back to pairing</a></main>
+<script>
+const $=id=>document.getElementById(id);fetch('/api/bug/access-status',{cache:'no-store'}).then(r=>r.json()).then(s=>{if(s.enabled){$('openAccessNotice').hidden=false;$('password').autocomplete='new-password'}}).catch(()=>{});
+$('reveal').onclick=()=>{const p=$('password'),show=p.type==='password';p.type=show?'text':'password';$('reveal').textContent=show?'HIDE':'SHOW'};
+$('login').addEventListener('submit',async e=>{e.preventDefault();const btn=$('submit'),err=$('error');err.textContent='';btn.disabled=true;btn.querySelector('span').textContent='Verifying access…';
+try{const r=await fetch('/api/bug/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),pin:$('password').value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Unable to sign in.');sessionStorage.setItem('ceaser_bug_token',d.token);sessionStorage.setItem('ceaser_bug_user',d.username);sessionStorage.setItem('ceaser_bug_admin',d.admin?'1':'0');location.replace(d.admin?'/bug-admin.html':'/bug-home.html')}
+catch(e){err.textContent=e.message==='Failed to fetch'?'Server connection failed. Please try again.':e.message}
+finally{btn.disabled=false;btn.querySelector('span').textContent='Continue to dashboard'}});
+</script><button id="videoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><span>SOUND OFF</span></button><script>
+(()=>{const video=document.querySelector('.photo-video, .video-bg video');const button=document.getElementById('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span');const icon=button.querySelector('svg');const off='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>';const on='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 5a10 10 0 0 1 0 14"/>';video.muted=true;video.defaultMuted=true;video.volume=.85;button.addEventListener('click',()=>{const enable=video.muted;video.muted=!enable;if(enable){const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{video.muted=true;label.textContent='TAP TO PLAY';button.setAttribute('aria-label','Tap to play video sound');button.setAttribute('aria-pressed','false');icon.innerHTML=off})}label.textContent=enable?'SOUND ON':'SOUND OFF';button.setAttribute('aria-label',enable?'Mute video sound':'Turn video sound on');button.setAttribute('aria-pressed',enable?'true':'false');icon.innerHTML=enable?on:off});})();
+</script><button class="install-app" id="installAppButton" type="button">INSTALL APP ↓</button><script>let ceaserInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ceaserInstallPrompt=e});document.getElementById("installAppButton")?.addEventListener("click",async()=>{if(ceaserInstallPrompt){ceaserInstallPrompt.prompt();await ceaserInstallPrompt.userChoice;ceaserInstallPrompt=null}else alert("To install CEASER: open this site in Chrome, tap the menu ⋮, then choose Install app or Add to Home screen.")});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script></body></html>

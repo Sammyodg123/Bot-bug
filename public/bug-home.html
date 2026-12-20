@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111c">
+<title>Pair Bug Dashboard · CEASER</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#eff8ff;--muted:#94aabe;--mint:#62e8d1;--blue:#69aaff;--line:rgba(173,211,232,.18);--sans:Manrope,system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--sans);color:var(--ink)}body{min-height:100svh;padding:22px 16px 48px;background:radial-gradient(ellipse at 12% 0,rgba(71,121,207,.24),transparent 40%),radial-gradient(ellipse at 90% 90%,rgba(28,198,172,.16),transparent 42%),linear-gradient(145deg,#081222,#071a2a 55%,#062c32)}
+.video-bg,.video-shade{position:fixed;inset:0;pointer-events:none}.video-bg{z-index:-2;overflow:hidden;background:#06101d}.video-bg video{width:100%;height:100%;object-fit:cover;object-position:center}.video-shade{z-index:-1;background:linear-gradient(180deg,rgba(4,10,22,.34),rgba(4,10,22,.54)),radial-gradient(ellipse at 50% 50%,rgba(5,16,28,.04),rgba(4,10,22,.22))}
+button,input{font:inherit;color:inherit}button{cursor:pointer}.wrap{width:min(100%,680px);margin:auto;animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 2px 22px}.brand{font-size:13px;font-weight:800;letter-spacing:.2em}.brand span{color:var(--mint)}.right{display:flex;align-items:center;gap:9px}.state{font:600 9px var(--mono);letter-spacing:.12em;color:#b5f6e9}.logout{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.05);font-size:11px}
+.hero{padding:clamp(22px,5vw,32px);border:1px solid rgba(178,226,239,.26);border-radius:26px;background:linear-gradient(145deg,rgba(14,28,46,.48),rgba(5,17,29,.34));backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.09)}
+.kicker{color:var(--mint);font:700 9px var(--mono);letter-spacing:.22em}.hero h1{margin:8px 0 4px;font-size:clamp(26px,6vw,36px);letter-spacing:-.06em}.hero p{margin:0;color:var(--muted);font-size:12px}
+.account{display:flex;align-items:center;gap:14px;margin-top:24px;padding:17px;border:1px solid rgba(98,232,209,.23);border-radius:18px;background:linear-gradient(115deg,rgba(98,232,209,.1),rgba(105,170,255,.07),rgba(255,255,255,.025));position:relative;overflow:hidden}
+.avatar{width:49px;height:49px;display:grid;place-items:center;flex:none;border-radius:16px;border:1px solid rgba(98,232,209,.35);background:linear-gradient(145deg,rgba(98,232,209,.18),rgba(105,170,255,.12));color:var(--mint);font-size:20px;font-weight:800}
+.acopy{display:grid;gap:3px;min-width:0}.acopy small{color:var(--muted);font:600 8px var(--mono);letter-spacing:.17em}.acopy b{font-size:16px;overflow-wrap:anywhere}.acopy span{color:#b5c9d9;font:500 11px var(--mono)}
+.section{margin-top:25px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 11px}.section-head b{font:700 10px var(--mono);letter-spacing:.15em}.pill{padding:6px 9px;border:1px solid rgba(105,170,255,.24);border-radius:99px;color:#a8cfff;background:rgba(105,170,255,.07);font:600 8px var(--mono);letter-spacing:.1em}
+.session,.empty{padding:17px;border:1px solid var(--line);border-radius:17px;background:rgba(2,10,19,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:up .35s ease}
+.sessiontop{display:flex;justify-content:space-between;gap:10px}.sessiontop b{font-size:12px}.status{color:var(--mint);font:600 9px var(--mono);text-transform:uppercase}.status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.phone{display:block;margin:10px 0 14px;font:700 19px var(--mono);letter-spacing:.04em}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.actions small{color:var(--muted);font-size:10px}.delete{padding:9px 12px;border:1px solid rgba(255,133,151,.3);border-radius:11px;background:rgba(255,133,151,.09);color:#ff9eac;font-size:10px;font-weight:700}
+.empty{text-align:center;padding:25px 14px}.empty b{display:block;font-size:13px}.empty span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.pair{margin-top:14px;padding:18px;border:1px solid rgba(98,232,209,.18);border-radius:17px;background:rgba(98,232,209,.035)}.pair label{display:block;margin-bottom:8px;color:#c9d9e5;font-size:11px;font-weight:700}.input{height:52px;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:rgba(0,7,15,.32)}.input:focus-within{border-color:var(--mint);box-shadow:0 0 0 4px rgba(98,232,209,.08)}.input span{color:var(--mint);font:700 15px var(--mono)}.input input{width:100%;border:0;outline:0;background:transparent;font-size:14px}.hint{margin:7px 2px;color:var(--muted);font-size:10px}
+.primary{width:100%;height:51px;margin-top:11px;padding:0 16px;border:0;border-radius:13px;background:linear-gradient(105deg,#55dfc9,#69aaff);color:#061724;font-size:13px;font-weight:800}.primary:disabled{opacity:.6}
+.message{min-height:16px;margin:8px 2px 0;color:var(--muted);font-size:10px}.message.error{color:#ff9eaa}.pair-progress{display:none;margin:12px 2px 2px}.pair-progress.active{display:block}.progress-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#a9c2d4;font:600 8px var(--mono);letter-spacing:.1em}.progress-track{height:8px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}.progress-fill{width:4%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#55dfc9 0%,#69aaff 52%,#b8a2ff 100%);box-shadow:0 0 18px rgba(98,232,209,.55);transition:width .7s cubic-bezier(.2,.8,.2,1);position:relative}.progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:progressShine 1.15s ease-in-out infinite}@keyframes progressShine{0%{transform:translateX(-120%);opacity:.15}50%{opacity:.9}100%{transform:translateX(120%);opacity:.15}}.progress-note{margin-top:9px;color:var(--muted);font-size:9px;line-height:1.6}.pair-progress{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(10,35,48,.38),rgba(16,24,48,.34));border-color:rgba(121,228,223,.22)}.pair-progress.active:after{content:"";position:absolute;left:-30%;top:0;width:24%;height:100%;background:linear-gradient(90deg,transparent,rgba(121,228,223,.07),transparent);transform:skewX(-18deg);animation:progressAmbient 3.2s ease-in-out infinite;pointer-events:none}@keyframes progressAmbient{to{left:120%}}.codebox{margin-top:13px;padding:14px;text-align:center;border:1px solid rgba(98,232,209,.28);border-radius:14px;background:rgba(98,232,209,.07)}.codebox small{display:block;color:var(--mint);font:700 9px var(--mono);letter-spacing:.16em}.codebox b{display:block;margin:9px;font:800 25px var(--mono);letter-spacing:.17em}.codebox button{padding:8px 13px;border:1px solid rgba(98,232,209,.3);border-radius:9px;color:var(--mint);background:rgba(98,232,209,.06);font-size:10px}.codebox p{margin:10px 0 0;color:var(--muted);font-size:10px}
+.foot{margin:22px 4px 0;text-align:center;color:#7791a7;font:500 9px var(--mono);letter-spacing:.1em}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.bankcard{position:relative;isolation:isolate;overflow:hidden;min-height:194px;margin-top:23px;padding:20px;border:1px solid rgba(154,230,231,.36);border-radius:23px;background:linear-gradient(125deg,rgba(18,54,73,.82),rgba(8,28,47,.78) 48%,rgba(10,65,68,.72));box-shadow:0 20px 48px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);animation:cardFloat 7s ease-in-out infinite}
+.bankcard:before,.bankcard:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(147,235,229,.13);border-radius:50%;width:240px;height:240px;right:-95px;top:-130px}.bankcard:after{width:190px;height:190px;right:-40px;top:-95px}
+.banktop{display:flex;justify-content:space-between;align-items:center;font:800 11px var(--mono);letter-spacing:.2em}.banktop i{font-style:normal;color:#8ee9dd;font-size:8px}.bankchip{display:grid;place-items:center;width:35px;height:28px;border:1px solid rgba(255,255,255,.26);border-radius:7px;color:#bdf5ee;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03))}
+.expiryline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(220,250,255,.13)}.expiryline small{display:block;color:#a7c2d0;font:600 8px var(--mono);letter-spacing:.13em}.expiryline b{display:block;margin-top:5px;color:#e9fffb;font:700 11px var(--mono)}.expiryline span{color:#a9f2e6;font:700 9px var(--mono);text-align:right}.banklabel{margin-top:23px;color:#a7c2d0;font:600 8px var(--mono);letter-spacing:.18em}.bankname{margin-top:4px;font-size:20px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.bankbottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:17px}.bankbottom>div:first-child{min-width:0}.bankbottom small{display:block;color:#a7c2d0;font:600 8px var(--mono);letter-spacing:.14em}.bankbottom b{display:block;margin-top:5px;color:#f0fbff;font:700 11px var(--mono);letter-spacing:.04em;overflow-wrap:anywhere}.bankstate{display:flex;align-items:center;gap:7px;flex:none}.bankstate i{width:7px;height:7px;border-radius:50%;background:#f3c879;box-shadow:0 0 9px currentColor}.bankstate b{font:700 8px var(--mono);letter-spacing:.1em;color:#f4d99c}
+.bankshine{position:absolute;inset:-30% auto -30% -50%;width:35%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:bankSweep 6s ease-in-out infinite;pointer-events:none}
+@keyframes bankSweep{55%,100%{left:130%}}@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.status.online{color:#8af0d4}.status.offline{color:#b5c4d2}
+@media(max-width:390px){.bankcard{padding:17px;min-height:184px}.bankname{font-size:18px}}
+
+/* Refined pairing progress and pairing-code presentation */
+.codebox{position:relative;overflow:hidden;margin-top:16px;padding:20px 16px 17px;border:1px solid rgba(98,232,209,.32);border-radius:19px;background:linear-gradient(145deg,rgba(8,43,52,.88),rgba(7,25,43,.94));box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);animation:codeReveal .35s ease both}
+.codebox:before{content:"";position:absolute;inset:-70% -25% auto;height:150%;background:radial-gradient(ellipse,rgba(98,232,209,.13),transparent 65%);pointer-events:none}
+.codebox small{position:relative;color:#91f2df;font:700 8px var(--mono);letter-spacing:.2em}
+.codebox b{position:relative;display:block;width:max-content;max-width:100%;margin:13px auto 15px;padding:13px 17px;border:1px solid rgba(98,232,209,.2);border-radius:13px;background:rgba(1,10,22,.58);color:#f3fffd;font:800 clamp(25px,7vw,34px)/1.1 var(--mono);letter-spacing:.17em;text-shadow:0 0 20px rgba(98,232,209,.2);font-variant-numeric:tabular-nums}
+.codebox button{position:relative;min-width:132px;min-height:39px;padding:0 16px;border:1px solid rgba(98,232,209,.38);border-radius:11px;background:rgba(98,232,209,.1);color:#a9f5e7;font-size:10px;font-weight:800;transition:background .2s,transform .2s}
+.codebox button:active{transform:scale(.97)}
+.codebox p{position:relative;margin:13px auto 0;max-width:290px;color:#aabacb;font-size:9px;line-height:1.65}
+.pair-progress{padding:13px;border:1px solid rgba(130,180,220,.14);border-radius:13px;background:rgba(3,12,24,.42)}
+@keyframes codeReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.codebox{animation:none}}
+
+
+/* CEASER Christmas edition */
+:root{--mint:#e4c477;--blue:#d58b91;--line:rgba(229,202,142,.2)}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.72);color:#f0d99f;font:700 9px var(--mono,system-ui);letter-spacing:.13em}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.panel,.surface,.hero,.license,.member,.workflow{border-color:rgba(224,194,126,.22)!important}
+.primary,.submit{background:linear-gradient(105deg,#d9b96e,#8ed8b5)!important;color:#102019!important}
+.install-app{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1800;padding:10px 13px;border:1px solid rgba(232,201,130,.42);border-radius:999px;background:rgba(12,36,27,.92);color:#f3dfaa;font:800 9px system-ui;letter-spacing:.08em;box-shadow:0 8px 25px rgba(0,0,0,.32);backdrop-filter:blur(14px)}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none!important}}
+</style>
+<style id="ceaser-dashboard-final">
+body{padding:18px 15px 42px}
+.wrap{width:min(100%,690px)}
+header{margin:3px 2px 14px}
+.dashboard{padding:clamp(17px,4vw,24px);border:1px solid rgba(178,226,239,.23);border-radius:25px;background:linear-gradient(145deg,rgba(7,19,34,.54),rgba(4,14,25,.46));backdrop-filter:blur(23px) saturate(140%);-webkit-backdrop-filter:blur(23px) saturate(140%);box-shadow:0 24px 65px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 10px}
+.welcome h1{margin:5px 0 3px;font-size:clamp(25px,6vw,34px);letter-spacing:-.06em}
+.welcome p{margin:0;color:var(--muted);font-size:11px}
+.secure-badge{flex:none;margin-bottom:4px;padding:7px 9px;border:1px solid rgba(98,232,209,.2);border-radius:99px;color:#aaf5e7;background:rgba(98,232,209,.06);font:700 8px var(--mono);letter-spacing:.1em}
+.bankcard{min-height:150px;margin:0 0 13px;padding:15px 17px;border-radius:20px;background:linear-gradient(125deg,rgba(12,43,58,.78),rgba(8,27,45,.72) 52%,rgba(10,55,58,.70));border-color:rgba(153,228,223,.34);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 16px 36px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.15)}
+.expiryline{margin-top:10px;padding-top:9px}.expiryline b{font-size:10px}.banklabel{margin-top:13px}.bankname{font-size:18px}.bankbottom{margin-top:9px}.bankbottom b{font-size:10px}
+.command-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:13px 15px;border:1px solid rgba(153,206,228,.2);border-radius:16px;background:rgba(6,18,31,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-decoration:none;transition:transform .2s,border-color .2s}
+.command-link:active{transform:scale(.99)}
+.command-link span{display:grid;gap:3px}.command-link small{color:var(--mint);font:700 8px var(--mono);letter-spacing:.17em}.command-link b{font-size:13px}.command-link em{color:var(--muted);font-size:10px;font-style:normal}.command-link i{font-style:normal;color:var(--mint);font-size:20px}
+.command-hub{position:relative;margin:0 0 15px;padding:13px 15px;border-color:rgba(94,234,212,.44);background:linear-gradient(110deg,rgba(12,57,63,.92),rgba(7,27,47,.94));box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.12),inset 0 1px rgba(255,255,255,.1);animation:hubGlow 3s ease-in-out infinite}
+.command-hub:before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(94,234,212,.28);pointer-events:none;animation:hubPulse 2.8s ease-out infinite}
+.command-hub small{color:#82f3df}.command-hub b{font-size:14px}.command-hub em{color:#d1e2e9}.command-hub i{font-size:23px;text-shadow:0 0 14px rgba(94,234,212,.6)}
+@keyframes hubGlow{0%,100%{box-shadow:0 0 0 1px rgba(94,234,212,.07),0 10px 30px rgba(12,153,148,.1),inset 0 1px rgba(255,255,255,.1)}50%{box-shadow:0 0 0 1px rgba(94,234,212,.18),0 12px 34px rgba(12,153,148,.2),inset 0 1px rgba(255,255,255,.13)}}
+@keyframes hubPulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.025)}}
+.section{margin-top:0}.section-head{margin-bottom:9px}
+.connect-panel{margin-top:13px;padding:14px;border:1px solid rgba(98,232,209,.22);border-radius:17px;background:rgba(3,13,23,.54);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
+.connect-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.connect-heading>div{display:grid;gap:3px}.connect-heading small{color:var(--mint);font:700 8px var(--mono);letter-spacing:.17em}.connect-heading b{font-size:14px}.connect-heading span{color:var(--muted);font-size:10px}
+.connect-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid rgba(98,232,209,.25);border-radius:13px;color:var(--mint);background:rgba(98,232,209,.08);font-size:22px}
+.pair{margin:0;padding:0;border:0;background:none}.pair label{font:700 9px var(--mono);letter-spacing:.13em}.pair .primary{min-height:52px;border-radius:14px;box-shadow:0 10px 27px rgba(75,193,191,.15)}
+.pair-locked{padding:12px;border:1px solid rgba(244,201,120,.2);border-radius:12px;color:#e7d4a6;background:rgba(244,201,120,.055);font-size:10px;line-height:1.55}
+@media(max-width:390px){.dashboard{padding:15px 13px}.bankcard{min-height:142px;padding:14px 15px}.bankname{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.command-hub,.command-hub:before{animation:none!important}}
+
+/* Shared background video visibility + clear sound control */
+.video-bg,.photo{z-index:0!important}
+.video-bg video,.photo-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
+.video-shade,.shade,.veil{z-index:1!important}
+#net{z-index:2!important}
+.wrap,.shell{position:relative;z-index:3}
+#videoSoundToggle{position:fixed;left:max(16px,env(safe-area-inset-left));right:auto;bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(5,13,26,.88);color:#f4fbff;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 22px rgba(94,234,212,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#videoSoundToggle svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#videoSoundToggle[aria-pressed="true"]{border-color:rgba(94,234,212,.72);color:#9ff8e8;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 25px rgba(94,234,212,.28)}
+#videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
+@media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><div class="holiday-snow" aria-hidden="true"></div><div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div><div class="video-shade" aria-hidden="true"></div><main class="wrap"><div class="holiday-topper">CEASER · SEASON’S GREETINGS 𓅓</div>
+<header><div class="brand">CEASER <span>·</span> PAIR BUG</div><div class="right"><a class="logout" href="/" style="text-decoration:none;display:inline-flex;align-items:center">← Menu</a><span class="state">● WORKSPACE</span><button class="logout" id="logout">Sign out</button></div></header>
+<section class="dashboard"><div class="welcome"><div><div class="kicker">PRIVATE CONTROL CENTRE</div><h1>Welcome, <span id="name">—</span></h1><p>Your private Pair Bug workspace.</p></div><span class="secure-badge">● SECURE</span></div>
+<div class="bankcard"><div class="banktop"><span>CEASER <i>PRIVATE</i></span><span class="bankchip">◈</span></div><div class="banklabel">ACCOUNT HOLDER</div><div class="bankname" id="accountName">—</div><div class="bankbottom"><div><small>WHATSAPP NUMBER</small><b id="accountPhone">NOT APPEARED YET</b></div><div class="bankstate"><i id="cardDot"></i><b id="cardStatus">WAITING</b></div></div><div class="expiryline"><div><small>ACCESS EXPIRES</small><b id="expiryDate">Checking access…</b></div><span id="timeRemaining">—</span></div><div class="bankshine"></div></div><a class="command-link command-hub" href="/bug-commands.html"><span><small>COMMAND HUB · 04</small><b>Open command library</b><em>Blank · Crash · Group JID · Ban GC</em></span><i>↗</i></a>
+<div class="section"><div class="section-head"><b>LINKED WHATSAPP</b><span class="pill">LIMIT · 01</span></div><div id="sessions"><div class="empty"><b>Loading your session…</b><span>Checking the secure relay.</span></div></div>
+<div class="connect-panel" id="connectPanel"><div class="connect-heading"><div><small>NEW CONNECTION</small><b>Pair a WhatsApp number</b><span>One active number per account.</span></div><span class="connect-icon">＋</span></div><form class="pair" id="pairForm" hidden><label for="phone">WHATSAPP NUMBER</label><div class="input"><span>+</span><input id="phone" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="234810XXXXXXX" required></div><div class="hint">Country code first · digits only · 10–15 digits</div><button class="primary" id="pairButton" type="submit">Generate pairing code</button><p class="message" id="message" role="status" aria-live="polite"></p><div class="pair-progress" id="pairProgress" aria-live="polite"><div class="progress-top"><span id="progressTitle">INITIALIZING</span><span id="progressPercent">4%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-note" id="progressNote">Preparing your secure pairing request…</div></div><div class="codebox" id="codeBox" hidden><small>YOUR WHATSAPP PAIRING CODE</small><b id="code"></b><button type="button" id="copy">Copy code</button><p>WhatsApp → Linked Devices → Link a device → Link with phone number instead.</p></div></form><div id="pairLocked" class="pair-locked" hidden>One number is already linked. Delete the current session above to connect another.</div></div>
+</div></section><p class="foot">CEASER PRIVATE SYSTEM · SESSION LIMIT 01</p></main>
+<script>
+const $=id=>document.getElementById(id),token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
+if(!token||!username)location.replace('/bug-login.html');if(sessionStorage.getItem('ceaser_bug_admin')==='1')location.replace('/bug-admin.html');
+$('name').textContent=username||'—';$('accountName').textContent=username||'—';
+const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
+let expiryAt=null,expiryTicker=null;
+function renderExpiry(){
+ const date=$('expiryDate'),remaining=$('timeRemaining');
+ if(!expiryAt){date.textContent='No expiry set';remaining.textContent='—';return}
+ const left=expiryAt-Date.now();
+ if(left<=0){date.textContent='Access expired';remaining.textContent='EXPIRED';sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');setTimeout(()=>location.replace('/bug-login.html'),900);return}
+ date.textContent=new Date(expiryAt).toLocaleString([],{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+ const total=Math.floor(left/1000),days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),minutes=Math.floor(total%3600/60),seconds=total%60;
+ remaining.textContent=days?days+'d '+hours+'h '+minutes+'m':hours?hours+'h '+minutes+'m '+seconds+'s':minutes?minutes+'m '+seconds+'s':seconds+'s left';
+}
+function empty(title,detail){const d=document.createElement('div');d.className='empty';const b=document.createElement('b');b.textContent=title;const s=document.createElement('span');s.textContent=detail;d.append(b,s);return d}
+async function load(){const box=$('sessions');box.replaceChildren(empty('Loading session…','Checking the secure relay.'));
+try{const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(r.status===401){sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');sessionStorage.removeItem('ceaser_bug_admin');location.replace('/bug-login.html');return}if(!r.ok)throw Error(d.error||'Could not load your session.');
+box.replaceChildren();expiryAt=Number(d.expiresAt)||null;renderExpiry();if(!expiryTicker)expiryTicker=setInterval(renderExpiry,1000);const session=d.sessions&&d.sessions[0];$('accountPhone').textContent=session?.phone||'NOT APPEARED YET';$('pairForm').hidden=!!session;$('pairLocked').hidden=!session;$('connectPanel').classList.toggle('locked',!!session);$('cardStatus').textContent=session?(session.status==='online'?'ONLINE':session.status==='connecting'?'CONNECTING':'OFFLINE'):'NOT LINKED';$('cardDot').style.background=session?(session.status==='online'?'#62e8d1':session.status==='connecting'?'#69aaff':'#aab8c6'):'#f3c879';$('cardDot').style.color=$('cardDot').style.background;
+if(!session){$('cardStatus').textContent='NOT LINKED';box.append(empty('Number not appeared yet','Your WhatsApp number will appear here after pairing.'));return}
+const card=document.createElement('article');card.className='session';const top=document.createElement('div');top.className='sessiontop';const title=document.createElement('b');title.textContent='WhatsApp · Pair Bug';const status=document.createElement('span');status.className='status '+(session.status==='online'?'online':'offline');status.textContent=session.status==='online'?'ONLINE':session.status==='connecting'?'CONNECTING':'OFFLINE';top.append(title,status);const phone=document.createElement('strong');phone.className='phone';phone.textContent=session.phone||'Number unavailable';const actions=document.createElement('div');actions.className='actions';const date=document.createElement('small');date.textContent=session.createdAt?'Connected '+new Date(session.createdAt).toLocaleDateString():'Session active';const del=document.createElement('button');del.className='delete';del.textContent='Delete session';del.onclick=async()=>{if(!confirm('Delete this Pair Bug session?'))return;del.disabled=true;del.textContent='Deleting…';try{const dr=await fetch('/api/sessions/'+encodeURIComponent(session.id),{method:'DELETE',headers:headers()}),dd=await dr.json().catch(()=>({}));if(!dr.ok)throw Error(dd.error||'Delete failed');await load()}catch(e){alert(e.message);del.disabled=false;del.textContent='Delete session'}};actions.append(date,del);card.append(top,phone,actions);box.append(card)
+}catch(e){box.replaceChildren(empty('Could not load your session',e.message))}}
+let pollTimer, pollStartedAt=0, pollErrors=0;
+function progress(percent,title,note,active=true){
+ const wrap=$('pairProgress'),fill=$('progressFill');
+ wrap.classList.toggle('active',active);
+ fill.style.width=Math.max(3,Math.min(100,percent))+'%';
+ $('progressPercent').textContent=Math.round(percent)+'%';
+ $('progressTitle').textContent=title;
+ $('progressNote').textContent=note;
+}
+function resetPairButton(){
+ $('pairButton').disabled=false;
+ $('pairButton').type='submit';
+ $('pairButton').onclick=null;
+ $('pairButton').textContent='Generate pairing code';
+}
+function pairError(message){
+ clearTimeout(pollTimer);
+ $('message').textContent=message;
+ $('message').classList.add('error');
+ progress(100,'PAIRING STOPPED','The request did not complete. Check the host console and try again.',false);
+ resetPairButton();
+}
+async function poll(id,n=0){
+ if(n>120){
+  return pairError('No pairing code received after 4 minutes. The bot host may be offline or unable to connect to WhatsApp.');
+ }
+ try{
+  const r=await fetch('/api/bug/job/'+encodeURIComponent(id),{headers:headers(),cache:'no-store'});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Unable to check pairing status.');
+  pollErrors=0;
+  if(d.status==='done'){
+   progress(100,'PAIRING CODE READY','The code has been returned by your bot host.',false);
+   $('message').classList.remove('error');
+   $('message').textContent='Your code is ready. Enter it in WhatsApp now.';
+   $('code').textContent=d.displayCode||'';
+   $('codeBox').hidden=false;
+   $('pairButton').disabled=false;
+   $('pairButton').type='button';
+   $('pairButton').textContent='Refresh dashboard';
+   $('pairButton').onclick=load;
+   return;
+  }
+  if(d.status==='error'){
+   return pairError(d.error||'The bot host could not generate a pairing code.');
+  }
+  const elapsed=Math.floor((Date.now()-pollStartedAt)/1000);
+  if(d.status==='sent'){
+   const p=Math.min(88,48+elapsed*.45);
+   progress(p,'WHATSAPP CONNECTING','The bot host received your request. Waiting for the WhatsApp handshake and pairing code…');
+   $('message').textContent='Bot host connected to the request. Generating your pairing code…';
+   $('pairButton').textContent='Connecting to WhatsApp…';
+  }else{
+   const p=Math.min(42,8+elapsed*.35);
+   progress(p,'WAITING FOR BOT HOST','Your request is queued. Waiting for bug-bot.js to pick it up…');
+   $('message').textContent='Request queued. Waiting for your Pair Bug host…';
+   $('pairButton').textContent='Waiting for bot host…';
+  }
+  pollTimer=setTimeout(()=>poll(id,n+1),1500);
+ }catch(e){
+  pollErrors++;
+  if(pollErrors>=8)return pairError(e.message||'Could not reach the pairing service.');
+  progress(35,'RECONNECTING','The dashboard is retrying its connection to the pairing service…');
+  $('message').textContent='Connection interrupted. Retrying…';
+  pollTimer=setTimeout(()=>poll(id,n+1),2000);
+ }
+}
+$('pairForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const phone=$('phone').value.replace(/\D/g,'');
+ if(!/^\d{10,15}$/.test(phone)){
+  $('message').textContent='Enter 10–15 digits with your country code.';
+  $('message').classList.add('error');
+  return;
+ }
+ clearTimeout(pollTimer);
+ pollStartedAt=Date.now();
+ pollErrors=0;
+ $('message').classList.remove('error');
+ $('message').textContent='Sending secure pairing request…';
+ $('codeBox').hidden=true;
+ $('pairButton').disabled=true;
+ $('pairButton').textContent='Sending request…';
+ progress(8,'INITIALIZING','Submitting your number to the secure Pair Bug relay…');
+ try{
+  const r=await fetch('/api/bug/request-pair',{
+   method:'POST',
+   headers:headers(),
+   body:JSON.stringify({phone})
+  });
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Pair request failed.');
+  if(!d.id)throw Error('The server did not return a pairing job ID.');
+  poll(d.id);
+ }catch(e){
+  pairError(e.message==='Failed to fetch'?'Server unreachable. Check your connection.':e.message);
+ }
+});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy code',1400)}catch(e){}};
+$('logout').onclick=()=>{sessionStorage.removeItem('ceaser_bug_token');sessionStorage.removeItem('ceaser_bug_user');location.replace('/bug-login.html')};
+load();setInterval(load,20000);
+</script><button id="videoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><span>SOUND OFF</span></button><script>
+(()=>{const video=document.querySelector('.photo-video, .video-bg video');const button=document.getElementById('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span');const icon=button.querySelector('svg');const off='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>';const on='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 5a10 10 0 0 1 0 14"/>';video.muted=true;video.defaultMuted=true;video.volume=.85;button.addEventListener('click',()=>{const enable=video.muted;video.muted=!enable;if(enable){const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{video.muted=true;label.textContent='TAP TO PLAY';button.setAttribute('aria-label','Tap to play video sound');button.setAttribute('aria-pressed','false');icon.innerHTML=off})}label.textContent=enable?'SOUND ON':'SOUND OFF';button.setAttribute('aria-label',enable?'Mute video sound':'Turn video sound on');button.setAttribute('aria-pressed',enable?'true':'false');icon.innerHTML=enable?on:off});})();
+</script><button class="install-app" id="installAppButton" type="button">INSTALL APP ↓</button><script>let ceaserInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ceaserInstallPrompt=e});document.getElementById("installAppButton")?.addEventListener("click",async()=>{if(ceaserInstallPrompt){ceaserInstallPrompt.prompt();await ceaserInstallPrompt.userChoice;ceaserInstallPrompt=null}else alert("To install CEASER: open this site in Chrome, tap the menu ⋮, then choose Install app or Add to Home screen.")});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script></body></html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111c">
+<title>CEASER · Pair Bug Command Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f2f6ff;--muted:#9ba9bf;--accent:#b8a2ff;--cyan:#79e4df;--line:rgba(196,204,255,.16);--mono:'JetBrains Mono',monospace;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--sans);color:var(--ink)}body{min-height:100svh;padding:22px 16px 48px;background:#080b18}
+button,input{font:inherit;color:inherit}button{cursor:pointer}.video-bg,.shade{position:fixed;inset:0;pointer-events:none}.video-bg{z-index:-2;overflow:hidden;background:#080b18}.video-bg video{width:100%;height:100%;object-fit:cover;object-position:center}.shade{z-index:-1;background:linear-gradient(180deg,rgba(6,8,20,.36),rgba(6,8,20,.56)),radial-gradient(ellipse at 80% 10%,rgba(125,103,255,.12),transparent 42%)}
+.wrap{width:min(100%,760px);margin:auto;animation:rise .55s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+header{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 20px}.brand{font-size:12px;font-weight:800;letter-spacing:.2em}.brand span{color:var(--accent)}a{color:#d4d8ff;text-decoration:none;font-size:11px}
+.surface{position:relative;overflow:hidden;padding:clamp(19px,4vw,29px);border:1px solid var(--line);border-radius:27px;background:linear-gradient(145deg,rgba(19,23,45,.56),rgba(10,15,31,.48));backdrop-filter:blur(25px) saturate(145%);-webkit-backdrop-filter:blur(25px) saturate(145%);box-shadow:0 28px 85px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08)}
+.surface:before{content:"";position:absolute;width:280px;height:280px;right:-140px;top:-180px;border:1px solid rgba(184,162,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(184,162,255,.025),0 0 0 58px rgba(184,162,255,.018);pointer-events:none}
+.kicker{color:var(--accent);font:700 9px var(--mono);letter-spacing:.22em}h1{margin:9px 0 7px;font-size:clamp(30px,7vw,43px);letter-spacing:-.065em;line-height:1.05}p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:15px}.count{flex:none;padding:10px 12px;border:1px solid rgba(184,162,255,.22);border-radius:13px;background:rgba(184,162,255,.07);color:#d7cbff;font:700 10px var(--mono)}
+.section{margin-top:26px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 10px}.section-head b{font:700 9px var(--mono);letter-spacing:.16em}.section-head span{font:500 8px var(--mono);color:#8e9ab2}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.cmd-card{position:relative;display:flex;align-items:center;gap:13px;min-height:88px;padding:15px;border:1px solid rgba(190,198,255,.15);border-radius:18px;background:linear-gradient(135deg,rgba(35,39,69,.72),rgba(14,21,43,.82));text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.055);transition:transform .22s,border-color .22s,background .22s}
+.cmd-card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(184,162,255,.08),transparent 55%);opacity:0;transition:opacity .2s}.cmd-card:hover,.cmd-card:focus-visible{transform:translateY(-3px);border-color:rgba(184,162,255,.48);background:linear-gradient(135deg,rgba(49,45,87,.8),rgba(16,25,49,.9));outline:none}.cmd-card:hover:before{opacity:1}
+.cmd-index{position:relative;width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:13px;border:1px solid rgba(184,162,255,.24);background:rgba(184,162,255,.1);color:#d4c7ff;font:700 10px var(--mono)}
+.cmd-copy{position:relative;min-width:0;display:grid;gap:4px}.cmd-copy b{font:800 13px var(--sans);letter-spacing:-.02em}.cmd-copy small{color:var(--muted);font-size:9px;line-height:1.45}.hint-arrow{position:relative;margin-left:auto;color:var(--accent);font-size:20px}
+.library-note{margin-top:20px;padding:13px 15px;border:1px solid rgba(121,228,223,.15);border-radius:15px;background:rgba(121,228,223,.045);color:#aebdce;font-size:9px;line-height:1.7}
+[hidden]{display:none!important}.workflow{margin-top:16px;padding:20px;border:1px solid rgba(184,162,255,.28);border-radius:22px;background:linear-gradient(145deg,rgba(24,27,52,.68),rgba(9,17,35,.60));backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 24px 70px rgba(0,0,0,.4);animation:rise .3s ease both}
+.workflow-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.workflow-top h2{margin:6px 0 4px;font-size:22px;letter-spacing:-.045em}.workflow-top p{font-size:10px}.close{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.045);font-size:19px;color:#d7d4ee}
+.platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.platform{min-height:87px;display:grid;place-items:center;align-content:center;gap:9px;border:1px solid rgba(190,198,255,.16);border-radius:16px;background:rgba(255,255,255,.035);color:#e6e8f5;font-size:11px;font-weight:800;transition:.2s}.platform img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.15))}.platform.group-choice{font-size:23px;color:var(--cyan)}.platform.selected{border-color:rgba(121,228,223,.55);background:rgba(121,228,223,.09);box-shadow:0 0 25px rgba(121,228,223,.08)}
+.form-area{margin-top:16px;padding-top:15px;border-top:1px solid rgba(190,198,255,.12)}.form-area label{display:block;margin:0 2px 8px;color:#cbd1e4;font:700 8px var(--mono);letter-spacing:.15em}
+.input{width:100%;height:49px;padding:0 14px;border:1px solid rgba(190,198,255,.2);border-radius:13px;outline:0;background:rgba(4,8,20,.55);font-size:13px}.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(121,228,223,.08)}
+.execute{width:100%;height:49px;margin-top:10px;border:0;border-radius:13px;background:linear-gradient(105deg,#b8a2ff,#79e4df);color:#111529;font-size:12px;font-weight:800;box-shadow:0 12px 26px rgba(121,158,225,.14)}
+.info{margin-top:12px;padding:13px 14px;border-radius:14px;background:rgba(121,228,223,.055);border:1px solid rgba(121,228,223,.15);color:#bdcbd9;font-size:10px;line-height:1.65}.toast{min-height:16px;margin-top:10px;color:#a9f3e8;font-size:10px;line-height:1.5}
+@media(max-width:430px){body{padding:15px 12px 36px}.surface{padding:18px;border-radius:22px}.cards{gap:8px}.cmd-card{gap:9px;min-height:80px;padding:11px;border-radius:15px}.cmd-index{width:33px;height:33px}.cmd-copy b{font-size:12px}.workflow{padding:16px}.platforms{gap:7px}}
+
+/* Command completion dialog */
+.result-overlay{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:22px;background:rgba(3,7,18,.72);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.result-overlay.open{opacity:1;visibility:visible}
+.result-dialog{position:relative;width:min(100%,370px);overflow:hidden;padding:27px 23px 22px;border:1px solid rgba(184,162,255,.3);border-radius:25px;background:linear-gradient(145deg,rgba(28,32,61,.98),rgba(10,18,37,.98));box-shadow:0 30px 100px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.1);text-align:center;transform:translateY(18px) scale(.96);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.result-overlay.open .result-dialog{transform:translateY(0) scale(1)}
+.result-dialog:before{content:"";position:absolute;inset:-90px -60px auto;height:190px;background:radial-gradient(ellipse,rgba(121,228,223,.16),transparent 68%);pointer-events:none}
+.result-mark{position:relative;width:68px;height:68px;display:grid;place-items:center;margin:0 auto 17px;border:1px solid rgba(121,228,223,.42);border-radius:22px;background:linear-gradient(145deg,rgba(121,228,223,.18),rgba(184,162,255,.12));color:#9ff8e8;font-size:31px;box-shadow:0 0 34px rgba(121,228,223,.12);animation:resultPop .48s cubic-bezier(.18,.9,.25,1.3) both}
+.result-mark:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(121,228,223,.2);border-radius:27px;animation:resultRing 2.4s ease-out infinite}
+.result-dialog.failed .result-mark{border-color:rgba(255,133,153,.45);background:rgba(255,105,130,.12);color:#ff9eae;box-shadow:0 0 30px rgba(255,105,130,.1)}
+.result-dialog.failed .result-mark:after{border-color:rgba(255,133,153,.18)}
+.result-eyebrow{position:relative;color:#9dece1;font:700 9px var(--mono);letter-spacing:.2em}.result-dialog.failed .result-eyebrow{color:#ff9eae}
+.result-dialog h3{position:relative;margin:9px 0 8px;font-size:22px;letter-spacing:-.045em}.result-dialog p{position:relative;min-height:34px;font-size:11px;overflow-wrap:anywhere}
+.result-cooldown{position:relative;margin-top:17px;color:#9dece1;font:700 11px var(--mono);letter-spacing:.08em}.execute:disabled{opacity:.42;filter:saturate(.45);cursor:not-allowed;transform:none;box-shadow:none}
+.result-close{position:relative;width:100%;height:47px;margin-top:21px;border:0;border-radius:13px;background:linear-gradient(105deg,#b8a2ff,#79e4df);color:#111529;font-size:11px;font-weight:800;box-shadow:0 12px 28px rgba(121,158,225,.15)}
+.result-dialog.failed .result-close{background:linear-gradient(105deg,#ff9eae,#c4a9ff)}
+@keyframes resultPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes resultRing{0%{transform:scale(.86);opacity:.8}100%{transform:scale(1.28);opacity:0}}
+@media(prefers-reduced-motion:reduce){.result-overlay,.result-dialog,.result-mark,.result-mark:after{animation:none!important;transition:none!important}}
+
+@media(prefers-reduced-motion:reduce){.wrap,.cmd-card,.workflow{animation:none!important;transition:none!important}}
+
+
+/* Full-screen execution experience */
+.result-overlay{padding:0;background:rgba(3,7,18,.91)}
+.result-dialog{width:100%;height:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(28px,7vw,70px);border:0;border-radius:0;background:radial-gradient(ellipse at 50% 38%,rgba(75,91,148,.24),transparent 48%),linear-gradient(145deg,rgba(12,18,39,.99),rgba(4,9,23,.99));box-shadow:none}
+.result-dialog:before{inset:-20% -15% auto;height:55%;background:radial-gradient(ellipse,rgba(121,228,223,.13),transparent 68%)}
+.result-dialog:after{content:"";position:absolute;inset:18px;border:1px solid rgba(190,198,255,.09);border-radius:25px;pointer-events:none}
+.result-mark{width:82px;height:82px;border-radius:27px;font-size:36px;margin-bottom:25px}
+.result-dialog h3{max-width:650px;margin:13px 0;font-size:clamp(27px,6vw,48px);line-height:1.12;letter-spacing:-.055em}
+.result-dialog p{max-width:480px;font-size:clamp(12px,2vw,15px);line-height:1.8}
+.result-eyebrow{font-size:10px}
+.result-close{width:min(100%,300px);height:52px;margin-top:34px}
+.result-dialog.executing .result-mark{border-color:rgba(184,162,255,.45);background:rgba(184,162,255,.12);color:#c8b9ff;animation:loaderPulse 1.8s ease-in-out infinite}
+.result-dialog.executing .result-mark:before{content:"";position:absolute;inset:-9px;border:2px solid transparent;border-top-color:#79e4df;border-right-color:rgba(184,162,255,.7);border-radius:31px;animation:spinLoader 1s linear infinite}
+.result-dialog.executing .result-mark:after{inset:-17px;border-color:rgba(184,162,255,.14);animation:resultRing 2s ease-out infinite}
+.result-dialog.executing #resultMark{font-size:0}
+.result-dialog.executing #resultMark:after{content:"";position:absolute;width:9px;height:9px;border:0;border-radius:50%;background:#9ff8e8;box-shadow:0 0 18px #79e4df;inset:auto}
+.result-dialog.executing #resultClose{display:none}
+.result-dialog.executing #resultEyebrow{color:#c7b9ff}
+.executing-dots:after{content:"";display:inline-block;width:1.5em;text-align:left;animation:typingDots 1.2s steps(4,end) infinite}
+@keyframes spinLoader{to{transform:rotate(360deg)}}
+@keyframes loaderPulse{0%,100%{transform:scale(.96);box-shadow:0 0 20px rgba(184,162,255,.1)}50%{transform:scale(1.04);box-shadow:0 0 42px rgba(121,228,223,.2)}}
+@keyframes typingDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+@media(max-width:480px){.result-dialog{padding:28px}.result-dialog:after{inset:10px;border-radius:19px}.result-mark{width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){.result-dialog.executing .result-mark,.result-dialog.executing .result-mark:before,.result-dialog.executing .result-mark:after,.executing-dots:after{animation:none!important}}
+
+
+/* Minimal full-screen execution state: no spinner or progress bar */
+.result-dialog.executing .result-mark{width:12px;height:12px;margin-bottom:27px;border:0;border-radius:50%;background:#9ff8e8;box-shadow:0 0 0 7px rgba(121,228,223,.1),0 0 25px rgba(121,228,223,.8);font-size:0;animation:executeGlow 1.8s ease-in-out infinite}
+.result-dialog.executing .result-mark:before,.result-dialog.executing .result-mark:after{display:none}
+.result-dialog.executing #resultClose{display:block!important;width:auto;height:auto;margin-top:28px;padding:10px 17px;border:1px solid rgba(196,204,255,.22);border-radius:999px;background:rgba(255,255,255,.055);color:#dce5f5;font-size:9px;letter-spacing:.14em;box-shadow:none}
+.result-dialog.executing #resultTitle{font-size:clamp(28px,6vw,46px)}
+.result-dialog.executing #resultMessage{max-width:360px}
+@keyframes executeGlow{0%,100%{opacity:.65;box-shadow:0 0 0 6px rgba(121,228,223,.08),0 0 16px rgba(121,228,223,.55)}50%{opacity:1;box-shadow:0 0 0 11px rgba(121,228,223,.035),0 0 30px rgba(121,228,223,.95)}}
+
+/* Shared background video visibility + clear sound control */
+.video-bg,.photo{z-index:0!important}
+.video-bg video,.photo-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
+.video-shade,.shade,.veil{z-index:1!important}
+#net{z-index:2!important}
+.wrap,.shell{position:relative;z-index:3}
+#videoSoundToggle{position:fixed;left:max(16px,env(safe-area-inset-left));right:auto;bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(5,13,26,.88);color:#f4fbff;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 22px rgba(94,234,212,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#videoSoundToggle svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#videoSoundToggle[aria-pressed="true"]{border-color:rgba(94,234,212,.72);color:#9ff8e8;box-shadow:0 10px 32px rgba(0,0,0,.42),0 0 25px rgba(94,234,212,.28)}
+#videoSoundToggle:focus-visible{outline:3px solid #5eead4;outline-offset:4px}
+@media(max-width:480px){#videoSoundToggle{min-height:46px;padding:0 15px;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom))}}
+ .group-list{display:grid;gap:8px;margin-top:10px}.info b{display:block;margin-bottom:6px;color:#eaf7ff}.info p{overflow-wrap:anywhere;font-family:monospace;color:#9dece1} .error{color:#ffaaaa}
+
+/* Execution progress UI */
+.command-chip{position:relative;display:inline-flex;align-items:center;gap:9px;max-width:100%;margin:14px 0 4px;padding:8px 15px;border:1px solid rgba(184,162,255,.32);border-radius:999px;background:rgba(184,162,255,.09);font:700 10px var(--mono);color:#ded3ff;overflow-wrap:anywhere}
+.command-chip .dot{width:6px;height:6px;flex:none;border-radius:50%;background:#79e4df;box-shadow:0 0 10px #79e4df;animation:chipDot 1.4s ease-in-out infinite}
+.progress-block{position:relative;width:min(100%,430px);margin-top:26px;display:none}
+.result-dialog.executing .progress-block{display:block;animation:chipIn .4s ease both}
+.progress-head,.progress-foot{display:flex;justify-content:space-between;gap:10px;font:700 9px var(--mono);letter-spacing:.14em;color:#8f9cb6}
+.progress-head #progressPct{color:#9ff8e8}
+.progress-track{position:relative;height:6px;margin:10px 0 9px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.progress-fill{position:relative;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#b8a2ff,#79e4df);box-shadow:0 0 18px rgba(121,228,223,.55);transition:width .32s cubic-bezier(.25,.8,.3,1);overflow:hidden}
+.progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:fillShimmer 1.5s linear infinite}
+.result-meta{position:relative;display:none;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.result-dialog:not(.executing) .result-meta{display:flex;animation:chipIn .45s .12s ease both}
+.result-meta span{max-width:100%;padding:7px 12px;border:1px solid rgba(190,198,255,.16);border-radius:999px;background:rgba(255,255,255,.045);font:700 9px var(--mono);color:#b9c6da;overflow-wrap:anywhere}
+.result-meta b{color:#9ff8e8}
+@keyframes fillShimmer{to{transform:translateX(100%)}}
+@keyframes chipDot{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes chipIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+
+/* CEASER Christmas edition — restrained evergreen, cranberry and warm gold */
+:root{--accent:#e7c77c;--cyan:#83e2c1;--line:rgba(232,211,161,.2)}
+body{background:#07130f}
+.shade{background:linear-gradient(180deg,rgba(3,15,11,.42),rgba(5,10,18,.68)),radial-gradient(ellipse at 80% 8%,rgba(174,42,59,.18),transparent 45%)}
+.surface,.workflow{border-color:rgba(224,194,126,.24)}
+.kicker{color:#e8c982}.count{border-color:rgba(224,194,126,.3);background:rgba(224,194,126,.08);color:#f2dda8}
+.cmd-index{border-color:rgba(224,194,126,.3);background:rgba(224,194,126,.09);color:#f2dda8}
+.execute,.result-close{background:linear-gradient(105deg,#d9b96e,#8ed8b5);color:#102019}
+.holiday-topper{position:relative;z-index:4;display:flex;justify-content:center;margin:0 auto 13px;padding:8px 13px;width:max-content;max-width:100%;border:1px solid rgba(224,194,126,.28);border-radius:999px;background:rgba(15,39,29,.7);color:#f0d99f;font:700 9px var(--mono);letter-spacing:.13em;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.holiday-topper:before{content:"✦";margin-right:8px;color:#d98b8f}.holiday-topper:after{content:"✦";margin-left:8px;color:#d98b8f}
+.holiday-snow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.28;background-image:radial-gradient(2px 2px at 18px 35px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 78px 115px,#f4dfb2 98%,transparent),radial-gradient(2px 2px at 145px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snowDrift 22s linear infinite}
+@keyframes snowDrift{to{background-position:0 340px,0 340px,0 340px}}
+.wrap{z-index:3}
+#channelPromo{position:fixed;left:14px;bottom:76px;z-index:1500;width:min(330px,calc(100vw - 28px));display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid rgba(224,194,126,.32);border-radius:17px;background:linear-gradient(135deg,rgba(13,37,28,.96),rgba(26,23,30,.96));box-shadow:0 18px 55px rgba(0,0,0,.48),0 0 25px rgba(224,194,126,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:promoIn .55s cubic-bezier(.2,.8,.2,1) both}
+#channelPromo[hidden]{display:none!important}
+#channelPromo .promo-avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid rgba(232,201,130,.5);border-radius:50%;background:linear-gradient(145deg,#214b39,#6e2837);color:#f5dfaa;font-size:19px;font-weight:900}
+#channelPromo .promo-copy{min-width:0;display:grid;gap:3px;flex:1}
+#channelPromo .promo-copy b{font-size:10px;color:#f7e6bf}
+#channelPromo .promo-copy span{font-size:9px;color:#bdcbbb;line-height:1.35}
+#channelPromo .promo-link{padding:8px 10px;border-radius:10px;background:linear-gradient(110deg,#d8b66c,#a6d8b9);color:#13251b;font-size:9px;font-weight:900;white-space:nowrap}
+#channelPromo .promo-dismiss{align-self:flex-start;padding:2px 4px;border:0;background:transparent;color:#c7cbbb;font-size:17px;line-height:1}
+@keyframes promoIn{from{opacity:0;transform:translate(-18px,12px)}to{opacity:1;transform:none}}
+@media(max-width:480px){#channelPromo{left:10px;bottom:70px;width:min(330px,calc(100vw - 20px))}}
+@media(prefers-reduced-motion:reduce){.holiday-snow,#channelPromo{animation:none!important}}
+</style><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+<div class="video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="/VID-20261219-WA0067.mp4" type="video/mp4"></video></div><div class="shade"></div>
+<div class="holiday-snow" aria-hidden="true"></div><main class="wrap">
+<div class="holiday-topper">CEASER · SEASON’S GREETINGS 𓅓</div><header><div class="brand">CEASER <span>·</span> COMMAND HUB</div><a href="/bug-home.html">← Dashboard</a></header>
+<section class="surface">
+<div class="hero-row"><div><div class="kicker">PAIR BUG · CONTROL INTERFACE</div><h1>Command library</h1><p>A cleaner workspace for your Pair Bug tools. Choose a command to open its control panel.</p></div><div class="count">08 TOOLS</div></div>
+<div class="section"><div class="section-head"><b>DEVICE TOOLS</b><span>BLANK · CRASH · INVIS · DELAY</span></div><div class="cards">
+<button class="cmd-card" type="button" data-command="Blank"><span class="cmd-index">01</span><span class="cmd-copy"><b>Blank</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Crash"><span class="cmd-index">02</span><span class="cmd-copy"><b>Crash</b><small>Choose a device target</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Invis"><span class="cmd-index">03</span><span class="cmd-copy"><b>Invis</b><small>Choose iOS, Android or Group JID</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Delay"><span class="cmd-index">04</span><span class="cmd-copy"><b>Delay</b><small>Choose iOS, Android or Group JID</small></span><span class="hint-arrow">›</span></button>
+</div></div>
+<div class="section"><div class="section-head"><b>GROUP TOOLS</b><span>GROUP JID · BAN GC</span></div><div class="cards">
+<button class="cmd-card" type="button" data-command="Group JID"><span class="cmd-index">05</span><span class="cmd-copy"><b>Group JID</b><small>View session group IDs</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Find Group JID"><span class="cmd-index">06</span><span class="cmd-copy"><b>Find Group JID</b><small>Get a group ID from its invite link</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Ban GC"><span class="cmd-index">07</span><span class="cmd-copy"><b>Ban GC</b><small>Enter a group JID</small></span><span class="hint-arrow">›</span></button>
+<button class="cmd-card" type="button" data-command="Ping"><span class="cmd-index">08</span><span class="cmd-copy"><b>Ping</b><small>Check whether your linked number is online or offline</small></span><span class="hint-arrow">›</span></button>
+</div></div>
+</section>
+<section id="workflow" class="workflow" hidden aria-live="polite">
+<div class="workflow-top"><div><div class="kicker" id="wfKicker">COMMAND WORKFLOW</div><h2 id="wfTitle">Blank</h2><p id="wfSub">Choose a target platform.</p></div><button class="close" id="closeWf" type="button" aria-label="Close">×</button></div>
+<div id="platformArea" hidden>
+<div class="platforms">
+<button class="platform" type="button" data-platform="iOS"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt=""><span>iOS</span></button>
+<button class="platform" type="button" data-platform="Android"><img src="https://cdn.simpleicons.org/android/3DDC84" alt=""><span>Android</span></button>
+<button class="platform group-choice" type="button" data-platform="Group" aria-label="Group">⌂<span>Group JID</span></button>
+</div>
+</div>
+<div id="numberArea" class="form-area" hidden><label for="targetNumber">TARGET NUMBER</label><input class="input" id="targetNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="Enter target number with country code"><button type="button" class="execute" id="deviceExecute">Execute</button><div class="toast" id="deviceToast"></div></div>
+<div id="groupInfo" class="form-area" hidden><label for="groupTargetJid">GROUP JID</label><input class="input" id="groupTargetJid" placeholder="Paste the full group JID" autocomplete="off"><button type="button" class="execute" id="groupTargetExecute">Execute</button><div class="toast" id="groupTargetToast"></div></div>
+<div id="groupJidArea" hidden><div class="info">Loading group JIDs from your linked WhatsApp session…</div></div>
+<div id="findGidArea" hidden class="form-area"><label for="inviteLinkInput">WHATSAPP GROUP INVITE LINK</label><input class="input" id="inviteLinkInput" type="url" inputmode="url" placeholder="Paste invite link or existing group JID" autocomplete="off"><button type="button" class="execute" id="findGidExecute">Find Group JID</button><div class="toast" id="findGidToast"></div></div>
+<div id="banArea" hidden class="form-area"><label for="groupJidInput">GROUP JID</label><input class="input" id="groupJidInput" placeholder="Enter group JID" autocomplete="off"><button type="button" class="execute" id="banExecute">Execute</button><div class="toast" id="banToast"></div></div>
+</section>
+<div class="library-note">LIVE COMMANDS · Actions run once through your linked WhatsApp session.</div>
+</main>
+
+<div id="resultOverlay" class="result-overlay" aria-hidden="true">
+ <section id="resultDialog" class="result-dialog" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultMessage">
+  <div id="resultMark" class="result-mark" aria-hidden="true">✓</div>
+  <div id="resultEyebrow" class="result-eyebrow">COMMAND COMPLETED</div>
+  <h3 id="resultTitle">Command executed successfully</h3>
+  <p id="resultMessage">Your command has been completed by the linked bot session.</p>
+  <div id="commandChip" class="command-chip"><span class="dot"></span><span id="commandText">blank</span></div>
+  <div id="progressBlock" class="progress-block">
+    <div class="progress-head"><span id="progressStatus">Preparing request…</span><span id="progressPct">0%</span></div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    <div class="progress-foot"><span>ELAPSED</span><span id="resultElapsed">0.0s</span></div>
+  </div>
+  <div id="resultMeta" class="result-meta"></div>
+  <div id="resultCooldown" class="result-cooldown" aria-live="polite"></div>
+  <button id="resultCopy" class="result-close" type="button" hidden>COPY GROUP JID</button>
+  <button id="resultClose" class="result-close" type="button">CONTINUE</button>
+ </section>
+</div>
+
+<aside id="channelPromo" aria-label="CEASER WhatsApp channel promotion" hidden>
+ <div class="promo-avatar" aria-hidden="true">𓅓</div>
+ <div class="promo-copy"><b>𝕮𝖊𝖆𝖘𝖊𝖗 · WhatsApp Channel</b><span>Updates, releases and new tools.</span></div>
+ <a class="promo-link" href="https://whatsapp.com/channel/0029VbDJkwbB4hdbezuO9s2X" target="_blank" rel="noopener">VIEW CHANNEL ↗</a>
+ <button class="promo-dismiss" id="dismissChannelPromo" type="button" aria-label="Dismiss channel promotion">×</button>
+</aside>
+<button id="videoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><span>SOUND OFF</span></button><script>
+const $=id=>document.getElementById(id);
+(()=>{const ad=$('channelPromo');if(!ad)return;if(sessionStorage.getItem('ceaser_channel_ad_dismissed')!=='1')ad.hidden=false;$('dismissChannelPromo').onclick=()=>{ad.hidden=true;sessionStorage.setItem('ceaser_channel_ad_dismissed','1')}})();
+const token=sessionStorage.getItem('ceaser_bug_token'),username=sessionStorage.getItem('ceaser_bug_user');
+if(!token||!username)location.replace('/bug-login.html');
+const headers=()=>({'Authorization':'Bearer '+token,'Content-Type':'application/json'});
+let active='',session=null,pollTimer=null,selectedPlatform='',lastFoundGid='',cooldownTimer=null,cooldownUntil=0;
+let progressTimer=null,progressValue=0,startedAt=0,lastPayload=null;
+function startCooldown(){
+ cooldownUntil=Date.now()+10000;
+ document.querySelectorAll('.execute').forEach(button=>{button.disabled=true;});
+ updateCooldown();
+ clearInterval(cooldownTimer);
+ cooldownTimer=setInterval(updateCooldown,250);
+}
+function updateCooldown(){
+ const remaining=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));
+ const line=$('resultCooldown');
+ if(line)line.textContent=remaining>0?'NEXT COMMAND AVAILABLE IN '+remaining+'s':'You can execute another command now.';
+ document.querySelectorAll('.execute').forEach(button=>{button.disabled=remaining>0;});
+ if(remaining===0){clearInterval(cooldownTimer);cooldownTimer=null;}
+}
+function commandEcho(payload){
+ const p=payload||{},parts=[commandLabel()];
+ if(p.platform)parts.push(String(p.platform).toUpperCase());
+ const target=p.phone||p.groupJid||p.inviteLink||'';
+ if(target)parts.push(String(target));
+ return parts.join(' · ');
+}
+function renderProgress(){
+ const pct=Math.round(progressValue);
+ $('progressFill').style.width=pct+'%';
+ $('progressPct').textContent=pct+'%';
+ $('progressStatus').textContent=pct<15?'Preparing request…':pct<40?'Connecting to bot session…':pct<68?'Waiting for command result…':pct<92?'Processing response…':'Finalising execution…';
+ $('resultElapsed').textContent=((Date.now()-startedAt)/1000).toFixed(1)+'s';
+}
+function startProgress(){
+ clearInterval(progressTimer);progressValue=0;startedAt=Date.now();
+ $('progressFill').style.width='0%';renderProgress();
+ progressTimer=setInterval(()=>{
+  const remaining=94-progressValue;
+  progressValue=Math.min(94,progressValue+Math.max(.35,remaining*.055));
+  renderProgress();
+ },240);
+}
+function finishProgress(){
+ clearInterval(progressTimer);progressTimer=null;progressValue=100;
+ $('progressFill').style.width='100%';$('progressPct').textContent='100%';
+ $('progressStatus').textContent='Completed';
+ if(startedAt)$('resultElapsed').textContent=((Date.now()-startedAt)/1000).toFixed(1)+'s';
+}
+function stopProgress(){clearInterval(progressTimer);progressTimer=null;}
+function showExecuting(payload){
+ lastPayload=payload||null;
+ const overlay=$('resultOverlay'),dialog=$('resultDialog');
+ dialog.classList.remove('failed');dialog.classList.add('executing');
+ $('resultMark').textContent='';
+ $('resultEyebrow').textContent='CEASER · LIVE EXECUTION';
+ $('commandText').textContent=commandEcho(lastPayload);
+ $('resultTitle').textContent='Executing command…';
+ $('resultMessage').textContent=commandLabel()+' is being processed by your linked bot session. Please wait for the result.';
+ $('resultMeta').replaceChildren();
+ updateCooldown();
+ $('resultClose').style.display='none';$('resultCopy').hidden=true;
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+ startProgress();
+}
+function showComingSoon(){
+ stopProgress();
+ const dialog=$('resultDialog'),overlay=$('resultOverlay');
+ dialog.classList.remove('executing','failed');
+ $('resultMark').textContent='…';
+ $('resultEyebrow').textContent='CEASER · COMMAND UPDATE';
+ $('resultTitle').textContent=commandLabel()+' is Under Management';
+ $('resultMessage').textContent='This command is currently under management and is coming soon. It is not available to execute yet.';
+ $('commandText').textContent=commandLabel()+' · COMING SOON';
+ $('resultMeta').replaceChildren();
+ $('resultCooldown').textContent='';
+ $('resultCopy').hidden=true;
+ $('resultClose').style.display='block';$('resultClose').textContent='GOT IT';
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+}
+
+function showResult(success,title,message){
+ finishProgress();
+ const overlay=$('resultOverlay'),dialog=$('resultDialog');
+ dialog.classList.remove('executing');dialog.classList.toggle('failed',!success);
+ $('resultClose').style.display='block';$('resultClose').textContent='CONTINUE';
+ $('resultMark').textContent=success?'✓':'!';
+ $('resultEyebrow').textContent=success?'COMMAND EXECUTED SUCCESSFULLY':'COMMAND FAILED';
+ $('commandText').textContent=commandEcho(lastPayload);
+ $('resultTitle').textContent=title;$('resultMessage').textContent=message;
+ const meta=$('resultMeta');meta.replaceChildren();
+ const addMeta=(label,value)=>{
+  const chip=document.createElement('span'),b=document.createElement('b');
+  chip.append(document.createTextNode(label+' '));b.textContent=String(value);chip.append(b);meta.append(chip);
+ };
+ addMeta('TIME',new Date().toLocaleTimeString());
+ if(startedAt)addMeta('DURATION',((Date.now()-startedAt)/1000).toFixed(1)+'s');
+ const target=lastPayload&&(lastPayload.phone||lastPayload.groupJid||lastPayload.inviteLink);
+ if(target)addMeta('TARGET',target);
+ $('resultCopy').hidden=!(success&&lastFoundGid);$('resultCopy').textContent='COPY GROUP JID';
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+ $('resultClose').focus();
+}
+function hideResult(){
+ $('resultOverlay').classList.remove('open');
+ $('resultOverlay').setAttribute('aria-hidden','true');
+ stopProgress();
+}
+$('resultClose').onclick=hideResult;
+$('resultCopy').onclick=async()=>{if(!lastFoundGid)return;try{await navigator.clipboard.writeText(lastFoundGid);$('resultCopy').textContent='COPIED ✓'}catch(_){$('resultCopy').textContent='COPY UNAVAILABLE'}};
+$('resultOverlay').addEventListener('click',e=>{if(e.target===$('resultOverlay'))hideResult()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('resultOverlay').classList.contains('open'))hideResult()});
+function commandLabel(){return ({blank:'Blank',crash:'Crash',invis:'Invis',delay:'Delay',bangc:'Ban GC',groupjid:'Group JID',findgid:'Find Group JID',ping:'Ping'})[active]||'Command';}
+async function getSession(){const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not load session');const s=(d.sessions||[]).find(x=>x.status==='online')||(d.sessions||[])[0];if(!s)throw Error('No linked WhatsApp session. Pair a number first.');if(s.status!=='online')throw Error('Your linked WhatsApp session is offline.');return s}
+function resetForms(){
+ $('platformArea').hidden=true;$('numberArea').hidden=true;$('groupInfo').hidden=true;
+ $('banArea').hidden=true;$('groupJidArea').hidden=true;$('findGidArea').hidden=true;
+ $('deviceToast').textContent='';$('groupTargetToast').textContent='';$('banToast').textContent='';
+ $('targetNumber').value='';$('groupTargetJid').value='';$('groupJidInput').value='';$('inviteLinkInput').value='';lastFoundGid='';
+ document.querySelectorAll('[data-platform]').forEach(b=>b.classList.remove('selected'));
+ selectedPlatform='';
+}
+function show(command){
+ active=command;resetForms();$('workflow').hidden=false;
+ $('wfTitle').textContent=command==='groupjid'?'Group JIDs':command==='bangc'?'Ban GC':command[0].toUpperCase()+command.slice(1);
+ $('wfSub').textContent='Checking your linked WhatsApp session…';
+ if(command==='groupjid')$('groupJidArea').hidden=false;
+ if(command==='bangc')$('banArea').hidden=false;
+ if(command==='findgid')$('findGidArea').hidden=false;
+ if(['blank','crash','invis','delay'].includes(command))$('platformArea').hidden=false;
+ $('workflow').scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(command==='ping'){checkPing();return}getSession().then(s=>{session=s;$('wfSub').textContent='Linked session · '+(s.phone||s.id);if(command==='groupjid')run({action:'groupjid'},$('wfSub'))}).catch(e=>{$('wfSub').textContent=e.message});
+}
+
+async function checkPing(){
+ const display=$('wfSub');showExecuting({action:'ping'});display.textContent='Checking linked number status…';
+ try{
+  const r=await fetch('/api/sessions',{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Could not check session status.');
+  const s=(d.sessions||[])[0];
+  if(!s){display.textContent='No linked number found.';showResult(false,'No linked number','Pair a WhatsApp number first, then run Ping again.');return}
+  const status=String(s.status||'offline').toLowerCase();
+  const phone=s.phone||s.id||'Linked number';
+  if(status==='online'){
+   display.textContent='ONLINE · '+phone;
+   showResult(true,'Number is ONLINE',phone+' is connected to the Pair Bug session.');
+  }else if(status==='connecting'){
+   display.textContent='CONNECTING · '+phone;
+   showResult(false,'Number is CONNECTING',phone+' is not fully online yet. Check again shortly.');
+  }else{
+   display.textContent='OFFLINE · '+phone;
+   showResult(false,'Number is OFFLINE',phone+' is not currently connected to the Pair Bug session.');
+  }
+ }catch(e){display.textContent='Status check failed: '+e.message;showResult(false,'Ping failed',e.message)}
+}
+document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>show(({Blank:'blank',Crash:'crash', 'Invis':'invis','Delay':'delay','Group JID':'groupjid','Find Group JID':'findgid','Ban GC':'bangc','Ping':'ping'})[b.dataset.command])));
+document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{
+ selectedPlatform=b.dataset.platform;
+ document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('selected',x===b));
+ $('numberArea').hidden=selectedPlatform==='Group';
+ $('groupInfo').hidden=selectedPlatform!=='Group';
+ $('deviceToast').textContent='';$('groupTargetToast').textContent='';
+ $('wfSub').textContent=selectedPlatform==='Group'?'Enter the group JID for the '+active+' command.':'Enter the phone number for '+selectedPlatform+'.';
+}));
+$('closeWf').onclick=()=>{$('workflow').hidden=true;session=null;clearTimeout(pollTimer)};
+function renderGroups(groups){
+ const area=$('groupJidArea');area.replaceChildren();
+ const head=document.createElement('div');head.className='info';head.textContent=groups.length+' GROUPS FOUND';area.append(head);
+ if(!groups.length){const p=document.createElement('p');p.textContent='No groups were returned for this linked session.';area.append(p);return}
+ groups.forEach((g,i)=>{const card=document.createElement('div');card.className='info';const name=document.createElement('b');name.textContent=(i+1)+'. '+(g.name||'Unnamed group');const jid=document.createElement('p');jid.textContent=g.jid||'';const copy=document.createElement('button');copy.className='execute';copy.textContent='Copy JID';copy.onclick=async()=>{try{await navigator.clipboard.writeText(g.jid);copy.textContent='Copied ✓'}catch(_){copy.textContent='Copy unavailable'}};card.append(name,jid,copy);area.append(card)})
+}
+async function run(payload,display){
+ if(active==='invis'||active==='delay'){showComingSoon();return;}
+ startCooldown();
+ showExecuting(payload);
+ if(!session){display.textContent='No linked session available.';showResult(false,commandLabel()+' failed','No linked WhatsApp session is available. Please reconnect and try again.');return}
+ display.textContent='Sending request to bot script…';
+ try{
+  const r=await fetch('/api/bug/command',{method:'POST',headers:headers(),body:JSON.stringify({...payload,sessionName:session.id})}),d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Command request failed');
+  await poll(d.id,display);
+ }catch(e){display.textContent='✕ '+e.message;showResult(false,commandLabel()+' failed',e.message)}
+}
+async function poll(id,display,n=0){
+ if(n>80){const message='Bot script did not return a result. Check that bug-bot.js and webpoller.js are running.';display.textContent=message;showResult(false,commandLabel()+' timed out',message);return}
+ try{
+  const r=await fetch('/api/bug/command/'+encodeURIComponent(id),{headers:headers(),cache:'no-store'}),d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Status check failed');
+  if(d.status==='error')throw Error(d.error||'Bot command failed');
+  if(d.status==='done'){
+   const result=d.result||{};
+   if(result.success===false)throw Error(result.message||'The bot reported that this command failed.');
+   if(active==='findgid'){
+    lastFoundGid=String(result.groupJid||result.gid||'');
+    if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(lastFoundGid))throw Error('The bot did not return a valid group JID.');
+    const groupName=result.groupName||'WhatsApp group';
+    const message=groupName+'\n'+lastFoundGid;
+    $('findGidToast').textContent='Group JID found: '+lastFoundGid;
+    showResult(true,'Group JID found',message);
+   }else if(active==='groupjid'){
+    renderGroups(result.groups||[]);
+    const message=result.message||((result.count??(result.groups||[]).length)+' groups fetched');
+    $('wfSub').textContent=message;
+    showResult(true,'Group JIDs loaded',message);
+   }else{
+    const message=result.message||commandLabel()+' command has been executed successfully.';
+    display.textContent=message;
+    showResult(true,commandLabel()+' command completed',message);
+   }
+   return;
+  }
+  display.textContent='Waiting for bot script…';
+  pollTimer=setTimeout(()=>poll(id,display,n+1),1500);
+ }catch(e){display.textContent='✕ '+e.message;showResult(false,commandLabel()+' failed',e.message)}
+}
+$('deviceExecute').onclick=()=>{
+ if(active==='invis'||active==='delay'){showComingSoon();return;}
+ const phone=$('targetNumber').value.replace(/\D/g,'');
+ if(!/^\d{9,15}$/.test(phone)){$('deviceToast').textContent='Enter a valid phone number with country code.';return}
+ const payload={action:active,platform:selectedPlatform,targetType:'phone',phone};
+ run(payload,$('deviceToast'));
+};
+$('groupTargetExecute').onclick=()=>{
+ if(active==='invis'||active==='delay'){showComingSoon();return;}
+ const groupJid=$('groupTargetJid').value.trim();
+ if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('groupTargetToast').textContent='Enter a valid group JID ending in @g.us.';return}
+ run({action:active,platform:'Group',targetType:'group',groupJid},$('groupTargetToast'));
+};
+$('findGidExecute').onclick=()=>{
+ const inviteLink=$('inviteLinkInput').value.trim();
+ const validJid=/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(inviteLink);
+ const validInvite=/^(?:https?:\/\/)?chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}(?:[?#].*)?$/i.test(inviteLink);
+ if(!validJid&&!validInvite){$('findGidToast').textContent='Paste a WhatsApp group invite link or a valid group JID.';return}
+ run({action:'findgid',inviteLink},$('findGidToast'));
+};
+$('banExecute').onclick=()=>{
+ const groupJid=$('groupJidInput').value.trim();
+ if(!/^[0-9]{1,30}(?:-[0-9]{1,30})?@g\.us$/.test(groupJid)){$('banToast').textContent='Enter a valid group JID ending in @g.us.';return}
+ run({action:'bangc',groupJid},$('banToast'));
+};
+(()=>{const video=document.querySelector('.video-bg video'),button=$('videoSoundToggle');if(!video||!button)return;const label=button.querySelector('span');video.muted=true;button.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted)video.play().catch(()=>{});label.textContent=video.muted?'SOUND OFF':'SOUND ON';button.setAttribute('aria-pressed',String(!video.muted));button.setAttribute('aria-label',video.muted?'Turn video sound on':'Mute video sound')})})();
+</script>
+<button class="install-app" id="installAppButton" type="button">INSTALL APP ↓</button><script>let ceaserInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ceaserInstallPrompt=e});document.getElementById("installAppButton")?.addEventListener("click",async()=>{if(ceaserInstallPrompt){ceaserInstallPrompt.prompt();await ceaserInstallPrompt.userChoice;ceaserInstallPrompt=null}else alert("To install CEASER: open this site in Chrome, tap the menu ⋮, then choose Install app or Add to Home screen.")});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script></body></html>
