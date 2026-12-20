@@ -45,7 +45,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 a{color:inherit;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid var(--tl);outline-offset:3px}
 [hidden]{display:none!important}
 /* background photo */
-.photo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-3;background:#000 url(bg.jpg) 50% 12%/cover no-repeat;transform:translateZ(0);pointer-events:none}
+.photo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-3;background:#000;transform:translateZ(0);pointer-events:none}
 .veil{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;background:radial-gradient(70% 38% at 50% 100%,rgba(94,234,212,.2),transparent 70%),radial-gradient(60% 34% at 88% 0,rgba(96,165,250,.2),transparent 65%),linear-gradient(180deg,rgba(6,10,19,.28) 0,rgba(6,10,19,.54) 34%,rgba(6,10,19,.86) 66%,rgba(6,10,19,.95) 100%)}
 #net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.75}
 /* boot */
@@ -324,13 +324,13 @@ dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(8px)}
 /* Final pairing console glass treatment */
 .cons{width:min(100%,660px);border:1px solid rgba(164,220,238,.28);border-radius:30px;background:rgba(5,13,25,.24);box-shadow:0 28px 90px rgba(0,0,0,.28),0 0 55px rgba(94,234,212,.08)}
 .cin{background:linear-gradient(145deg,rgba(8,18,32,.57),rgba(4,13,24,.43));backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%)}
-.cb{padding:clamp(20px,5vw,32px);min-height:470px}
+.cb{padding:clamp(16px,4vw,26px);min-height:360px}
 .seg{padding:5px;background:rgba(2,9,18,.25);border-color:rgba(164,220,238,.16)}
 .seg button{min-height:52px}
 .field{background:rgba(1,8,17,.25);border-color:rgba(164,220,238,.28)}
 .go{box-shadow:0 12px 32px rgba(68,192,201,.17)}
 #pBot{min-height:280px}
-@media(min-width:600px){.cb{min-height:500px;padding:30px}.cons{border-radius:32px}}
+@media(min-width:600px){.cb{min-height:390px;padding:24px}.cons{border-radius:28px}}
 @media(prefers-reduced-motion:no-preference){.cons{animation:consoleFloat 8s ease-in-out infinite}@keyframes consoleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}}
 
 </style>

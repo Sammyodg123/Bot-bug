@@ -1,64 +1,93 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07110f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050d0b">
 <title>CEASER · WhatsApp Ban Check</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07110f;--text:#f4f7f5;--muted:#9baaa4;--green:#25d366;--line:#ffffff1c;--danger:#ff6b6b;--ok:#3ddc97}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#163b30,#091a15 48%,#050b09);color:var(--text);font-family:"DM Sans",sans-serif;display:flex;align-items:flex-start;justify-content:center;padding:calc(22px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-.wrap{width:min(100%,440px)}
-.top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 20px}.brand{font:700 13px "Space Grotesk";letter-spacing:.22em;color:#e6fff0;display:flex;align-items:center;gap:6px}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:30px;color:#cfe8dd;text-decoration:none;font:600 11px "DM Sans";background:rgba(255,255,255,.03)}
-.card{padding:clamp(22px,6.5vw,32px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#14231fee,#0c1715f5);box-shadow:0 28px 90px #0008}
-.logo{width:52px;height:52px;border-radius:18px;background:#25d36616;border:1px solid #25d36655;display:grid;place-items:center;color:var(--green);font-size:25px}
-.eyebrow{margin:24px 0 8px;color:var(--green);font:700 10px "Space Grotesk";letter-spacing:.2em}
-h1{font:600 clamp(26px,7vw,32px)/1.15 "Space Grotesk";letter-spacing:-.04em;margin:0}
-.intro{font-size:13px;line-height:1.7;color:var(--muted);margin:12px 0 24px}
-.label{display:block;margin:0 0 9px;font-size:12px;font-weight:600;color:#dce8e1}
-input{width:100%;height:54px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#06100d;color:var(--text);font:600 15px "DM Sans";outline:none;transition:border-color .15s}
-input:focus{border-color:#25d36688}
-.submit{width:100%;height:52px;margin-top:16px;border:0;border-radius:14px;background:var(--green);color:#06200f;font:700 12px "Space Grotesk";letter-spacing:.1em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
-.submit:disabled{opacity:.6;cursor:wait}
+:root{color-scheme:dark;--bg:#050d0b;--text:#f4f7f5;--muted:#93a69f;--green:#25d366;--mint:#7af5cf;--line:#ffffff17;--danger:#ff6b6b;--ok:#3ddc97}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:#050d0b;color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:clip;position:relative}
+
+/* animated scan backdrop */
+.scan-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#123b2c,#071712 52%,#040a08)}
+.scan-bg .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;mix-blend-mode:screen;animation:orbit 20s ease-in-out infinite}
+.scan-bg .orb.o1{width:260px;height:260px;left:-70px;top:10%;background:radial-gradient(circle,#25d366,transparent 70%)}
+.scan-bg .orb.o2{width:220px;height:220px;right:-60px;top:46%;background:radial-gradient(circle,#7caaff,transparent 70%);animation-delay:-7s;animation-duration:26s}
+.scan-bg .orb.o3{width:200px;height:200px;left:20%;bottom:-60px;background:radial-gradient(circle,#ffe08a,transparent 70%);opacity:.3;animation-delay:-13s;animation-duration:24s}
+.scanline{position:absolute;left:0;right:0;height:140px;background:linear-gradient(180deg,transparent,rgba(122,245,207,.07),transparent);animation:sweep 6s linear infinite}
+@keyframes orbit{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-22px)}66%{transform:translate(-16px,16px)}}
+@keyframes sweep{0%{top:-140px}100%{top:100%}}
+@media(prefers-reduced-motion:reduce){.orb,.scanline{animation:none}}
+
+.wrap{position:relative;z-index:2;width:min(100% - 32px,440px);margin-inline:auto;padding:calc(20px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 18px}
+.brand{font:700 13px "Space Grotesk";letter-spacing:.22em;color:#e6fff0;display:flex;align-items:center;gap:7px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:30px;color:#cfe8dd;text-decoration:none;font:600 11px "DM Sans";background:rgba(255,255,255,.04)}
+
+.card{position:relative;padding:clamp(22px,6.5vw,30px);border:1px solid rgba(122,245,207,.18);border-radius:26px;background:linear-gradient(165deg,rgba(14,32,26,.82),rgba(6,15,12,.92));box-shadow:0 30px 90px #000a,inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(18px)}
+.scan-ring{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,rgba(37,211,102,.16),rgba(122,170,255,.06));border:1px solid rgba(122,245,207,.35)}
+.scan-ring:before{content:"";position:absolute;inset:-5px;border-radius:22px;border:1px solid rgba(122,245,207,.25);animation:pulse-ring 2.4s ease-out infinite}
+@keyframes pulse-ring{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.scan-ring span{font-size:25px;color:var(--mint)}
+.eyebrow{margin:20px 0 7px;color:var(--mint);font:700 10px "Space Grotesk";letter-spacing:.2em;display:flex;align-items:center;gap:7px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font:600 clamp(25px,7vw,31px)/1.15 "Space Grotesk";letter-spacing:-.04em;margin:0}
+.intro{font-size:12.5px;line-height:1.7;color:var(--muted);margin:11px 0 22px}
+.label{display:block;margin:0 0 8px;font-size:11.5px;font-weight:600;color:#cfe3da;letter-spacing:.02em}
+.field{position:relative;display:flex;align-items:center}
+.field .prefix{position:absolute;left:15px;color:#6f9185;font:600 14px "DM Sans"}
+input{width:100%;height:52px;padding:0 16px 0 16px;border-radius:14px;border:1px solid var(--line);background:#06110d;color:var(--text);font:600 14.5px "DM Sans";outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:#25d36677;box-shadow:0 0 0 3px #25d36622}
+.submit{width:100%;height:52px;margin-top:15px;border:0;border-radius:14px;background:linear-gradient(120deg,#25d366,#19b857);color:#06200f;font:700 12px "Space Grotesk";letter-spacing:.1em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 30px #25d36633}
+.submit:disabled{opacity:.65;cursor:wait}
 .spinner{width:15px;height:15px;border-radius:50%;border:2px solid #06200f55;border-top-color:#06200f;animation:spin .7s linear infinite;display:none}
 .submit.loading .spinner{display:inline-block}
 @keyframes spin{to{transform:rotate(360deg)}}
-.helper{font-size:11.5px;color:#9aaca2;line-height:1.6;margin:12px 2px 0;min-height:18px}
-.foot{text-align:center;color:#718178;font-size:10.5px;margin:24px 0 0;line-height:1.6}
+.helper{font-size:11px;color:#92a69e;line-height:1.6;margin:11px 2px 0;min-height:16px}
+.foot{text-align:center;color:#5e736c;font-size:10px;margin:22px 0 0;line-height:1.6}
 
-.overlay{position:fixed;inset:0;z-index:999;display:flex;align-items:flex-end;justify-content:center;padding:0;background:rgba(2,8,6,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+/* popup */
+.overlay{position:fixed;inset:0;z-index:999;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,8,6,.74);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .overlay.show{opacity:1;visibility:visible}
 @media(min-width:620px){.overlay{align-items:center;padding:18px}}
-.popup{width:100%;max-width:440px;max-height:92svh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;background:linear-gradient(165deg,#102520,#071410 60%);border:1px solid var(--line);box-shadow:0 -10px 60px #000a;transform:translateY(26px);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:4px 0 max(18px,env(safe-area-inset-bottom))}
+.popup{width:100%;max-width:440px;max-height:92svh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:26px 26px 0 0;background:linear-gradient(170deg,#0f241d,#060f0c 65%);border:1px solid rgba(122,245,207,.16);box-shadow:0 -14px 70px #000c;transform:translateY(30px);transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:4px 0 max(18px,env(safe-area-inset-bottom))}
 .overlay.show .popup{transform:translateY(0)}
-@media(min-width:620px){.popup{border-radius:24px;transform:translateY(16px) scale(.98)}}
-.popup-handle{width:40px;height:4px;border-radius:10px;background:#ffffff2a;margin:10px auto 2px}
-.popup-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 2px}
-.popup-title{font:800 15px "Space Grotesk";letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+@media(min-width:620px){.popup{border-radius:26px;transform:translateY(16px) scale(.97)}}
+.popup-handle{width:38px;height:4px;border-radius:10px;background:#ffffff26;margin:10px auto 0}
+.popup-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0}
+.popup-title{font:800 14.5px "Space Grotesk";letter-spacing:.07em;display:flex;align-items:center;gap:8px;color:#e6fff0}
 .popup-close{width:32px;height:32px;border:0;border-radius:50%;background:#ffffff10;color:#cfe3da;font-size:18px;line-height:1}
-.verdict-band{margin:14px 20px 0;padding:14px 16px;border-radius:16px;display:flex;align-items:center;gap:12px;font:700 13px "Space Grotesk";letter-spacing:.06em}
-.verdict-band.banned{background:linear-gradient(120deg,#3a1414,#2a0d0d);color:#ff9d9d;border:1px solid #ff6b6b3a}
-.verdict-band.clean{background:linear-gradient(120deg,#113526,#0b241a);color:#8af0c6;border:1px solid #3ddc973a}
-.verdict-band.unknown{background:linear-gradient(120deg,#2a2614,#211d0d);color:#f0dd8a;border:1px solid #e9d14a3a}
-.verdict-icon{font-size:20px}
-.section-title{margin:20px 20px 10px;color:#7f9389;font:700 10px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase}
-.rows{margin:0 20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#06110e88}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}
+.verdict-band{position:relative;overflow:hidden;margin:16px 20px 0;padding:16px;border-radius:18px;display:flex;align-items:center;gap:13px}
+.verdict-band .vi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:none}
+.verdict-band .vt{font:700 13.5px "Space Grotesk";letter-spacing:.05em}
+.verdict-band .vs{display:block;margin-top:2px;font-size:10.5px;color:#9fb3ab;font-weight:500;letter-spacing:.02em}
+.verdict-band.banned{background:linear-gradient(120deg,#3a1414,#230c0c);border:1px solid #ff6b6b33}
+.verdict-band.banned .vi{background:#ff6b6b22;color:#ff9d9d}
+.verdict-band.clean{background:linear-gradient(120deg,#0f3326,#0a2117);border:1px solid #3ddc9733}
+.verdict-band.clean .vi{background:#3ddc9722;color:#8af0c6}
+.verdict-band.unknown{background:linear-gradient(120deg,#2a2210,#20190b);border:1px solid #e9d14a33}
+.verdict-band.unknown .vi{background:#e9d14a22;color:#f0dd8a}
+.section-title{margin:20px 20px 9px;color:#6d8a7f;font:700 9.5px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase}
+.rows{margin:0 20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#061611a6}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
-.row .k{color:#8ba198;font-size:12px}
-.row .v{font-weight:700;font-size:12.5px;text-align:right;overflow-wrap:anywhere}
-.popup-foot{text-align:center;color:#6f8379;font-size:11px;margin:20px 20px 6px;line-height:1.7}
+.row .k{color:#86a097;font-size:11.5px}
+.row .v{font-weight:700;font-size:12px;text-align:right;overflow-wrap:anywhere;color:#f0f5f2}
+.popup-foot{text-align:center;color:#5e736c;font-size:10.5px;margin:20px 20px 4px;line-height:1.7}
 </style></head><body>
+<div class="scan-bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="scanline"></div></div>
 <main class="wrap">
 <header class="top"><div class="brand">𓅓 CEASER</div><a class="back" href="/">← Back</a></header>
 <section class="card">
-<div class="logo" aria-hidden="true">◉</div>
-<div class="eyebrow">WHATSAPP NUMBER LOOKUP</div>
+<div class="scan-ring" aria-hidden="true"><span>◉</span></div>
+<div class="eyebrow"><i></i> LIVE WHATSAPP LOOKUP</div>
 <h1>Check a number</h1>
-<p class="intro">Paste the phone number with its country code — no selector needed, no formatting required.</p>
+<p class="intro">Paste a WhatsApp number with its country code. We run it through the live verification service and show the result instantly.</p>
 <form id="form">
 <label class="label" for="number">Phone number</label>
-<input id="number" name="number" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 2347066248340" required>
+<div class="field"><input id="number" name="number" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 2347066248340" required></div>
 <button class="submit" id="submit" type="submit"><span class="spinner"></span><span id="submitLabel">CHECK NUMBER</span></button>
 <div class="helper" id="hint" role="status" aria-live="polite"></div>
 </form>
@@ -70,7 +99,7 @@ input:focus{border-color:#25d36688}
 <div class="popup" id="popup">
 <div class="popup-handle"></div>
 <div class="popup-head"><div class="popup-title" id="popupTitle">🚫 CEASER CHECKER</div><button class="popup-close" id="popupClose" aria-label="Close">×</button></div>
-<div class="verdict-band" id="verdictBand"><span class="verdict-icon" id="verdictIcon">◉</span><span id="verdictText">—</span></div>
+<div class="verdict-band" id="verdictBand"><span class="vi" id="verdictIcon">◉</span><span><span class="vt" id="verdictText">—</span><span class="vs" id="verdictSub">Scan complete</span></span></div>
 <div class="section-title">Information</div>
 <div class="rows" id="infoRows"></div>
 <div class="section-title" id="banSectionTitle" style="display:none">Ban information</div>
@@ -81,7 +110,7 @@ input:focus{border-color:#25d36688}
 
 <script>
 const form=document.getElementById('form'),number=document.getElementById('number'),submit=document.getElementById('submit'),submitLabel=document.getElementById('submitLabel'),hint=document.getElementById('hint');
-const overlay=document.getElementById('overlay'),popupClose=document.getElementById('popupClose'),verdictBand=document.getElementById('verdictBand'),verdictIcon=document.getElementById('verdictIcon'),verdictText=document.getElementById('verdictText');
+const overlay=document.getElementById('overlay'),popupClose=document.getElementById('popupClose'),verdictBand=document.getElementById('verdictBand'),verdictIcon=document.getElementById('verdictIcon'),verdictText=document.getElementById('verdictText'),verdictSub=document.getElementById('verdictSub');
 const infoRows=document.getElementById('infoRows'),banRows=document.getElementById('banRows'),banSectionTitle=document.getElementById('banSectionTitle');
 
 const DIAL={ "1":"🇺🇸 United States / Canada","7":"🇷🇺 Russia / Kazakhstan","20":"🇪🇬 Egypt","27":"🇿🇦 South Africa","30":"🇬🇷 Greece","31":"🇳🇱 Netherlands","32":"🇧🇪 Belgium","33":"🇫🇷 France","34":"🇪🇸 Spain","39":"🇮🇹 Italy","40":"🇷🇴 Romania","41":"🇨🇭 Switzerland","43":"🇦🇹 Austria","44":"🇬🇧 United Kingdom","45":"🇩🇰 Denmark","46":"🇸🇪 Sweden","47":"🇳🇴 Norway","48":"🇵🇱 Poland","49":"🇩🇪 Germany","51":"🇵🇪 Peru","52":"🇲🇽 Mexico","54":"🇦🇷 Argentina","55":"🇧🇷 Brazil","56":"🇨🇱 Chile","57":"🇨🇴 Colombia","60":"🇲🇾 Malaysia","61":"🇦🇺 Australia","62":"🇮🇩 Indonesia","63":"🇵🇭 Philippines","64":"🇳🇿 New Zealand","65":"🇸🇬 Singapore","66":"🇹🇭 Thailand","81":"🇯🇵 Japan","82":"🇰🇷 South Korea","84":"🇻🇳 Vietnam","86":"🇨🇳 China","90":"🇹🇷 Turkey","91":"🇮🇳 India","92":"🇵🇰 Pakistan","93":"🇦🇫 Afghanistan","94":"🇱🇰 Sri Lanka","95":"🇲🇲 Myanmar","98":"🇮🇷 Iran","211":"🇸🇸 South Sudan","212":"🇲🇦 Morocco","213":"🇩🇿 Algeria","216":"🇹🇳 Tunisia","218":"🇱🇾 Libya","220":"🇬🇲 Gambia","221":"🇸🇳 Senegal","222":"🇲🇷 Mauritania","223":"🇲🇱 Mali","224":"🇬🇳 Guinea","225":"🇨🇮 Côte d'Ivoire","226":"🇧🇫 Burkina Faso","227":"🇳🇪 Niger","228":"🇹🇬 Togo","229":"🇧🇯 Benin","230":"🇲🇺 Mauritius","231":"🇱🇷 Liberia","232":"🇸🇱 Sierra Leone","233":"🇬🇭 Ghana","234":"🇳🇬 Nigeria","235":"🇹🇩 Chad","236":"🇨🇫 Central African Republic","237":"🇨🇲 Cameroon","238":"🇨🇻 Cabo Verde","239":"🇸🇹 São Tomé and Príncipe","240":"🇬🇶 Equatorial Guinea","241":"🇬🇦 Gabon","242":"🇨🇬 Congo","243":"🇨🇩 DR Congo","244":"🇦🇴 Angola","245":"🇬🇼 Guinea-Bissau","248":"🇸🇨 Seychelles","249":"🇸🇩 Sudan","250":"🇷🇼 Rwanda","251":"🇪🇹 Ethiopia","252":"🇸🇴 Somalia","253":"🇩🇯 Djibouti","254":"🇰🇪 Kenya","255":"🇹🇿 Tanzania","256":"🇺🇬 Uganda","257":"🇧🇮 Burundi","258":"🇲🇿 Mozambique","260":"🇿🇲 Zambia","261":"🇲🇬 Madagascar","263":"🇿🇼 Zimbabwe","264":"🇳🇦 Namibia","265":"🇲🇼 Malawi","266":"🇱🇸 Lesotho","267":"🇧🇼 Botswana","268":"🇸🇿 Eswatini","269":"🇰🇲 Comoros","971":"🇦🇪 United Arab Emirates","966":"🇸🇦 Saudi Arabia","972":"🇮🇱 Israel","973":"🇧🇭 Bahrain","974":"🇶🇦 Qatar","880":"🇧🇩 Bangladesh" };
@@ -97,7 +126,7 @@ form.addEventListener('submit',async e=>{
 e.preventDefault();hint.textContent='';
 const digits=number.value.replace(/\D/g,'');
 if(digits.length<8||digits.length>15){hint.textContent='Enter a valid phone number with its country code (8–15 digits).';return}
-submit.disabled=true;submit.classList.add('loading');submitLabel.textContent='CHECKING…';hint.textContent='Checking number…';
+submit.disabled=true;submit.classList.add('loading');submitLabel.textContent='SCANNING…';hint.textContent='Checking number…';
 try{
 const response=await fetch('/api/ban-check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({number:digits})});
 let data;try{data=await response.json()}catch{throw new Error('The checker service returned an unreadable response.')}
@@ -111,6 +140,7 @@ const isClean=r.banned===false;
 verdictBand.className='verdict-band '+(isInvalid?'unknown':isBanned?'banned':isClean?'clean':'unknown');
 verdictIcon.textContent=isInvalid?'⚠️':isBanned?'🚫':isClean?'✅':'❔';
 verdictText.textContent=isInvalid?'INVALID NUMBER':isBanned?'BANNED':isClean?'NOT BANNED':'STATUS UNKNOWN';
+verdictSub.textContent=isInvalid?'Could not be verified':isBanned?'This number is currently restricted':isClean?'No restriction found':'Insufficient evidence from source';
 
 infoRows.replaceChildren();
 addRow(infoRows,'Number','+'+(r.number||digits));
