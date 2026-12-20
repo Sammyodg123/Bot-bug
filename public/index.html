@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07101a"><meta name="description" content="CEASER — one domain for every project.">
-<title>CEASER — Project Domain</title><link rel="canonical" href="__ORIGIN__/"><link rel="apple-touch-icon" href="/logo.jpg"><meta property="og:type" content="website"><meta property="og:site_name" content="CEASER"><meta property="og:title" content="CEASER — Project Domain"><meta property="og:description" content="CEASER — one domain for every project."><meta property="og:url" content="__ORIGIN__/"><meta property="og:image" content="__ORIGIN__/og.jpg"><meta property="og:image:secure_url" content="__ORIGIN__/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CEASER logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CEASER — Project Domain"><meta name="twitter:description" content="CEASER — one domain for every project."><meta name="twitter:image" content="__ORIGIN__/og.jpg">
+<title>CEASER — Project Domain</title><link rel="canonical" href="__ORIGIN__/"><link rel="apple-touch-icon" href="/logo.jpg"><meta property="og:type" content="website"><meta property="og:site_name" content="CEASER"><meta property="og:title" content="CEASER — Project Domain"><meta property="og:description" content="CEASER — one domain for every project."><meta property="og:url" content="__ORIGIN__/"><meta property="og:image" content="__ORIGIN__/thumb-home.svg"><meta property="og:image:secure_url" content="__ORIGIN__/thumb-home.svg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CEASER logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CEASER — Project Domain"><meta name="twitter:description" content="CEASER — one domain for every project."><meta name="twitter:image" content="__ORIGIN__/thumb-home.svg">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/ceaser-app.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,6 +48,14 @@ body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;backg
 .install-head{display:flex;align-items:center;gap:14px;padding-right:30px}.install-app-icon{width:65px;height:65px;flex:none;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:17px;background:#08090d;color:#c5fff0;font-size:30px;box-shadow:0 6px 25px #0008}
 .install-title{font:700 16px var(--display);letter-spacing:-.02em}.install-devices{margin-top:6px;color:#8c8d96;font-size:11px}.install-copy{margin:20px 0 23px;color:#b3b4bc;font-size:13px;line-height:1.65}.install-actions{display:flex;align-items:center;gap:18px}.install-confirm{flex:1;min-height:52px;border:0;border-radius:13px;background:#f5f5f5;color:#101114;font:700 13px var(--font);display:flex;align-items:center;justify-content:center;gap:10px}.install-later{min-width:64px;border:0;background:none;color:#a4a5ac;font:600 12px var(--font)}.install-note{margin-top:12px;color:#858791;font-size:10px;line-height:1.5}
 @media(min-width:650px){.install-shade{align-items:center}.install-card{padding:26px}}
+
+/* CEASER project hub — refined thumbnail cards */
+.hero{padding:clamp(36px,8vw,62px) 0 24px}.hero h1{font-size:clamp(34px,8vw,54px);line-height:1.04;max-width:520px}.intro{font-size:13px;max-width:460px}
+.projects{gap:11px}.project{min-height:104px;padding:11px;gap:14px;border-radius:18px;background:linear-gradient(120deg,rgba(11,27,40,.91),rgba(8,17,29,.88));border-color:rgba(190,220,235,.17);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.project-thumb{width:116px;height:80px;flex:0 0 116px;display:block;object-fit:cover;border-radius:12px;border:1px solid rgba(220,245,255,.15);background:#0b1724;box-shadow:0 5px 18px #0005}.details{min-width:0}.details b{font-size:15px}.details small{font-size:10.5px;line-height:1.45;margin-top:4px}.details em{display:block;margin-top:7px;color:var(--accent);font:700 8px var(--display);font-style:normal;letter-spacing:.15em}.arrow{font-size:20px}.project:hover{transform:translateY(-2px);border-color:rgba(166,240,223,.48)}
+.live-line{font-size:11px}.badge-row{margin-top:15px}.footer{padding-bottom:6px}
+@media(max-width:420px){.project{min-height:91px;padding:9px;gap:10px}.project-thumb{width:94px;height:68px;flex-basis:94px;border-radius:10px}.details b{font-size:13px}.details small{font-size:9px}.details em{font-size:7px;letter-spacing:.1em}.arrow{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.project:hover{transform:none}}
 </style></head>
 <body>
 <div id="ceaserBoot" role="status" aria-label="Loading CEASER"><div class="boot-content"><div class="boot-emblem">𓅓</div><div class="boot-name">CEA<span>SER</span></div><div class="boot-label">YOUR DOMAIN. YOUR PROJECTS.</div><div class="boot-track"><i class="boot-fill"></i></div><div class="boot-foot">INITIALIZING WORKSPACE</div></div></div>
@@ -56,17 +64,17 @@ body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;backg
 <div class="grain" aria-hidden="true"></div>
 <main class="wrap">
 <header class="nav"><div class="identity"><div class="logo">𓅓</div><div class="wordmark">CEASER</div></div><div class="status"><i></i> PROJECT DOMAIN</div></header>
-<section class="hero"><div class="eyebrow">ONE DOMAIN · EVERY PROJECT</div><h1>Everything starts<br> <span>in one place.</span></h1><p class="intro">CEASER is home base for every bot, checker and workspace you run — no bouncing between links. Pick a project below and you're straight in.</p>
+<section class="hero"><div class="eyebrow">CEASER PROJECT HUB · 01 / 05</div><h1>Your tools.<br><span>One command centre.</span></h1><p class="intro">A cleaner home for every CEASER workspace. Choose a module below and get straight to work.</p>
 <div class="live-line" aria-live="polite"><i></i><span id="liveText">Connecting your workspace…</span></div>
 <div class="badge-row"><span class="pill-tag"><b>⌁</b> Instant pairing</span><span class="pill-tag"><b>◎</b> Live number checks</span><span class="pill-tag"><b>𓅓</b> Built to evolve</span></div>
 </section>
-<div class="project-head"><strong>EXPLORE PROJECTS</strong><span>05 PROJECTS</span></div>
+<div class="project-head"><strong>PROJECT MODULES</strong><span>SELECT A WORKSPACE</span></div>
 <nav class="projects" aria-label="CEASER projects">
-<a class="project" href="/pair-bot.html"><span class="icon">⌁</span><span class="details"><b>Pair Bot</b><small>Connect a WhatsApp bot with a pairing code.</small></span><span class="arrow">↗</span></a>
-<a class="project" href="/bug-login.html"><span class="icon">⌘</span><span class="details"><b>Pair Bug</b><small>Open the CEASER bug workspace.</small></span><span class="arrow">↗</span></a>
-<a class="project" href="/ban-checker.html"><span class="icon">◎</span><span class="details"><b>Ban Checker</b><small>Number-checking workspace.</small></span><span class="arrow">↗</span></a>
-<a class="project" href="/ban-bot.html"><span class="icon">ϟ</span><span class="details"><b>Ban Bot</b><small>Automation workspace.</small></span><span class="arrow">↗</span></a>
-<a class="project" href="/ban-method.html"><span class="icon">✳</span><span class="details"><b>Ban Method</b><small>Methods and project resources.</small></span><span class="arrow">↗</span></a>
+<a class="project" href="/pair-bot.html"><img class="project-thumb" src="/thumb-pair-bot.svg" alt=""><span class="details"><b>Pair Bot</b><small>Connect WhatsApp with a secure pairing code.</small><em>PAIRING WORKSPACE</em></span><span class="arrow">↗</span></a>
+<a class="project" href="/bug-login.html"><img class="project-thumb" src="/thumb-pair-bug.svg" alt=""><span class="details"><b>Pair Bug</b><small>Open your private bot and session workspace.</small><em>PRIVATE WORKSPACE</em></span><span class="arrow">↗</span></a>
+<a class="project" href="/ban-checker.html"><img class="project-thumb" src="/thumb-ban-checker.svg" alt=""><span class="details"><b>Ban Checker</b><small>Inspect a WhatsApp number's ban status.</small><em>NUMBER VERIFICATION</em></span><span class="arrow">↗</span></a>
+<a class="project" href="/ban-bot.html"><img class="project-thumb" src="/thumb-ban-bot.svg" alt=""><span class="details"><b>Ban Bot</b><small>Explore the CEASER automation workspace.</small><em>AUTOMATION MODULE</em></span><span class="arrow">↗</span></a>
+<a class="project" href="/ban-method.html"><img class="project-thumb" src="/thumb-ban-method.svg" alt=""><span class="details"><b>Ban Method</b><small>Browse methods and project resources.</small><em>RESOURCE LIBRARY</em></span><span class="arrow">↗</span></a>
 </nav>
 <footer class="footer"><span>CEASER 𓅓</span><span>BUILT TO EVOLVE</span></footer>
 </main>
